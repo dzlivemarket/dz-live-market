@@ -1,0 +1,63 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+
+type Order = {
+  id: string; orderNumber: string; status: string; paymentStatus: string;
+  subtotalDzd: string | number; deliveryDzd: string | number; totalDzd: string | number;
+  createdAt: string; shippingNameSnapshot: string; shippingPhoneSnapshot: string;
+  shippingStreetSnapshot: string; shippingMunicipalitySnapshot: string; shippingWilayaSnapshot: string;
+  seller: { shopNameFr: string; shopNameAr: string | null };
+  items: { productNameSnapshot: string; unitPriceDzd: string | number; quantity: number }[];
+};
+export default function MyOrdersPage() {
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [locale, setLocale] = useState<'fr' | 'ar'>('fr');
+  const t = locale === 'fr' ? {
+    title: 'Mes commandes', back: 'Marché', login: 'Connectez-vous pour consulter vos commandes.',
+    loading: 'Chargement…', empty: 'Aucune commande.', seller: 'Vendeur', items: 'Articles',
+    subtotal: 'Sous-total', delivery: 'Livraison', total: 'Total', payment: 'Paiement',
+    cash: 'Paiement à la livraison', unpaid: 'Non payé', paid: 'Payé', status: 'Statut',
+    error: 'Impossible de charger les commandes.',
+  } : {
+    title: 'طلباتي', back: 'السوق', login: 'سجّل الدخول لعرض طلباتك.',
+    loading: 'جارٍ التحميل…', empty: 'لا توجد طلبات.', seller: 'البائع', items: 'المنتجات',
+    subtotal: 'المجموع الفرعي', delivery: 'التوصيل', total: 'الإجمالي', payment: 'الدفع',
+    cash: 'الدفع عند الاستلام', unpaid: 'غير مدفوع', paid: 'مدفوع', status: 'الحالة',
+    error: 'تعذر تحميل الطلبات.',
+  };
+  useEffect(() => {
+    void fetch('/api/orders', { cache: 'no-store' }).then(async response => {
+      if (response.status === 401) throw new Error('AUTH');
+      if (!response.ok) throw new Error('LOAD');
+      const data = await response.json() as { orders: Order[] };
+      setOrders(data.orders);
+    }).catch(cause => setError(cause instanceof Error && cause.message === 'AUTH' ? t.login : t.error)).finally(() => setLoading(false));
+  }, [t.login, t.error]);
+  const money = (value: string | number) => Number(value).toLocaleString(locale === 'fr' ? 'fr-DZ' : 'ar-DZ') + (locale === 'fr' ? ' DA' : ' دج');
+  return <main dir={locale === 'fr' ? 'ltr' : 'rtl'} style={{ minHeight: '100vh', background: '#0b0d12', color: '#f6f7fb', padding: '22px 14px 48px', fontFamily: 'Arial,sans-serif' }}>
+    <div style={{ maxWidth: 900, margin: '0 auto' }}>
+      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <div><div style={{ color: '#e7b64b', fontSize: 12, fontWeight: 800 }}>DZ LIVE MARKET</div><h1>{t.title}</h1></div>
+        <div style={{ display: 'flex', gap: 8 }}><button onClick={() => setLocale(locale === 'fr' ? 'ar' : 'fr')} style={button}>{locale === 'fr' ? 'العربية' : 'Français'}</button><a href="/shop" style={{ ...button, textDecoration: 'none' }}>{t.back}</a></div>
+      </header>
+      {loading ? <p>{t.loading}</p> : error ? <p role="alert" style={{ background: '#482329', padding: 12, borderRadius: 8 }}>{error} {error === t.login && <a href="/login" style={{ color: '#e7b64b' }}>{locale === 'fr' ? 'Connexion' : 'تسجيل الدخول'}</a>}</p> : orders.length === 0 ? <p>{t.empty}</p> :
+        <div style={{ display: 'grid', gap: 14 }}>{orders.map(order => <article key={order.id} style={{ background: '#141821', border: '1px solid #293142', borderRadius: 12, padding: 16 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', borderBottom: '1px solid #293142', paddingBottom: 10 }}>
+            <div><strong>{order.orderNumber}</strong><div style={{ color: '#9299a8', fontSize: 12, marginTop: 4 }}>{new Date(order.createdAt).toLocaleString(locale === 'fr' ? 'fr-DZ' : 'ar-DZ')}</div></div>
+            <strong style={{ color: '#e7b64b' }}>{order.status}</strong>
+          </div>
+          <p style={{ color: '#aeb5c3', fontSize: 13 }}>{t.seller}: {locale === 'fr' ? order.seller.shopNameFr : order.seller.shopNameAr || order.seller.shopNameFr} · {t.payment}: {t.cash} ({order.paymentStatus === 'PAID' ? t.paid : t.unpaid})</p>
+          <div style={{ display: 'grid', gap: 6 }}>{order.items.map((item, i) => <div key={i} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 13 }}><span>{item.productNameSnapshot} × {item.quantity}</span><span>{money(Number(item.unitPriceDzd) * item.quantity)}</span></div>)}</div>
+          <div style={{ borderTop: '1px solid #293142', marginTop: 12, paddingTop: 10, display: 'grid', gap: 5, fontSize: 13 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>{t.subtotal}</span><span>{money(order.subtotalDzd)}</span></div>
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>{t.delivery}</span><span>{money(order.deliveryDzd)}</span></div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800, color: '#e7b64b' }}><span>{t.total}</span><span>{money(order.totalDzd)}</span></div>
+          </div>
+        </article>)}</div>}
+    </div>
+  </main>;
+}
+const button: React.CSSProperties = { border: '1px solid #394254', borderRadius: 8, padding: '9px 12px', background: '#202635', color: '#f6f7fb', cursor: 'pointer', fontWeight: 700 };
