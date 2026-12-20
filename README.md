@@ -54,7 +54,8 @@ Le projet utilise actuellement `prisma db push` pour synchroniser le schéma. Av
 - Historique des commandes client.
 - Gestion des commandes vendeur, avec transitions limitées à confirmation, préparation et expédition.
 - Gestion des commandes et paiements par l'administration.
-- Premiers flux LiveKit : création/fin du direct côté vendeur, découverte publique des directs, jetons d'accès de 15 minutes émis côté serveur avec droits de publication réservés au vendeur propriétaire, et interface vidéo/données temps réel avec chat de session.
+- Premiers flux LiveKit : création/fin du direct côté vendeur, découverte publique des directs, jetons d'accès de 15 minutes émis côté serveur avec droits de publication réservés au vendeur propriétaire, interface vidéo/données temps réel avec chat de session, et webhooks signés pour la présence.
+- Produits épinglés pendant un direct : le vendeur peut épingler/retirer ses produits actifs, les spectateurs voient les cartes produit, et le bouton d'achat ouvre le marché en ajoutant automatiquement le produit à leur panier.
 - Restauration du stock lors d'une annulation administrative.
 
 ### Administration
