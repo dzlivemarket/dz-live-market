@@ -241,7 +241,9 @@ model Order {
   updatedAt      DateTime      @updatedAt
   @@index([customerId, createdAt])
   @@index([sellerId, status, createdAt])
-} {
+}
+
+model OrderItem {
   id                   String   @id @default(cuid())
   orderId              String
   order                Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
