@@ -153,10 +153,14 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'CHAT_SEND_FAILED');
       const item: ChatItem = { ...payload.message, isMine: true };
-      const data = new TextEncoder().encode(JSON.stringify({ type: 'chat', id: item.id, sender: item.sender, text: item.text, createdAt: item.createdAt }));
-      await room.localParticipant.publishData(data, { reliable: true, topic: 'chat' });
       setMessages(previous => previous.some(existing => existing.id === item.id) ? previous : [...previous.slice(-99), item]);
       setMessage('');
+      const data = new TextEncoder().encode(JSON.stringify({ type: 'chat', id: item.id, sender: item.sender, text: item.text, createdAt: item.createdAt }));
+      try {
+        await room.localParticipant.publishData(data, { reliable: true, topic: 'chat' });
+      } catch {
+        // The message is already persisted; periodic history sync will deliver it.
+      }
     } catch {
       setError(ar ? 'تعذر إرسال الرسالة.' : 'Impossible d’envoyer le message.');
     } finally {
