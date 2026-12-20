@@ -44,6 +44,11 @@ export async function PATCH(request: Request, context: RouteContext) {
         where: { id: existing.userId },
         data: { role: 'SELLER' },
       });
+    } else {
+      await tx.user.updateMany({
+        where: { id: existing.userId, role: 'SELLER' },
+        data: { role: 'CUSTOMER' },
+      });
     }
 
     return seller;
