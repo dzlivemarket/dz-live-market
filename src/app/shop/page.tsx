@@ -121,23 +121,52 @@ export default function ShopPage() {
     if (!cartProducts.length || !quote?.available || !municipalityCode) { setMessage(t.noDelivery); return; }
     setBusy(true);
     try {
-      const addressResponse = await fetch('/api/addresses', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...address, municipalityCode }),
+      const checkoutFingerprint = JSON.stringify({
+        address,
+        municipalityCode,
+        items: [...cart].sort((a, b) => a.productId.localeCompare(b.productId)),
       });
-      const addressData = await addressResponse.json() as { address?: { id: string }; error?: string };
-      if (!addressResponse.ok || !addressData.address) throw new Error(addressData.error || 'ADDRESS');
+      const storageKey = 'dzlm_checkout_pending';
+      let pending: { fingerprint: string; key: string; addressId?: string } | null = null;
+      try {
+        const stored = localStorage.getItem(storageKey);
+        if (stored) pending = JSON.parse(stored) as typeof pending;
+      } catch {
+        localStorage.removeItem(storageKey);
+      }
+      if (!pending || pending.fingerprint !== checkoutFingerprint || !pending.key) {
+        pending = { fingerprint: checkoutFingerprint, key: globalThis.crypto.randomUUID() };
+        localStorage.setItem(storageKey, JSON.stringify(pending));
+      }
+
+      if (!pending.addressId) {
+        const addressResponse = await fetch('/api/addresses', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...address, municipalityCode }),
+        });
+        const addressData = await addressResponse.json() as { address?: { id: string }; error?: string };
+        if (!addressResponse.ok || !addressData.address) throw new Error(addressData.error || 'ADDRESS');
+        pending.addressId = addressData.address.id;
+        localStorage.setItem(storageKey, JSON.stringify(pending));
+      }
+
       const orderResponse = await fetch('/api/orders', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ addressId: addressData.address.id, items: cart }),
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': pending.key },
+        body: JSON.stringify({ addressId: pending.addressId, items: cart }),
       });
       const orderData = await orderResponse.json() as { orders?: unknown[]; error?: string };
       if (!orderResponse.ok) {
         const error = orderData.error || '';
         if (error === 'INSUFFICIENT_STOCK' || error === 'PRODUCT_UNAVAILABLE') throw new Error(t.insufficient);
         if (error === 'DELIVERY_UNAVAILABLE') throw new Error(t.deliveryError);
+        if (error === 'IDEMPOTENCY_KEY_REUSED') {
+          localStorage.removeItem(storageKey);
+          throw new Error(t.failed);
+        }
         throw new Error(t.failed);
       }
+      localStorage.removeItem(storageKey);
       setCart([]);
       setMessage(t.success + ' ' + (orderData.orders?.length || 0));
       await loadProducts();
