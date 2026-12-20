@@ -130,7 +130,7 @@ export default function ShopPage() {
       let pending: { fingerprint: string; key: string; addressId?: string } | null = null;
       try {
         const stored = localStorage.getItem(storageKey);
-        if (stored) pending = JSON.parse(stored) as typeof pending;
+        if (stored) pending = JSON.parse(stored) as { fingerprint: string; key: string; addressId?: string };
       } catch {
         localStorage.removeItem(storageKey);
       }
