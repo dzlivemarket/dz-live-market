@@ -85,7 +85,7 @@ export default function SellerDashboardPage() {
     <div style={{ maxWidth: 1180, margin: '0 auto' }}>
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap', marginBottom: 24 }}>
         <div><div style={{ color: '#e7b64b', fontWeight: 800, letterSpacing: 2, fontSize: 12 }}>DZ LIVE MARKET</div><h1 style={{ margin: '8px 0 4px', fontSize: 30 }}>Espace vendeur</h1><div style={{ color: '#9299a8' }}>Gérez vos produits et leur disponibilité.</div></div>
-        <a href="/" style={{ color: '#e7b64b' }}>← Retour au marché</a>
+        <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}><a href="/seller/orders" style={{ color: '#e7b64b' }}>Commandes</a><a href="/" style={{ color: '#e7b64b' }}>← Retour au marché</a></div>
       </header>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: 12, marginBottom: 20 }}>
         {[['Produits', products.length], ['En ligne', activeCount], ['Brouillons', products.filter(p => p.status === 'DRAFT').length]].map(([label, value]) => <div key={String(label)} style={panel}><div style={{ color: '#9299a8', fontSize: 13 }}>{label}</div><strong style={{ display: 'block', fontSize: 28, marginTop: 7 }}>{value}</strong></div>)}
