@@ -1,5 +1,5 @@
+import { createHash, randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
-import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
@@ -31,10 +31,18 @@ export async function POST(request: Request) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: 'UNAUTHENTICATED' }, { status: 401 });
 
+  const idempotencyKey = request.headers.get('Idempotency-Key')?.trim() || '';
+  if (!/^[A-Za-z0-9._:-]{16,128}$/.test(idempotencyKey)) {
+    return NextResponse.json({ error: 'IDEMPOTENCY_KEY_REQUIRED' }, { status: 400 });
+  }
+
   const body: unknown = await request.json().catch(() => null);
   const parsed = createOrderInputSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: 'INVALID_INPUT', details: parsed.error.flatten().fieldErrors }, { status: 400 });
+  if (!parsed.success) {
+    return NextResponse.json({ error: 'INVALID_INPUT', details: parsed.error.flatten().fieldErrors }, { status: 400 });
+  }
 
+  const requestHash = createHash('sha256').update(JSON.stringify(parsed.data)).digest('hex');
   const quantities = new Map<string, number>();
   for (const item of parsed.data.items) {
     quantities.set(item.productId, (quantities.get(item.productId) || 0) + item.quantity);
@@ -44,7 +52,11 @@ export async function POST(request: Request) {
   }
 
   try {
-    const created = await prisma.$transaction(async tx => {
+    const responsePayload = await prisma.$transaction(async tx => {
+      await tx.checkoutIdempotency.create({
+        data: { customerId: user.id, key: idempotencyKey, requestHash },
+      });
+
       const address = await tx.address.findFirst({
         where: { id: parsed.data.addressId, userId: user.id },
         select: {
@@ -85,8 +97,7 @@ export async function POST(request: Request) {
         const orderItems = [];
         for (const product of sellerProducts) {
           const quantity = quantities.get(product.id)!;
-          const lineTotal = product.priceDzd.mul(quantity);
-          subtotal = subtotal.add(lineTotal);
+          subtotal = subtotal.add(product.priceDzd.mul(quantity));
           const changed = await tx.product.updateMany({
             where: { id: product.id, sellerId, status: 'ACTIVE', stock: { gte: quantity } },
             data: { stock: { decrement: quantity } },
@@ -124,13 +135,47 @@ export async function POST(request: Request) {
           },
           select: { id: true, orderNumber: true, status: true, subtotalDzd: true, deliveryDzd: true, totalDzd: true },
         });
-        orders.push(order);
+        orders.push({
+          ...order,
+          subtotalDzd: order.subtotalDzd.toString(),
+          deliveryDzd: order.deliveryDzd.toString(),
+          totalDzd: order.totalDzd.toString(),
+        });
       }
-      return orders;
-    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, maxWait: 10000, timeout: 20000 });
 
-    return NextResponse.json({ orders: created, count: created.length }, { status: 201 });
+      const payload = { orders, count: orders.length };
+      await tx.checkoutIdempotency.update({
+        where: { customerId_key: { customerId: user.id, key: idempotencyKey } },
+        data: { response: payload },
+      });
+      return payload;
+    }, {
+      isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+      maxWait: 10000,
+      timeout: 20000,
+    });
+
+    return NextResponse.json(responsePayload, { status: 201 });
   } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+      const previous = await prisma.checkoutIdempotency.findUnique({
+        where: { customerId_key: { customerId: user.id, key: idempotencyKey } },
+        select: { requestHash: true, response: true },
+      });
+      if (previous) {
+        if (previous.requestHash !== requestHash) {
+          return NextResponse.json({ error: 'IDEMPOTENCY_KEY_REUSED' }, { status: 409 });
+        }
+        if (previous.response) {
+          return NextResponse.json(previous.response, {
+            status: 200,
+            headers: { 'Idempotency-Replayed': 'true', 'Cache-Control': 'private, no-store' },
+          });
+        }
+        return NextResponse.json({ error: 'CHECKOUT_IN_PROGRESS_RETRY' }, { status: 409 });
+      }
+    }
+
     const reason = error instanceof Error ? error.message : '';
     const known: Record<string, { status: number; message: string }> = {
       ADDRESS_NOT_FOUND: { status: 404, message: 'ADDRESS_NOT_FOUND' },
