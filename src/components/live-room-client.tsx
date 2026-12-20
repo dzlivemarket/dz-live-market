@@ -3,15 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Room, RoomEvent, Track } from 'livekit-client';
 
-type ChatItem = { id: string; sender: string; text: string };
+type ChatItem = { id: string; sender: string; text: string; createdAt?: string };
 
 type Props = {
   streamId: string;
   hostMode?: boolean;
   locale?: 'fr' | 'ar';
+  moderationMode?: boolean;
 };
 
-export default function LiveRoomClient({ streamId, hostMode = false, locale = 'fr' }: Props) {
+export default function LiveRoomClient({ streamId, hostMode = false, locale = 'fr', moderationMode = false }: Props) {
   const videoRef = useRef<HTMLDivElement>(null);
   const roomRef = useRef<Room | null>(null);
   const [connection, setConnection] = useState<'connecting' | 'connected' | 'error'>('connecting');
@@ -34,6 +35,9 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
     microphone: ar ? 'الميكروفون' : 'Microphone',
     host: ar ? 'أنت تبث الآن' : 'Vous êtes en direct',
     viewer: ar ? 'أنت تشاهد البث' : 'Vous regardez le direct',
+    report: ar ? 'تبليغ' : 'Signaler',
+    hide: ar ? 'إخفاء' : 'Masquer',
+    reported: ar ? 'تم إرسال التبليغ.' : 'Signalement envoyé.',
   };
 
   useEffect(() => {
@@ -76,11 +80,13 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
             if (parsed?.type !== 'chat' || typeof parsed.text !== 'string') return;
             const text = parsed.text.trim().slice(0, 500);
             if (!text) return;
-            setMessages(previous => [...previous.slice(-99), {
-              id: `${Date.now()}-${Math.random()}`,
-              sender: participant?.identity?.slice(0, 14) || 'Guest',
+            const item: ChatItem = {
+              id: typeof parsed.id === 'string' ? parsed.id : `${Date.now()}-${Math.random()}`,
+              sender: typeof parsed.sender === 'string' ? parsed.sender.slice(0, 60) : (participant?.identity?.slice(0, 14) || 'Guest'),
               text,
-            }]);
+              createdAt: typeof parsed.createdAt === 'string' ? parsed.createdAt : undefined,
+            };
+            setMessages(previous => previous.some(existing => existing.id === item.id) ? previous : [...previous.slice(-99), item]);
           } catch {
             // Ignore malformed data packets.
           }
@@ -118,26 +124,73 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
     };
   }, [streamId, hostMode]);
 
+  useEffect(() => {
+    let active = true;
+    const loadHistory = async () => {
+      try {
+        const response = await fetch(`/api/streams/${encodeURIComponent(streamId)}/messages`, { cache: 'no-store' });
+        if (!response.ok) return;
+        const payload = await response.json();
+        if (active && Array.isArray(payload.messages)) setMessages(payload.messages.slice(-100));
+      } catch { /* Keep the live connection usable during temporary history failures. */ }
+    };
+    void loadHistory();
+    const interval = window.setInterval(() => { void loadHistory(); }, 7000);
+    return () => { active = false; window.clearInterval(interval); };
+  }, [streamId]);
+
   const sendMessage = useCallback(async () => {
     const room = roomRef.current;
     const text = message.trim();
     if (!room || !text || sending) return;
     setSending(true);
     try {
-      const data = new TextEncoder().encode(JSON.stringify({ type: 'chat', text: text.slice(0, 500) }));
+      const response = await fetch(`/api/streams/${encodeURIComponent(streamId)}/messages`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ body: text.slice(0, 500) }),
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'CHAT_SEND_FAILED');
+      const item: ChatItem = payload.message;
+      const data = new TextEncoder().encode(JSON.stringify({ type: 'chat', ...item }));
       await room.localParticipant.publishData(data, { reliable: true, topic: 'chat' });
-      setMessages(previous => [...previous.slice(-99), {
-        id: `${Date.now()}-local`,
-        sender: ar ? 'أنت' : 'Vous',
-        text: text.slice(0, 500),
-      }]);
+      setMessages(previous => previous.some(existing => existing.id === item.id) ? previous : [...previous.slice(-99), item]);
       setMessage('');
     } catch {
       setError(ar ? 'تعذر إرسال الرسالة.' : 'Impossible d’envoyer le message.');
     } finally {
       setSending(false);
     }
-  }, [message, sending, ar]);
+  }, [message, sending, streamId]);
+
+  const reportMessage = useCallback(async (messageId: string) => {
+    try {
+      const response = await fetch(`/api/streams/${encodeURIComponent(streamId)}/messages/${encodeURIComponent(messageId)}/report`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reason: 'Inappropriate live chat message' }),
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'REPORT_FAILED');
+      setError(copy.reported);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'REPORT_FAILED');
+    }
+  }, [streamId, copy.reported]);
+
+  const hideMessage = useCallback(async (messageId: string) => {
+    try {
+      const response = await fetch(`/api/streams/${encodeURIComponent(streamId)}/messages/${encodeURIComponent(messageId)}`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isHidden: true }),
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'MODERATION_FAILED');
+      setMessages(previous => previous.filter(item => item.id !== messageId));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'MODERATION_FAILED');
+    }
+  }, [streamId]);
 
   const toggleCamera = useCallback(async () => {
     const room = roomRef.current;
@@ -194,6 +247,10 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
             <div key={item.id} className="rounded-lg bg-slate-50 p-2 text-sm dark:bg-slate-800">
               <div className="mb-1 text-xs font-semibold text-slate-500">{item.sender}</div>
               <p className="break-words">{item.text}</p>
+              <div className="mt-2 flex justify-end gap-3">
+                {!moderationMode && <button type="button" onClick={() => void reportMessage(item.id)} className="text-xs text-slate-500 underline">{copy.report}</button>}
+                {moderationMode && <button type="button" onClick={() => void hideMessage(item.id)} className="text-xs font-semibold text-red-600 underline">{copy.hide}</button>}
+              </div>
             </div>
           ))}
         </div>
