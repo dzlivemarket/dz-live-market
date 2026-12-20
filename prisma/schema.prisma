@@ -113,6 +113,7 @@ model Municipality {
   wilaya     Wilaya    @relation(fields: [wilayaCode], references: [code])
   addresses  Address[]
   sellers    Seller[]
+  deliveryRate DeliveryRate?
 }
 
 model Address {
@@ -282,4 +283,18 @@ model PlatformSetting {
   key       String   @id
   value     Json
   updatedAt DateTime @updatedAt
+}
+
+
+model DeliveryRate {
+  id               String       @id @default(cuid())
+  municipalityCode String       @unique
+  municipality     Municipality @relation(fields: [municipalityCode], references: [code], onDelete: Cascade)
+  feeDzd           Decimal      @db.Decimal(12, 2)
+  minDays          Int          @default(1)
+  maxDays          Int          @default(5)
+  isActive         Boolean      @default(true)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  @@index([isActive])
 }
