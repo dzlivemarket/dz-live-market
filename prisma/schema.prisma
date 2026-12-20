@@ -311,3 +311,10 @@ model DeliveryRate {
   updatedAt        DateTime     @updatedAt
   @@index([isActive])
 }
+
+model LiveKitWebhookEvent {
+  eventId    String   @id
+  event      String
+  receivedAt DateTime @default(now())
+  @@index([receivedAt])
+}
