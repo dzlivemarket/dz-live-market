@@ -1,0 +1,33 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+
+type Product = { id: string; nameFr: string; nameAr: string | null; priceDzd: string | number; stock: number; status: string; createdAt: string; seller: { shopNameFr: string; status: string }; category: { nameFr: string; nameAr: string }; images: { url: string }[] };
+type Data = { products: Product[]; pagination: { page: number; pages: number; total: number } };
+const copy = {
+ fr: { title: 'Modération des produits', sub: 'Contrôle des annonces publiées sur le marché', search: 'Produit ou boutique', all: 'Tous les statuts', DRAFT: 'Brouillon', ACTIVE: 'Publié', HIDDEN: 'Masqué', ARCHIVED: 'Archivé', publish: 'Publier', hide: 'Masquer', archive: 'Archiver', loading: 'Chargement…', empty: 'Aucun produit trouvé.', previous: 'Précédent', next: 'Suivant', error: 'Une erreur est survenue.', access: 'Accès réservé aux administrateurs.', ready: 'Pour publier, le produit doit avoir une image et un stock positif.', total: 'Produits', back: 'Administration' },
+ ar: { title: 'مراجعة المنتجات', sub: 'مراقبة المنتجات المعروضة في السوق', search: 'اسم المنتج أو المتجر', all: 'كل الحالات', DRAFT: 'مسودة', ACTIVE: 'منشور', HIDDEN: 'مخفي', ARCHIVED: 'مؤرشف', publish: 'نشر', hide: 'إخفاء', archive: 'أرشفة', loading: 'جارٍ التحميل…', empty: 'لا توجد منتجات.', previous: 'السابق', next: 'التالي', error: 'حدث خطأ.', access: 'الوصول مخصص للمديرين فقط.', ready: 'لنشر المنتج يجب إضافة صورة وتوفر مخزون موجب.', total: 'المنتجات', back: 'الإدارة' },
+};
+
+export default function AdminProductsPage() {
+ const [locale,setLocale]=useState<'fr'|'ar'>('fr'); const t=copy[locale];
+ const [query,setQuery]=useState(''); const [status,setStatus]=useState(''); const [page,setPage]=useState(1);
+ const [data,setData]=useState<Data|null>(null); const [loading,setLoading]=useState(true); const [busy,setBusy]=useState(''); const [error,setError]=useState('');
+ const load=useCallback(async()=>{setLoading(true);setError('');try{const p=new URLSearchParams({page:String(page)});if(query.trim())p.set('q',query.trim());if(status)p.set('status',status);const r=await fetch('/api/admin/products?'+p,{cache:'no-store'});const b=await r.json() as Data & {error?:string};if(!r.ok)throw new Error(b.error==='FORBIDDEN'||b.error==='UNAUTHENTICATED'?t.access:t.error);setData(b);}catch(e){setError(e instanceof Error?e.message:t.error);}finally{setLoading(false);}},[page,query,status,t.access,t.error]);
+ useEffect(()=>{void load();},[load]);
+ async function change(product:Product,next:string){setBusy(product.id);setError('');try{const r=await fetch('/api/admin/products/'+product.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:next})});const b=await r.json() as {error?:string};if(!r.ok)throw new Error(b.error==='PRODUCT_NOT_READY'?t.ready:t.error);await load();}catch(e){setError(e instanceof Error?e.message:t.error);}finally{setBusy('');}}
+ const btn:React.CSSProperties={border:'1px solid #394254',borderRadius:8,padding:'8px 11px',background:'#202635',color:'#f6f7fb',fontWeight:700,cursor:'pointer'};
+ const field:React.CSSProperties={flex:'1 1 180px',minWidth:0,border:'1px solid #394254',borderRadius:8,padding:10,background:'#0f131c',color:'#f6f7fb'};
+ return <main dir={locale==='ar'?'rtl':'ltr'} style={{minHeight:'100vh',background:'#0b0d12',color:'#f6f7fb',padding:'24px 14px 48px',fontFamily:'Arial,sans-serif'}}><div style={{maxWidth:1180,margin:'0 auto'}}>
+ <header style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:12,flexWrap:'wrap',borderBottom:'1px solid #293142',paddingBottom:18}}><div><small style={{color:'#e7b64b',fontWeight:800}}>DZ LIVE MARKET · ADMIN</small><h1 style={{fontSize:27,margin:'8px 0 4px'}}>{t.title}</h1><p style={{color:'#9299a8',margin:0}}>{t.sub}</p></div><div style={{display:'flex',gap:8}}><button style={btn} onClick={()=>setLocale(locale==='fr'?'ar':'fr')}>{locale==='fr'?'العربية':'Français'}</button><a href="/admin" style={{...btn,textDecoration:'none'}}>← {t.back}</a></div></header>
+ <section style={{display:'flex',flexWrap:'wrap',gap:9,margin:'20px 0',background:'#141821',border:'1px solid #293142',padding:14,borderRadius:12}}><input style={field} value={query} onChange={e=>{setQuery(e.target.value);setPage(1);}} placeholder={t.search}/><select style={field} value={status} onChange={e=>{setStatus(e.target.value);setPage(1);}}><option value="">{t.all}</option>{['DRAFT','ACTIVE','HIDDEN','ARCHIVED'].map(s=><option key={s} value={s}>{t[s as keyof typeof t]}</option>)}</select><button style={btn} onClick={()=>void load()}>{locale==='fr'?'Actualiser':'تحديث'}</button></section>
+ {error&&<p role="alert" style={{background:'#482329',padding:12,borderRadius:9}}>{error}</p>}<p style={{color:'#aeb5c3'}}>{t.total}: {data?.pagination.total??'—'}</p>
+ {loading?<p>{t.loading}</p>:!data?.products.length?<p style={{background:'#141821',padding:20,borderRadius:12}}>{t.empty}</p>:<div style={{display:'grid',gap:10}}>{data.products.map(p=><article key={p.id} style={{display:'flex',gap:14,alignItems:'center',flexWrap:'wrap',background:'#141821',border:'1px solid #293142',borderRadius:12,padding:13}}>
+ {p.images[0]&&<img src={p.images[0].url} alt="" style={{width:76,height:76,objectFit:'cover',borderRadius:9,background:'#252d3c'}}/>}
+ <div style={{flex:'1 1 220px',minWidth:0}}><strong>{locale==='ar'&&p.nameAr?p.nameAr:p.nameFr}</strong><div style={{color:'#aeb5c3',fontSize:12,marginTop:4}}>{p.seller.shopNameFr} · {locale==='ar'?p.category.nameAr:p.category.nameFr}</div><small style={{color:'#9299a8'}}>{Number(p.priceDzd).toLocaleString(locale==='fr'?'fr-DZ':'ar-DZ')} DZD · {locale==='fr'?'Stock':'المخزون'}: {p.stock}</small></div>
+ <span style={{background:'#252d3c',padding:'7px 9px',borderRadius:7,fontSize:12}}>{t[p.status as keyof typeof t]||p.status}</span>
+ <div style={{display:'flex',gap:7,flexWrap:'wrap'}}>{p.status!=='ACTIVE'&&<button disabled={busy===p.id} style={btn} onClick={()=>void change(p,'ACTIVE')}>{t.publish}</button>}{p.status!=='HIDDEN'&&<button disabled={busy===p.id} style={btn} onClick={()=>void change(p,'HIDDEN')}>{t.hide}</button>}{p.status!=='ARCHIVED'&&<button disabled={busy===p.id} style={btn} onClick={()=>void change(p,'ARCHIVED')}>{t.archive}</button>}</div>
+ </article>)}</div>}
+ <footer style={{display:'flex',justifyContent:'center',alignItems:'center',gap:16,marginTop:20}}><button disabled={page<=1||loading} style={btn} onClick={()=>setPage(p=>p-1)}>{t.previous}</button><span>{page} / {Math.max(1,data?.pagination.pages||1)}</span><button disabled={loading||page>=(data?.pagination.pages||1)} style={btn} onClick={()=>setPage(p=>p+1)}>{t.next}</button></footer>
+ </div></main>;
+}
