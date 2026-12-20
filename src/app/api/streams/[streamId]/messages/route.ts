@@ -57,7 +57,7 @@ export async function POST(request: Request, context: Context) {
   // Serialize sends from the same user in the same stream so concurrent requests
   // cannot all pass the count check before any of them inserts a message.
   const result = await prisma.$transaction(async tx => {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${streamId}), hashtext(${user.id}))`;
+    await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${streamId}), hashtext(${user.id}))`;
 
     const since = new Date(Date.now() - 10_000);
     const recentCount = await tx.chatMessage.count({
