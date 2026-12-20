@@ -1,0 +1,8190 @@
+[
+  {
+    "code": "01",
+    "nameFr": "Adrar",
+    "nameAr": "أدرار",
+    "municipalities": [
+      {
+        "code": "DZ-01-001",
+        "nameFr": "Timekten",
+        "nameAr": "تيمقتن"
+      },
+      {
+        "code": "DZ-01-002",
+        "nameFr": "Tit",
+        "nameAr": "تيت"
+      },
+      {
+        "code": "DZ-01-003",
+        "nameFr": "Akabli",
+        "nameAr": "اقبلي"
+      },
+      {
+        "code": "DZ-01-004",
+        "nameFr": "Aoulef",
+        "nameAr": "أولف"
+      },
+      {
+        "code": "DZ-01-005",
+        "nameFr": "Bouda",
+        "nameAr": "بودة"
+      },
+      {
+        "code": "DZ-01-006",
+        "nameFr": "Ouled Ahmed Timmi",
+        "nameAr": "أولاد أحمد تيمي"
+      },
+      {
+        "code": "DZ-01-007",
+        "nameFr": "Adrar",
+        "nameAr": "أدرار"
+      },
+      {
+        "code": "DZ-01-008",
+        "nameFr": "Fenoughil",
+        "nameAr": "فنوغيل"
+      },
+      {
+        "code": "DZ-01-009",
+        "nameFr": "Tamest",
+        "nameAr": "تامست"
+      },
+      {
+        "code": "DZ-01-010",
+        "nameFr": "Tamantit",
+        "nameAr": "تامنطيط"
+      },
+      {
+        "code": "DZ-01-011",
+        "nameFr": "In Zghmir",
+        "nameAr": "إن زغمير"
+      },
+      {
+        "code": "DZ-01-012",
+        "nameFr": "Zaouiet Kounta",
+        "nameAr": "زاوية كنتة"
+      },
+      {
+        "code": "DZ-01-013",
+        "nameFr": "Reggane",
+        "nameAr": "رقان"
+      },
+      {
+        "code": "DZ-01-014",
+        "nameFr": "Sali",
+        "nameAr": "سالي"
+      },
+      {
+        "code": "DZ-01-015",
+        "nameFr": "Sebaa",
+        "nameAr": "السبع"
+      },
+      {
+        "code": "DZ-01-016",
+        "nameFr": "Tsabit",
+        "nameAr": "تسابيت"
+      }
+    ]
+  },
+  {
+    "code": "02",
+    "nameFr": "Chlef",
+    "nameAr": "الشلف",
+    "municipalities": [
+      {
+        "code": "DZ-02-001",
+        "nameFr": "Talassa",
+        "nameAr": "تلعصة"
+      },
+      {
+        "code": "DZ-02-002",
+        "nameFr": "Tadjena",
+        "nameAr": "تاجنة"
+      },
+      {
+        "code": "DZ-02-003",
+        "nameFr": "Abou El Hassane",
+        "nameAr": "أبو الحسن"
+      },
+      {
+        "code": "DZ-02-004",
+        "nameFr": "Zeboudja",
+        "nameAr": "الزبوجة"
+      },
+      {
+        "code": "DZ-02-005",
+        "nameFr": "Bouzeghaia",
+        "nameAr": "بوزغاية"
+      },
+      {
+        "code": "DZ-02-006",
+        "nameFr": "Benairia",
+        "nameAr": "بنايرية"
+      },
+      {
+        "code": "DZ-02-007",
+        "nameFr": "El Hadjadj",
+        "nameAr": "الحجاج"
+      },
+      {
+        "code": "DZ-02-008",
+        "nameFr": "Ouled Ben Abdelkader",
+        "nameAr": "أولاد بن عبد القادر"
+      },
+      {
+        "code": "DZ-02-009",
+        "nameFr": "Ain Merane",
+        "nameAr": "عين مران"
+      },
+      {
+        "code": "DZ-02-010",
+        "nameFr": "Herenfa",
+        "nameAr": "الهرانفة"
+      },
+      {
+        "code": "DZ-02-011",
+        "nameFr": "Breira",
+        "nameAr": "بريرة"
+      },
+      {
+        "code": "DZ-02-012",
+        "nameFr": "Beni Haoua",
+        "nameAr": "بني حواء"
+      },
+      {
+        "code": "DZ-02-013",
+        "nameFr": "Oued Goussine",
+        "nameAr": "وادي قوسين"
+      },
+      {
+        "code": "DZ-02-014",
+        "nameFr": "Ouled Abbes",
+        "nameAr": "أولاد عباس"
+      },
+      {
+        "code": "DZ-02-015",
+        "nameFr": "Oued Fodda",
+        "nameAr": "وادي الفضة"
+      },
+      {
+        "code": "DZ-02-016",
+        "nameFr": "Beni Rached",
+        "nameAr": "بني راشد"
+      },
+      {
+        "code": "DZ-02-017",
+        "nameFr": "El Marsa",
+        "nameAr": "المرسى"
+      },
+      {
+        "code": "DZ-02-018",
+        "nameFr": "Moussadek",
+        "nameAr": "مصدق"
+      },
+      {
+        "code": "DZ-02-019",
+        "nameFr": "Chlef",
+        "nameAr": "الشلف"
+      },
+      {
+        "code": "DZ-02-020",
+        "nameFr": "Oum Drou",
+        "nameAr": "أم الدروع"
+      },
+      {
+        "code": "DZ-02-021",
+        "nameFr": "Sendjas",
+        "nameAr": "سنجاس"
+      },
+      {
+        "code": "DZ-02-022",
+        "nameFr": "Sidi Abderrahmane",
+        "nameAr": "سيدي عبد الرحمن"
+      },
+      {
+        "code": "DZ-02-023",
+        "nameFr": "Sidi Akkacha",
+        "nameAr": "سيدي عكاشة"
+      },
+      {
+        "code": "DZ-02-024",
+        "nameFr": "Tenes",
+        "nameAr": "تنس"
+      },
+      {
+        "code": "DZ-02-025",
+        "nameFr": "Beni  Bouattab",
+        "nameAr": "بني بوعتاب"
+      },
+      {
+        "code": "DZ-02-026",
+        "nameFr": "El Karimia",
+        "nameAr": "الكريمية"
+      },
+      {
+        "code": "DZ-02-027",
+        "nameFr": "Harchoun",
+        "nameAr": "حرشون"
+      },
+      {
+        "code": "DZ-02-028",
+        "nameFr": "Taougrit",
+        "nameAr": "تاوقريت"
+      },
+      {
+        "code": "DZ-02-029",
+        "nameFr": "Dahra",
+        "nameAr": "الظهرة"
+      },
+      {
+        "code": "DZ-02-030",
+        "nameFr": "Chettia",
+        "nameAr": "الشطية"
+      },
+      {
+        "code": "DZ-02-031",
+        "nameFr": "Ouled Fares",
+        "nameAr": "أولاد فارس"
+      },
+      {
+        "code": "DZ-02-032",
+        "nameFr": "Labiod Medjadja",
+        "nameAr": "الأبيض مجاجة"
+      },
+      {
+        "code": "DZ-02-033",
+        "nameFr": "Boukadir",
+        "nameAr": "بوقادير"
+      },
+      {
+        "code": "DZ-02-034",
+        "nameFr": "Oued Sly",
+        "nameAr": "وادي سلي"
+      },
+      {
+        "code": "DZ-02-035",
+        "nameFr": "Sobha",
+        "nameAr": "الصبحة"
+      }
+    ]
+  },
+  {
+    "code": "03",
+    "nameFr": "Laghouat",
+    "nameAr": "الأغواط",
+    "municipalities": [
+      {
+        "code": "DZ-03-001",
+        "nameFr": "Tadjemout",
+        "nameAr": "تاجموت"
+      },
+      {
+        "code": "DZ-03-002",
+        "nameFr": "Tadjrouna",
+        "nameAr": "تاجرونة"
+      },
+      {
+        "code": "DZ-03-003",
+        "nameFr": "Ain Madhi",
+        "nameAr": "عين ماضي"
+      },
+      {
+        "code": "DZ-03-004",
+        "nameFr": "El Haouita",
+        "nameAr": "الحويطة"
+      },
+      {
+        "code": "DZ-03-005",
+        "nameFr": "Kheneg",
+        "nameAr": "الخنق"
+      },
+      {
+        "code": "DZ-03-006",
+        "nameFr": "Laghouat",
+        "nameAr": "الأغواط"
+      },
+      {
+        "code": "DZ-03-007",
+        "nameFr": "Ksar El Hirane",
+        "nameAr": "قصر الحيران"
+      },
+      {
+        "code": "DZ-03-008",
+        "nameFr": "Benacer Benchohra",
+        "nameAr": "بن ناصر بن شهرة"
+      },
+      {
+        "code": "DZ-03-009",
+        "nameFr": "El Assafia",
+        "nameAr": "العسافية"
+      },
+      {
+        "code": "DZ-03-010",
+        "nameFr": "Sidi Makhlouf",
+        "nameAr": "سيدي مخلوف"
+      },
+      {
+        "code": "DZ-03-011",
+        "nameFr": "Hassi Delaa",
+        "nameAr": "حاسي الدلاعة"
+      },
+      {
+        "code": "DZ-03-012",
+        "nameFr": "Hassi R’Mel",
+        "nameAr": "حاسي الرمل"
+      }
+    ]
+  },
+  {
+    "code": "04",
+    "nameFr": "Oum El Bouaghi",
+    "nameAr": "أم البواقي",
+    "municipalities": [
+      {
+        "code": "DZ-04-001",
+        "nameFr": "Fkirina",
+        "nameAr": "فكيرينة"
+      },
+      {
+        "code": "DZ-04-002",
+        "nameFr": "Oued Nini",
+        "nameAr": "وادي نيني"
+      },
+      {
+        "code": "DZ-04-003",
+        "nameFr": "El Fedjoudj Boughrara Sa",
+        "nameAr": "الفجوج بوغرارة سعودي"
+      },
+      {
+        "code": "DZ-04-004",
+        "nameFr": "Ain Fekroun",
+        "nameAr": "عين فكرون"
+      },
+      {
+        "code": "DZ-04-005",
+        "nameFr": "Rahia",
+        "nameAr": "الرحية"
+      },
+      {
+        "code": "DZ-04-006",
+        "nameFr": "Meskiana",
+        "nameAr": "مسكيانة"
+      },
+      {
+        "code": "DZ-04-007",
+        "nameFr": "El Belala",
+        "nameAr": "البلالة"
+      },
+      {
+        "code": "DZ-04-008",
+        "nameFr": "Behir Chergui",
+        "nameAr": "بحير الشرقي"
+      },
+      {
+        "code": "DZ-04-009",
+        "nameFr": "Ksar Sbahi",
+        "nameAr": "قصر الصباحي"
+      },
+      {
+        "code": "DZ-04-010",
+        "nameFr": "Souk Naamane",
+        "nameAr": "سوق نعمان"
+      },
+      {
+        "code": "DZ-04-011",
+        "nameFr": "Ouled Zouai",
+        "nameAr": "أولاد زواي"
+      },
+      {
+        "code": "DZ-04-012",
+        "nameFr": "Bir Chouhada",
+        "nameAr": "بئر الشهداء"
+      },
+      {
+        "code": "DZ-04-013",
+        "nameFr": "Oum El Bouaghi",
+        "nameAr": "أم البواقي"
+      },
+      {
+        "code": "DZ-04-014",
+        "nameFr": "Ain Zitoun",
+        "nameAr": "عين الزيتون"
+      },
+      {
+        "code": "DZ-04-015",
+        "nameFr": "Ain Babouche",
+        "nameAr": "عين ببوش"
+      },
+      {
+        "code": "DZ-04-016",
+        "nameFr": "Ain Diss",
+        "nameAr": "عين الديس"
+      },
+      {
+        "code": "DZ-04-017",
+        "nameFr": "Ain Beida",
+        "nameAr": "عين البيضاء"
+      },
+      {
+        "code": "DZ-04-018",
+        "nameFr": "Berriche",
+        "nameAr": "بريش"
+      },
+      {
+        "code": "DZ-04-019",
+        "nameFr": "Zorg",
+        "nameAr": "الزرق"
+      },
+      {
+        "code": "DZ-04-020",
+        "nameFr": "Ain M'lila",
+        "nameAr": "عين مليلة"
+      },
+      {
+        "code": "DZ-04-021",
+        "nameFr": "Ouled Gacem",
+        "nameAr": "أولاد قاسم"
+      },
+      {
+        "code": "DZ-04-022",
+        "nameFr": "Ouled Hamla",
+        "nameAr": "أولاد حملة"
+      },
+      {
+        "code": "DZ-04-023",
+        "nameFr": "El Amiria",
+        "nameAr": "العامرية"
+      },
+      {
+        "code": "DZ-04-024",
+        "nameFr": "Sigus",
+        "nameAr": "سيقوس"
+      },
+      {
+        "code": "DZ-04-025",
+        "nameFr": "Dhalaa",
+        "nameAr": "الضلعة"
+      },
+      {
+        "code": "DZ-04-026",
+        "nameFr": "El Djazia",
+        "nameAr": "الجازية"
+      },
+      {
+        "code": "DZ-04-027",
+        "nameFr": "Ain Kercha",
+        "nameAr": "عين كرشة"
+      },
+      {
+        "code": "DZ-04-028",
+        "nameFr": "El Harmilia",
+        "nameAr": "الحرملية"
+      },
+      {
+        "code": "DZ-04-029",
+        "nameFr": "Hanchir Toumghani",
+        "nameAr": "هنشير تومغني"
+      }
+    ]
+  },
+  {
+    "code": "05",
+    "nameFr": "Batna",
+    "nameAr": "باتنة",
+    "municipalities": [
+      {
+        "code": "DZ-05-001",
+        "nameFr": "Maafa",
+        "nameAr": "معافة"
+      },
+      {
+        "code": "DZ-05-002",
+        "nameFr": "Ain Touta",
+        "nameAr": "عين التوتة"
+      },
+      {
+        "code": "DZ-05-003",
+        "nameFr": "Beni Fedhala El Hakania",
+        "nameAr": "بني فضالة الحقانية"
+      },
+      {
+        "code": "DZ-05-004",
+        "nameFr": "Ouled Aouf",
+        "nameAr": "أولاد عوف"
+      },
+      {
+        "code": "DZ-05-005",
+        "nameFr": "Gosbat",
+        "nameAr": "القصبات"
+      },
+      {
+        "code": "DZ-05-006",
+        "nameFr": "Talkhamt",
+        "nameAr": "تالخمت"
+      },
+      {
+        "code": "DZ-05-007",
+        "nameFr": "Ras El Aioun",
+        "nameAr": "رأس العيون"
+      },
+      {
+        "code": "DZ-05-008",
+        "nameFr": "Rahbat",
+        "nameAr": "الرحبات"
+      },
+      {
+        "code": "DZ-05-009",
+        "nameFr": "Ouled Sellem",
+        "nameAr": "أولاد سلام"
+      },
+      {
+        "code": "DZ-05-010",
+        "nameFr": "Guigba",
+        "nameAr": "القيقبة"
+      },
+      {
+        "code": "DZ-05-011",
+        "nameFr": "Timgad",
+        "nameAr": "تيمقاد"
+      },
+      {
+        "code": "DZ-05-012",
+        "nameFr": "Ouled Fadel",
+        "nameAr": "أولاد فاضل"
+      },
+      {
+        "code": "DZ-05-013",
+        "nameFr": "Taxlent",
+        "nameAr": "تاكسلانت"
+      },
+      {
+        "code": "DZ-05-014",
+        "nameFr": "Ouled Si Slimane",
+        "nameAr": "أولاد سي سليمان"
+      },
+      {
+        "code": "DZ-05-015",
+        "nameFr": "Lemsane",
+        "nameAr": "لمسان"
+      },
+      {
+        "code": "DZ-05-016",
+        "nameFr": "Teniet El Abed",
+        "nameAr": "ثنية العابد"
+      },
+      {
+        "code": "DZ-05-017",
+        "nameFr": "Chir",
+        "nameAr": "شير"
+      },
+      {
+        "code": "DZ-05-018",
+        "nameFr": "Oued Taga",
+        "nameAr": "وادي الطاقة"
+      },
+      {
+        "code": "DZ-05-019",
+        "nameFr": "Batna",
+        "nameAr": "باتنة"
+      },
+      {
+        "code": "DZ-05-020",
+        "nameFr": "Fesdis",
+        "nameAr": "فسديس"
+      },
+      {
+        "code": "DZ-05-021",
+        "nameFr": "Oued Chaaba",
+        "nameAr": "وادي الشعبة"
+      },
+      {
+        "code": "DZ-05-022",
+        "nameFr": "Hidoussa",
+        "nameAr": "حيدوسة"
+      },
+      {
+        "code": "DZ-05-023",
+        "nameFr": "Ksar Belezma",
+        "nameAr": "قصر بلزمة"
+      },
+      {
+        "code": "DZ-05-024",
+        "nameFr": "Merouana",
+        "nameAr": "مروانة"
+      },
+      {
+        "code": "DZ-05-025",
+        "nameFr": "Oued El Ma",
+        "nameAr": "وادي الماء"
+      },
+      {
+        "code": "DZ-05-026",
+        "nameFr": "Lazrou",
+        "nameAr": "لازرو"
+      },
+      {
+        "code": "DZ-05-027",
+        "nameFr": "Seriana",
+        "nameAr": "سريانة"
+      },
+      {
+        "code": "DZ-05-028",
+        "nameFr": "Zana El Beida",
+        "nameAr": "زانة البيضاء"
+      },
+      {
+        "code": "DZ-05-029",
+        "nameFr": "Menaa",
+        "nameAr": "منعة"
+      },
+      {
+        "code": "DZ-05-030",
+        "nameFr": "Tigherghar",
+        "nameAr": "تغرغار"
+      },
+      {
+        "code": "DZ-05-031",
+        "nameFr": "Ain Yagout",
+        "nameAr": "عين ياقوت"
+      },
+      {
+        "code": "DZ-05-032",
+        "nameFr": "Boumia",
+        "nameAr": "بومية"
+      },
+      {
+        "code": "DZ-05-033",
+        "nameFr": "Djerma",
+        "nameAr": "جرمة"
+      },
+      {
+        "code": "DZ-05-034",
+        "nameFr": "Elmadher",
+        "nameAr": "المعذر"
+      },
+      {
+        "code": "DZ-05-035",
+        "nameFr": "Ouyoun El Assafir",
+        "nameAr": "عيون العصافير"
+      },
+      {
+        "code": "DZ-05-036",
+        "nameFr": "Tazoult",
+        "nameAr": "تازولت"
+      },
+      {
+        "code": "DZ-05-037",
+        "nameFr": "Boumagueur",
+        "nameAr": "بومقر"
+      },
+      {
+        "code": "DZ-05-038",
+        "nameFr": "N’Gaous",
+        "nameAr": "نقاوس"
+      },
+      {
+        "code": "DZ-05-039",
+        "nameFr": "Sefiane",
+        "nameAr": "سفيان"
+      },
+      {
+        "code": "DZ-05-040",
+        "nameFr": "Arris",
+        "nameAr": "أريس"
+      },
+      {
+        "code": "DZ-05-041",
+        "nameFr": "Tighanimine",
+        "nameAr": "تيغانمين"
+      },
+      {
+        "code": "DZ-05-042",
+        "nameFr": "Ain Djasser",
+        "nameAr": "عين جاسر"
+      },
+      {
+        "code": "DZ-05-043",
+        "nameFr": "El Hassi",
+        "nameAr": "الحاسي"
+      },
+      {
+        "code": "DZ-05-044",
+        "nameFr": "Foum Toub",
+        "nameAr": "فم الطوب"
+      },
+      {
+        "code": "DZ-05-045",
+        "nameFr": "Ichmoul",
+        "nameAr": "إشمول"
+      },
+      {
+        "code": "DZ-05-046",
+        "nameFr": "Inoughissene",
+        "nameAr": "إينوغيسن"
+      },
+      {
+        "code": "DZ-05-047",
+        "nameFr": "Bouzina",
+        "nameAr": "بوزينة"
+      },
+      {
+        "code": "DZ-05-048",
+        "nameFr": "Larbaa",
+        "nameAr": "لارباع"
+      },
+      {
+        "code": "DZ-05-049",
+        "nameFr": "Boulhilat",
+        "nameAr": "بولهيلات"
+      },
+      {
+        "code": "DZ-05-050",
+        "nameFr": "Chemora",
+        "nameAr": "الشمرة"
+      },
+      {
+        "code": "DZ-05-051",
+        "nameFr": "Ghassira",
+        "nameAr": "غسيرة"
+      },
+      {
+        "code": "DZ-05-052",
+        "nameFr": "Kimmel",
+        "nameAr": "كيمل"
+      },
+      {
+        "code": "DZ-05-053",
+        "nameFr": "T’Kout",
+        "nameAr": "تكوت"
+      }
+    ]
+  },
+  {
+    "code": "06",
+    "nameFr": "Bejaia",
+    "nameAr": "بجاية",
+    "municipalities": [
+      {
+        "code": "DZ-06-001",
+        "nameFr": "Sidi Ayad",
+        "nameAr": "سيدي عياد"
+      },
+      {
+        "code": "DZ-06-002",
+        "nameFr": "Leflaye",
+        "nameAr": "الفلاي"
+      },
+      {
+        "code": "DZ-06-003",
+        "nameFr": "Sidi-Aich",
+        "nameAr": "سيدي عيش"
+      },
+      {
+        "code": "DZ-06-004",
+        "nameFr": "Tifra",
+        "nameAr": "تيفرة"
+      },
+      {
+        "code": "DZ-06-005",
+        "nameFr": "Tinebdar",
+        "nameAr": "تينبدار"
+      },
+      {
+        "code": "DZ-06-006",
+        "nameFr": "Barbacha",
+        "nameAr": "برباشة"
+      },
+      {
+        "code": "DZ-06-007",
+        "nameFr": "Kendira",
+        "nameAr": "كنديرة"
+      },
+      {
+        "code": "DZ-06-008",
+        "nameFr": "El Kseur",
+        "nameAr": "القصر"
+      },
+      {
+        "code": "DZ-06-009",
+        "nameFr": "Fenaia Il Maten",
+        "nameAr": "فناية الماثن"
+      },
+      {
+        "code": "DZ-06-010",
+        "nameFr": "Toudja",
+        "nameAr": "توجة"
+      },
+      {
+        "code": "DZ-06-011",
+        "nameFr": "Dra El Caid",
+        "nameAr": "ذراع القايد"
+      },
+      {
+        "code": "DZ-06-012",
+        "nameFr": "Kherrata",
+        "nameAr": "خراطة"
+      },
+      {
+        "code": "DZ-06-013",
+        "nameFr": "Bejaia",
+        "nameAr": "بجاية"
+      },
+      {
+        "code": "DZ-06-014",
+        "nameFr": "Oued Ghir",
+        "nameAr": "وادي غير"
+      },
+      {
+        "code": "DZ-06-015",
+        "nameFr": "Benimaouche",
+        "nameAr": "بني معوش"
+      },
+      {
+        "code": "DZ-06-016",
+        "nameFr": "Beni Djellil",
+        "nameAr": "بني جليل"
+      },
+      {
+        "code": "DZ-06-017",
+        "nameFr": "Feraoun",
+        "nameAr": "فرعون"
+      },
+      {
+        "code": "DZ-06-018",
+        "nameFr": "Smaoun",
+        "nameAr": "سمعون"
+      },
+      {
+        "code": "DZ-06-019",
+        "nameFr": "Amizour",
+        "nameAr": "أميزور"
+      },
+      {
+        "code": "DZ-06-020",
+        "nameFr": "Timezrit",
+        "nameAr": "تيمزريت"
+      },
+      {
+        "code": "DZ-06-021",
+        "nameFr": "Melbou",
+        "nameAr": "مالبو"
+      },
+      {
+        "code": "DZ-06-022",
+        "nameFr": "Souk El Tenine",
+        "nameAr": "سوق لإثنين"
+      },
+      {
+        "code": "DZ-06-023",
+        "nameFr": "Tamridjet",
+        "nameAr": "تامريجت"
+      },
+      {
+        "code": "DZ-06-024",
+        "nameFr": "Boukhelifa",
+        "nameAr": "بوخليفة"
+      },
+      {
+        "code": "DZ-06-025",
+        "nameFr": "Tala Hamza",
+        "nameAr": "تالة حمزة"
+      },
+      {
+        "code": "DZ-06-026",
+        "nameFr": "Tichy",
+        "nameAr": "تيشي"
+      },
+      {
+        "code": "DZ-06-027",
+        "nameFr": "Ait R'zine",
+        "nameAr": "أيت رزين"
+      },
+      {
+        "code": "DZ-06-028",
+        "nameFr": "Ighil-Ali",
+        "nameAr": "إغيل علي"
+      },
+      {
+        "code": "DZ-06-029",
+        "nameFr": "Ait-Smail",
+        "nameAr": "أيت إسماعيل"
+      },
+      {
+        "code": "DZ-06-030",
+        "nameFr": "Darguina",
+        "nameAr": "درقينة"
+      },
+      {
+        "code": "DZ-06-031",
+        "nameFr": "Taskriout",
+        "nameAr": "تاسكريوت"
+      },
+      {
+        "code": "DZ-06-032",
+        "nameFr": "Aokas",
+        "nameAr": "أوقاس"
+      },
+      {
+        "code": "DZ-06-033",
+        "nameFr": "Tizi-N'berber",
+        "nameAr": "تيزي نبربر"
+      },
+      {
+        "code": "DZ-06-034",
+        "nameFr": "Adekar",
+        "nameAr": "أدكار"
+      },
+      {
+        "code": "DZ-06-035",
+        "nameFr": "Beni K'sila",
+        "nameAr": "بني كسيلة"
+      },
+      {
+        "code": "DZ-06-036",
+        "nameFr": "Taourit Ighil",
+        "nameAr": "تاوريرت إغيل"
+      },
+      {
+        "code": "DZ-06-037",
+        "nameFr": "Akbou",
+        "nameAr": "أقبو"
+      },
+      {
+        "code": "DZ-06-038",
+        "nameFr": "Chellata",
+        "nameAr": "شلاطة"
+      },
+      {
+        "code": "DZ-06-039",
+        "nameFr": "Ighram",
+        "nameAr": "اغرم"
+      },
+      {
+        "code": "DZ-06-040",
+        "nameFr": "Tamokra",
+        "nameAr": "تامقرة"
+      },
+      {
+        "code": "DZ-06-041",
+        "nameFr": "Amalou",
+        "nameAr": "أمالو"
+      },
+      {
+        "code": "DZ-06-042",
+        "nameFr": "Bouhamza",
+        "nameAr": "بوحمزة"
+      },
+      {
+        "code": "DZ-06-043",
+        "nameFr": "M'cisna",
+        "nameAr": "مسيسنة"
+      },
+      {
+        "code": "DZ-06-044",
+        "nameFr": "Seddouk",
+        "nameAr": "صدوق"
+      },
+      {
+        "code": "DZ-06-045",
+        "nameFr": "Beni-Mallikeche",
+        "nameAr": "بني مليكش"
+      },
+      {
+        "code": "DZ-06-046",
+        "nameFr": "Boudjellil",
+        "nameAr": "بو جليل"
+      },
+      {
+        "code": "DZ-06-047",
+        "nameFr": "Tazmalt",
+        "nameAr": "تازمالت"
+      },
+      {
+        "code": "DZ-06-048",
+        "nameFr": "Akfadou",
+        "nameAr": "أكفادو"
+      },
+      {
+        "code": "DZ-06-049",
+        "nameFr": "Chemini",
+        "nameAr": "شميني"
+      },
+      {
+        "code": "DZ-06-050",
+        "nameFr": "Souk Oufella",
+        "nameAr": "سوق اوفلا"
+      },
+      {
+        "code": "DZ-06-051",
+        "nameFr": "Tibane",
+        "nameAr": "طيبان"
+      },
+      {
+        "code": "DZ-06-052",
+        "nameFr": "Ouzellaguen",
+        "nameAr": "أوزلاقن"
+      }
+    ]
+  },
+  {
+    "code": "07",
+    "nameFr": "Biskra",
+    "nameAr": "بسكرة",
+    "municipalities": [
+      {
+        "code": "DZ-07-001",
+        "nameFr": "El Feidh",
+        "nameAr": "الفيض"
+      },
+      {
+        "code": "DZ-07-002",
+        "nameFr": "Khangat Sidi Nadji",
+        "nameAr": "خنقة سيدي ناجي"
+      },
+      {
+        "code": "DZ-07-003",
+        "nameFr": "Zeribet El Oued",
+        "nameAr": "زريبة الوادي"
+      },
+      {
+        "code": "DZ-07-004",
+        "nameFr": "Meziraa",
+        "nameAr": "المزيرعة"
+      },
+      {
+        "code": "DZ-07-005",
+        "nameFr": "Lichana",
+        "nameAr": "ليشانة"
+      },
+      {
+        "code": "DZ-07-006",
+        "nameFr": "Bouchagroun",
+        "nameAr": "بوشقرون"
+      },
+      {
+        "code": "DZ-07-007",
+        "nameFr": "Bordj Ben Azzouz",
+        "nameAr": "برج بن عزوز"
+      },
+      {
+        "code": "DZ-07-008",
+        "nameFr": "Tolga",
+        "nameAr": "طولقة"
+      },
+      {
+        "code": "DZ-07-009",
+        "nameFr": "Mekhadma",
+        "nameAr": "مخادمة"
+      },
+      {
+        "code": "DZ-07-010",
+        "nameFr": "M’Lili",
+        "nameAr": "مليلي"
+      },
+      {
+        "code": "DZ-07-011",
+        "nameFr": "Ourlal",
+        "nameAr": "أورلال"
+      },
+      {
+        "code": "DZ-07-012",
+        "nameFr": "Oumache",
+        "nameAr": "أوماش"
+      },
+      {
+        "code": "DZ-07-013",
+        "nameFr": "Lioua",
+        "nameAr": "ليوة"
+      },
+      {
+        "code": "DZ-07-014",
+        "nameFr": "Biskra",
+        "nameAr": "بسكرة"
+      },
+      {
+        "code": "DZ-07-015",
+        "nameFr": "El Hadjeb",
+        "nameAr": "الحاجب"
+      },
+      {
+        "code": "DZ-07-016",
+        "nameFr": "Foughala",
+        "nameAr": "فوغالة"
+      },
+      {
+        "code": "DZ-07-017",
+        "nameFr": "El Ghrous",
+        "nameAr": "الغروس"
+      },
+      {
+        "code": "DZ-07-018",
+        "nameFr": "Ain Naga",
+        "nameAr": "عين الناقة"
+      },
+      {
+        "code": "DZ-07-019",
+        "nameFr": "Chetma",
+        "nameAr": "شتمة"
+      },
+      {
+        "code": "DZ-07-020",
+        "nameFr": "El Haouch",
+        "nameAr": "الحوش"
+      },
+      {
+        "code": "DZ-07-021",
+        "nameFr": "Sidi Okba",
+        "nameAr": "سيدي عقبة"
+      },
+      {
+        "code": "DZ-07-022",
+        "nameFr": "M’Chouneche",
+        "nameAr": "مشونش"
+      }
+    ]
+  },
+  {
+    "code": "08",
+    "nameFr": "Bechar",
+    "nameAr": "بشار",
+    "municipalities": [
+      {
+        "code": "DZ-08-001",
+        "nameFr": "Bechar",
+        "nameAr": "بشار"
+      },
+      {
+        "code": "DZ-08-002",
+        "nameFr": "Boukais",
+        "nameAr": "بوكايس"
+      },
+      {
+        "code": "DZ-08-003",
+        "nameFr": "Lahmar",
+        "nameAr": "لحمر"
+      },
+      {
+        "code": "DZ-08-004",
+        "nameFr": "Mogheul",
+        "nameAr": "موغل"
+      },
+      {
+        "code": "DZ-08-005",
+        "nameFr": "Meridja",
+        "nameAr": "المريجة"
+      },
+      {
+        "code": "DZ-08-006",
+        "nameFr": "Kenadsa",
+        "nameAr": "القنادسة"
+      },
+      {
+        "code": "DZ-08-007",
+        "nameFr": "Taghit",
+        "nameAr": "تاغيت"
+      },
+      {
+        "code": "DZ-08-008",
+        "nameFr": "Abadla",
+        "nameAr": "العبادلة"
+      },
+      {
+        "code": "DZ-08-009",
+        "nameFr": "Erg-Ferradj",
+        "nameAr": "عرق فراج"
+      },
+      {
+        "code": "DZ-08-010",
+        "nameFr": "Machraa-Houari-Boumediene",
+        "nameAr": "مشرع هواري بومدين"
+      },
+      {
+        "code": "DZ-08-011",
+        "nameFr": "Beni-Ounif",
+        "nameAr": "بني ونيف"
+      },
+      {
+        "code": "DZ-08-012",
+        "nameFr": "Tabelbala",
+        "nameAr": "تبلبالة"
+      }
+    ]
+  },
+  {
+    "code": "09",
+    "nameFr": "Blida",
+    "nameAr": "البليدة",
+    "municipalities": [
+      {
+        "code": "DZ-09-001",
+        "nameFr": "Beni Mered",
+        "nameAr": "بني مراد"
+      },
+      {
+        "code": "DZ-09-002",
+        "nameFr": "Ouled Yaich",
+        "nameAr": "أولاد يعيش"
+      },
+      {
+        "code": "DZ-09-003",
+        "nameFr": "Chrea",
+        "nameAr": "الشريعة"
+      },
+      {
+        "code": "DZ-09-004",
+        "nameFr": "Ouled Slama",
+        "nameAr": "اولاد سلامة"
+      },
+      {
+        "code": "DZ-09-005",
+        "nameFr": "Hammam Elouane",
+        "nameAr": "حمام ملوان"
+      },
+      {
+        "code": "DZ-09-006",
+        "nameFr": "Bougara",
+        "nameAr": "بوقرة"
+      },
+      {
+        "code": "DZ-09-007",
+        "nameFr": "Mouzaia",
+        "nameAr": "موزاية"
+      },
+      {
+        "code": "DZ-09-008",
+        "nameFr": "Chiffa",
+        "nameAr": "الشفة"
+      },
+      {
+        "code": "DZ-09-009",
+        "nameFr": "Ain Romana",
+        "nameAr": "عين الرمانة"
+      },
+      {
+        "code": "DZ-09-010",
+        "nameFr": "Souhane",
+        "nameAr": "صوحان"
+      },
+      {
+        "code": "DZ-09-011",
+        "nameFr": "Larbaa",
+        "nameAr": "الأربعاء"
+      },
+      {
+        "code": "DZ-09-012",
+        "nameFr": "Soumaa",
+        "nameAr": "الصومعة"
+      },
+      {
+        "code": "DZ-09-013",
+        "nameFr": "Guerrouaou",
+        "nameAr": "قرواو"
+      },
+      {
+        "code": "DZ-09-014",
+        "nameFr": "Boufarik",
+        "nameAr": "بوفاريك"
+      },
+      {
+        "code": "DZ-09-015",
+        "nameFr": "Meftah",
+        "nameAr": "مفتاح"
+      },
+      {
+        "code": "DZ-09-016",
+        "nameFr": "Djebabra",
+        "nameAr": "جبابرة"
+      },
+      {
+        "code": "DZ-09-017",
+        "nameFr": "Oued  Djer",
+        "nameAr": "وادي جر"
+      },
+      {
+        "code": "DZ-09-018",
+        "nameFr": "El-Affroun",
+        "nameAr": "العفرون"
+      },
+      {
+        "code": "DZ-09-019",
+        "nameFr": "Oued El Alleug",
+        "nameAr": "وادي العلايق"
+      },
+      {
+        "code": "DZ-09-020",
+        "nameFr": "Benkhelil",
+        "nameAr": "بن خليل"
+      },
+      {
+        "code": "DZ-09-021",
+        "nameFr": "Beni-Tamou",
+        "nameAr": "بني تامو"
+      },
+      {
+        "code": "DZ-09-022",
+        "nameFr": "Chebli",
+        "nameAr": "الشبلي"
+      },
+      {
+        "code": "DZ-09-023",
+        "nameFr": "Bouinan",
+        "nameAr": "بوعينان"
+      },
+      {
+        "code": "DZ-09-024",
+        "nameFr": "Bouarfa",
+        "nameAr": "بوعرفة"
+      },
+      {
+        "code": "DZ-09-025",
+        "nameFr": "Blida",
+        "nameAr": "البليدة"
+      }
+    ]
+  },
+  {
+    "code": "10",
+    "nameFr": "Bouira",
+    "nameAr": "البويرة",
+    "municipalities": [
+      {
+        "code": "DZ-10-001",
+        "nameFr": "Ain Laloui",
+        "nameAr": "عين العلوي"
+      },
+      {
+        "code": "DZ-10-002",
+        "nameFr": "Ain El Hadjar",
+        "nameAr": "عين الحجر"
+      },
+      {
+        "code": "DZ-10-003",
+        "nameFr": "Ain-Bessem",
+        "nameAr": "عين بسام"
+      },
+      {
+        "code": "DZ-10-004",
+        "nameFr": "Hadjera Zerga",
+        "nameAr": "الحجرة الزرقاء"
+      },
+      {
+        "code": "DZ-10-005",
+        "nameFr": "Mezdour",
+        "nameAr": "مزدور"
+      },
+      {
+        "code": "DZ-10-006",
+        "nameFr": "Taguedite",
+        "nameAr": "تاقديت"
+      },
+      {
+        "code": "DZ-10-007",
+        "nameFr": "Bordj Okhriss",
+        "nameAr": "برج أوخريص"
+      },
+      {
+        "code": "DZ-10-008",
+        "nameFr": "Ridane",
+        "nameAr": "ريدان"
+      },
+      {
+        "code": "DZ-10-009",
+        "nameFr": "Maamora",
+        "nameAr": "المعمورة"
+      },
+      {
+        "code": "DZ-10-010",
+        "nameFr": "El-Hakimia",
+        "nameAr": "الحاكمية"
+      },
+      {
+        "code": "DZ-10-011",
+        "nameFr": "Dirah",
+        "nameAr": "ديرة"
+      },
+      {
+        "code": "DZ-10-012",
+        "nameFr": "Dechmia",
+        "nameAr": "الدشمية"
+      },
+      {
+        "code": "DZ-10-013",
+        "nameFr": "Sour El Ghozlane",
+        "nameAr": "سور الغزلان"
+      },
+      {
+        "code": "DZ-10-014",
+        "nameFr": "Ahl El Ksar",
+        "nameAr": "أهل القصر"
+      },
+      {
+        "code": "DZ-10-015",
+        "nameFr": "Bechloul",
+        "nameAr": "بشلول"
+      },
+      {
+        "code": "DZ-10-016",
+        "nameFr": "El Adjiba",
+        "nameAr": "العجيبة"
+      },
+      {
+        "code": "DZ-10-017",
+        "nameFr": "El Asnam",
+        "nameAr": "الأسنام"
+      },
+      {
+        "code": "DZ-10-018",
+        "nameFr": "Ouled Rached",
+        "nameAr": "أولاد راشد"
+      },
+      {
+        "code": "DZ-10-019",
+        "nameFr": "Ath Mansour",
+        "nameAr": "آث  منصور"
+      },
+      {
+        "code": "DZ-10-020",
+        "nameFr": "Saharidj",
+        "nameAr": "سحاريج"
+      },
+      {
+        "code": "DZ-10-021",
+        "nameFr": "M Chedallah",
+        "nameAr": "أمشدالة"
+      },
+      {
+        "code": "DZ-10-022",
+        "nameFr": "Hanif",
+        "nameAr": "حنيف"
+      },
+      {
+        "code": "DZ-10-023",
+        "nameFr": "Chorfa",
+        "nameAr": "شرفة"
+      },
+      {
+        "code": "DZ-10-024",
+        "nameFr": "Aghbalou",
+        "nameAr": "أغبالو"
+      },
+      {
+        "code": "DZ-10-025",
+        "nameFr": "Raouraoua",
+        "nameAr": "روراوة"
+      },
+      {
+        "code": "DZ-10-026",
+        "nameFr": "El Khabouzia",
+        "nameAr": "الخبوزية"
+      },
+      {
+        "code": "DZ-10-027",
+        "nameFr": "Bir Ghbalou",
+        "nameAr": "بئر غبالو"
+      },
+      {
+        "code": "DZ-10-028",
+        "nameFr": "Bouira",
+        "nameAr": "البويرة"
+      },
+      {
+        "code": "DZ-10-029",
+        "nameFr": "Ain Turk",
+        "nameAr": "عين الترك"
+      },
+      {
+        "code": "DZ-10-030",
+        "nameFr": "Ait Laaziz",
+        "nameAr": "أيت لعزيز"
+      },
+      {
+        "code": "DZ-10-031",
+        "nameFr": "El-Mokrani",
+        "nameAr": "المقراني"
+      },
+      {
+        "code": "DZ-10-032",
+        "nameFr": "Souk El Khemis",
+        "nameAr": "سوق الخميس"
+      },
+      {
+        "code": "DZ-10-033",
+        "nameFr": "Aomar",
+        "nameAr": "أعمر"
+      },
+      {
+        "code": "DZ-10-034",
+        "nameFr": "Djebahia",
+        "nameAr": "جباحية"
+      },
+      {
+        "code": "DZ-10-035",
+        "nameFr": "Kadiria",
+        "nameAr": "قادرية"
+      },
+      {
+        "code": "DZ-10-036",
+        "nameFr": "El Hachimia",
+        "nameAr": "الهاشمية"
+      },
+      {
+        "code": "DZ-10-037",
+        "nameFr": "Oued El Berdi",
+        "nameAr": "وادي البردي"
+      },
+      {
+        "code": "DZ-10-038",
+        "nameFr": "Haizer",
+        "nameAr": "حيزر"
+      },
+      {
+        "code": "DZ-10-039",
+        "nameFr": "Taghzout",
+        "nameAr": "تاغزوت"
+      },
+      {
+        "code": "DZ-10-040",
+        "nameFr": "Bouderbala",
+        "nameAr": "بودربالة"
+      },
+      {
+        "code": "DZ-10-041",
+        "nameFr": "Boukram",
+        "nameAr": "بوكرم"
+      },
+      {
+        "code": "DZ-10-042",
+        "nameFr": "Guerrouma",
+        "nameAr": "قرومة"
+      },
+      {
+        "code": "DZ-10-043",
+        "nameFr": "Lakhdaria",
+        "nameAr": "الأخضرية"
+      },
+      {
+        "code": "DZ-10-044",
+        "nameFr": "Maala",
+        "nameAr": "معلة"
+      },
+      {
+        "code": "DZ-10-045",
+        "nameFr": "Z'barbar (El Isseri )",
+        "nameAr": "زبربر"
+      }
+    ]
+  },
+  {
+    "code": "11",
+    "nameFr": "Tamanrasset",
+    "nameAr": "تمنراست",
+    "municipalities": [
+      {
+        "code": "DZ-11-001",
+        "nameFr": "Tazrouk",
+        "nameAr": "تاظروك"
+      },
+      {
+        "code": "DZ-11-002",
+        "nameFr": "Idles",
+        "nameAr": "أدلس"
+      },
+      {
+        "code": "DZ-11-003",
+        "nameFr": "Abelsa",
+        "nameAr": "ابلسة"
+      },
+      {
+        "code": "DZ-11-004",
+        "nameFr": "Tamanrasset",
+        "nameAr": "تمنراست"
+      },
+      {
+        "code": "DZ-11-005",
+        "nameFr": "Ain Amguel",
+        "nameAr": "عين امقل"
+      }
+    ]
+  },
+  {
+    "code": "12",
+    "nameFr": "Tebessa",
+    "nameAr": "تبسة",
+    "municipalities": [
+      {
+        "code": "DZ-12-001",
+        "nameFr": "Lahouidjbet",
+        "nameAr": "الحويجبات"
+      },
+      {
+        "code": "DZ-12-002",
+        "nameFr": "El Ma Labiod",
+        "nameAr": "الماء الابيض"
+      },
+      {
+        "code": "DZ-12-003",
+        "nameFr": "El Aouinet",
+        "nameAr": "العوينات"
+      },
+      {
+        "code": "DZ-12-004",
+        "nameFr": "Boukhadra",
+        "nameAr": "بوخضرة"
+      },
+      {
+        "code": "DZ-12-005",
+        "nameFr": "Bir Mokkadem",
+        "nameAr": "بئر مقدم"
+      },
+      {
+        "code": "DZ-12-006",
+        "nameFr": "Gourrigueur",
+        "nameAr": "قريقر"
+      },
+      {
+        "code": "DZ-12-007",
+        "nameFr": "Hammamet",
+        "nameAr": "الحمامات"
+      },
+      {
+        "code": "DZ-12-008",
+        "nameFr": "Bir Dheheb",
+        "nameAr": "بئر الذهب"
+      },
+      {
+        "code": "DZ-12-009",
+        "nameFr": "Morsott",
+        "nameAr": "مرسط"
+      },
+      {
+        "code": "DZ-12-010",
+        "nameFr": "Safsaf El Ouesra",
+        "nameAr": "صفصاف الوسرى"
+      },
+      {
+        "code": "DZ-12-011",
+        "nameFr": "Oum Ali",
+        "nameAr": "أم علي"
+      },
+      {
+        "code": "DZ-12-012",
+        "nameFr": "Bekkaria",
+        "nameAr": "بكارية"
+      },
+      {
+        "code": "DZ-12-013",
+        "nameFr": "Boulhaf Dyr",
+        "nameAr": "بولحاف الدير"
+      },
+      {
+        "code": "DZ-12-014",
+        "nameFr": "El Kouif",
+        "nameAr": "الكويف"
+      },
+      {
+        "code": "DZ-12-015",
+        "nameFr": "Ouenza",
+        "nameAr": "الونزة"
+      },
+      {
+        "code": "DZ-12-016",
+        "nameFr": "El Meridj",
+        "nameAr": "المريج"
+      },
+      {
+        "code": "DZ-12-017",
+        "nameFr": "Ain Zerga",
+        "nameAr": "عين الزرقاء"
+      },
+      {
+        "code": "DZ-12-018",
+        "nameFr": "Stah Guentis",
+        "nameAr": "سطح قنطيس"
+      },
+      {
+        "code": "DZ-12-019",
+        "nameFr": "El Ogla",
+        "nameAr": "العقلة"
+      },
+      {
+        "code": "DZ-12-020",
+        "nameFr": "El Mezeraa",
+        "nameAr": "المزرعة"
+      },
+      {
+        "code": "DZ-12-021",
+        "nameFr": "Bedjene",
+        "nameAr": "بجن"
+      },
+      {
+        "code": "DZ-12-022",
+        "nameFr": "Thlidjene",
+        "nameAr": "ثليجان"
+      },
+      {
+        "code": "DZ-12-023",
+        "nameFr": "Cheria",
+        "nameAr": "الشريعة"
+      },
+      {
+        "code": "DZ-12-024",
+        "nameFr": "Tebessa",
+        "nameAr": "تبسة"
+      }
+    ]
+  },
+  {
+    "code": "13",
+    "nameFr": "Tlemcen",
+    "nameAr": "تلمسان",
+    "municipalities": [
+      {
+        "code": "DZ-13-001",
+        "nameFr": "Bab El Assa",
+        "nameAr": "باب العسة"
+      },
+      {
+        "code": "DZ-13-002",
+        "nameFr": "Souk Thlata",
+        "nameAr": "سوق الثلاثاء"
+      },
+      {
+        "code": "DZ-13-003",
+        "nameFr": "Souani",
+        "nameAr": "السواني"
+      },
+      {
+        "code": "DZ-13-004",
+        "nameFr": "Tirni Beni Hediel",
+        "nameAr": "تيرني بني هديل"
+      },
+      {
+        "code": "DZ-13-005",
+        "nameFr": "Mansourah",
+        "nameAr": "منصورة"
+      },
+      {
+        "code": "DZ-13-006",
+        "nameFr": "Beni Mester",
+        "nameAr": "بني مستر"
+      },
+      {
+        "code": "DZ-13-007",
+        "nameFr": "Ain Ghoraba",
+        "nameAr": "عين غرابة"
+      },
+      {
+        "code": "DZ-13-008",
+        "nameFr": "Chetouane",
+        "nameAr": "شتوان"
+      },
+      {
+        "code": "DZ-13-009",
+        "nameFr": "Amieur",
+        "nameAr": "عمير"
+      },
+      {
+        "code": "DZ-13-010",
+        "nameFr": "Ain Fezza",
+        "nameAr": "عين فزة"
+      },
+      {
+        "code": "DZ-13-011",
+        "nameFr": "Honaine",
+        "nameAr": "هنين"
+      },
+      {
+        "code": "DZ-13-012",
+        "nameFr": "Beni Khellad",
+        "nameAr": "بني خلاد"
+      },
+      {
+        "code": "DZ-13-013",
+        "nameFr": "Nedroma",
+        "nameAr": "ندرومة"
+      },
+      {
+        "code": "DZ-13-014",
+        "nameFr": "Djebala",
+        "nameAr": "جبالة"
+      },
+      {
+        "code": "DZ-13-015",
+        "nameFr": "Msirda Fouaga",
+        "nameAr": "مسيردة الفواقة"
+      },
+      {
+        "code": "DZ-13-016",
+        "nameFr": "Marsa Ben M’Hidi",
+        "nameAr": "مرسى بن مهيدي"
+      },
+      {
+        "code": "DZ-13-017",
+        "nameFr": "Sidi Medjahed",
+        "nameAr": "سيدي مجاهد"
+      },
+      {
+        "code": "DZ-13-018",
+        "nameFr": "Beni Boussaid",
+        "nameAr": "بني بوسعيد"
+      },
+      {
+        "code": "DZ-13-019",
+        "nameFr": "Sebdou",
+        "nameAr": "سبدو"
+      },
+      {
+        "code": "DZ-13-020",
+        "nameFr": "Bouhlou",
+        "nameAr": "بوحلو"
+      },
+      {
+        "code": "DZ-13-021",
+        "nameFr": "Sabra",
+        "nameAr": "صبرة"
+      },
+      {
+        "code": "DZ-13-022",
+        "nameFr": "Maghnia",
+        "nameAr": "مغنية"
+      },
+      {
+        "code": "DZ-13-023",
+        "nameFr": "Hammam Boughrara",
+        "nameAr": "حمام بوغرارة"
+      },
+      {
+        "code": "DZ-13-024",
+        "nameFr": "Zenata",
+        "nameAr": "زناتة"
+      },
+      {
+        "code": "DZ-13-025",
+        "nameFr": "Ouled Riyah",
+        "nameAr": "أولاد رياح"
+      },
+      {
+        "code": "DZ-13-026",
+        "nameFr": "Hennaya",
+        "nameAr": "الحناية"
+      },
+      {
+        "code": "DZ-13-027",
+        "nameFr": "Sidi Abdelli",
+        "nameAr": "سيدي العبدلي"
+      },
+      {
+        "code": "DZ-13-028",
+        "nameFr": "Bensekrane",
+        "nameAr": "بن سكران"
+      },
+      {
+        "code": "DZ-13-029",
+        "nameFr": "Fellaoucene",
+        "nameAr": "فلاوسن"
+      },
+      {
+        "code": "DZ-13-030",
+        "nameFr": "Ain Kebira",
+        "nameAr": "عين الكبيرة"
+      },
+      {
+        "code": "DZ-13-031",
+        "nameFr": "Ain Fetah",
+        "nameAr": "عين فتاح"
+      },
+      {
+        "code": "DZ-13-032",
+        "nameFr": "Tlemcen",
+        "nameAr": "تلمسان"
+      },
+      {
+        "code": "DZ-13-033",
+        "nameFr": "Ain Nehala",
+        "nameAr": "عين النحالة"
+      },
+      {
+        "code": "DZ-13-034",
+        "nameFr": "Ain Tallout",
+        "nameAr": "عين تالوت"
+      },
+      {
+        "code": "DZ-13-035",
+        "nameFr": "Ain Youcef",
+        "nameAr": "عين يوسف"
+      },
+      {
+        "code": "DZ-13-036",
+        "nameFr": "Beni Ouarsous",
+        "nameAr": "بني وارسوس"
+      },
+      {
+        "code": "DZ-13-037",
+        "nameFr": "El Fehoul",
+        "nameAr": "الفحول"
+      },
+      {
+        "code": "DZ-13-038",
+        "nameFr": "Remchi",
+        "nameAr": "الرمشي"
+      },
+      {
+        "code": "DZ-13-039",
+        "nameFr": "Sebaa Chioukh",
+        "nameAr": "سبعة شيوخ"
+      },
+      {
+        "code": "DZ-13-040",
+        "nameFr": "Dar Yaghmouracene",
+        "nameAr": "دار يغمراسن"
+      },
+      {
+        "code": "DZ-13-041",
+        "nameFr": "Ghazaouet",
+        "nameAr": "الغزوات"
+      },
+      {
+        "code": "DZ-13-042",
+        "nameFr": "Souahlia",
+        "nameAr": "السواحلية"
+      },
+      {
+        "code": "DZ-13-043",
+        "nameFr": "Tianet",
+        "nameAr": "تيانت"
+      },
+      {
+        "code": "DZ-13-044",
+        "nameFr": "Beni Semiel",
+        "nameAr": "بني صميل"
+      },
+      {
+        "code": "DZ-13-045",
+        "nameFr": "Oued Lakhdar",
+        "nameAr": "وادي الخضر"
+      },
+      {
+        "code": "DZ-13-046",
+        "nameFr": "Ouled Mimoun",
+        "nameAr": "أولاد ميمون"
+      },
+      {
+        "code": "DZ-13-047",
+        "nameFr": "Beni Bahdel",
+        "nameAr": "بني بهدل"
+      },
+      {
+        "code": "DZ-13-048",
+        "nameFr": "Beni Snous",
+        "nameAr": "بني سنوس"
+      },
+      {
+        "code": "DZ-13-049",
+        "nameFr": "Azails",
+        "nameAr": "العزايل"
+      }
+    ]
+  },
+  {
+    "code": "14",
+    "nameFr": "Tiaret",
+    "nameAr": "تيارت",
+    "municipalities": [
+      {
+        "code": "DZ-14-001",
+        "nameFr": "Mahdia",
+        "nameAr": "مهدية"
+      },
+      {
+        "code": "DZ-14-002",
+        "nameFr": "Ain Dzarit",
+        "nameAr": "عين دزاريت"
+      },
+      {
+        "code": "DZ-14-003",
+        "nameFr": "Sebaine",
+        "nameAr": "السبعين"
+      },
+      {
+        "code": "DZ-14-004",
+        "nameFr": "Nadorah",
+        "nameAr": "الناظورة"
+      },
+      {
+        "code": "DZ-14-005",
+        "nameFr": "Faidja",
+        "nameAr": "الفايجة"
+      },
+      {
+        "code": "DZ-14-006",
+        "nameFr": "Sidi Abdelghani",
+        "nameAr": "سي عبد الغني"
+      },
+      {
+        "code": "DZ-14-007",
+        "nameFr": "Sougueur",
+        "nameAr": "السوقر"
+      },
+      {
+        "code": "DZ-14-008",
+        "nameFr": "Tousnina",
+        "nameAr": "توسنينة"
+      },
+      {
+        "code": "DZ-14-009",
+        "nameFr": "Meghila",
+        "nameAr": "مغيلة"
+      },
+      {
+        "code": "DZ-14-010",
+        "nameFr": "Sebt",
+        "nameAr": "السبت"
+      },
+      {
+        "code": "DZ-14-011",
+        "nameFr": "Sidi Hosni",
+        "nameAr": "سيدي حسني"
+      },
+      {
+        "code": "DZ-14-012",
+        "nameFr": "Ain El Hadid",
+        "nameAr": "عين الحديد"
+      },
+      {
+        "code": "DZ-14-013",
+        "nameFr": "Frenda",
+        "nameAr": "فرندة"
+      },
+      {
+        "code": "DZ-14-014",
+        "nameFr": "Takhemaret",
+        "nameAr": "تخمرت"
+      },
+      {
+        "code": "DZ-14-015",
+        "nameFr": "Ain Kermes",
+        "nameAr": "عين كرمس"
+      },
+      {
+        "code": "DZ-14-016",
+        "nameFr": "Djebilet Rosfa",
+        "nameAr": "جبيلات الرصفاء"
+      },
+      {
+        "code": "DZ-14-017",
+        "nameFr": "Madna",
+        "nameAr": "مادنة"
+      },
+      {
+        "code": "DZ-14-018",
+        "nameFr": "Medrissa",
+        "nameAr": "مدريسة"
+      },
+      {
+        "code": "DZ-14-019",
+        "nameFr": "Sidi Abderrahmane",
+        "nameAr": "سيدي عبد الرحمن"
+      },
+      {
+        "code": "DZ-14-020",
+        "nameFr": "Guertoufa",
+        "nameAr": "قرطوفة"
+      },
+      {
+        "code": "DZ-14-021",
+        "nameFr": "Rahouia",
+        "nameAr": "الرحوية"
+      },
+      {
+        "code": "DZ-14-022",
+        "nameFr": "Oued Lili",
+        "nameAr": "وادي ليلي"
+      },
+      {
+        "code": "DZ-14-023",
+        "nameFr": "Sidi Ali Mellal",
+        "nameAr": "سيدي علي ملال"
+      },
+      {
+        "code": "DZ-14-024",
+        "nameFr": "Tidda",
+        "nameAr": "تيدة"
+      },
+      {
+        "code": "DZ-14-025",
+        "nameFr": "Djileli Ben Amar",
+        "nameAr": "جيلالي بن عمار"
+      },
+      {
+        "code": "DZ-14-026",
+        "nameFr": "Mechraa Sfa",
+        "nameAr": "مشرع الصفا"
+      },
+      {
+        "code": "DZ-14-027",
+        "nameFr": "Tagdemt",
+        "nameAr": "تاقدمت"
+      },
+      {
+        "code": "DZ-14-028",
+        "nameFr": "Tiaret",
+        "nameAr": "تيارت"
+      },
+      {
+        "code": "DZ-14-029",
+        "nameFr": "Medroussa",
+        "nameAr": "مدروسة"
+      },
+      {
+        "code": "DZ-14-030",
+        "nameFr": "Mellakou",
+        "nameAr": "ملاكو"
+      },
+      {
+        "code": "DZ-14-031",
+        "nameFr": "Sidi Bakhti",
+        "nameAr": "سيدي بختي"
+      },
+      {
+        "code": "DZ-14-032",
+        "nameFr": "Ain Deheb",
+        "nameAr": "عين الذهب"
+      },
+      {
+        "code": "DZ-14-033",
+        "nameFr": "Chehaima",
+        "nameAr": "شحيمة"
+      },
+      {
+        "code": "DZ-14-034",
+        "nameFr": "Naima",
+        "nameAr": "النعيمة"
+      },
+      {
+        "code": "DZ-14-035",
+        "nameFr": "Ain Bouchekif",
+        "nameAr": "عين بوشقيف"
+      },
+      {
+        "code": "DZ-14-036",
+        "nameFr": "Dahmouni",
+        "nameAr": "دحموني"
+      }
+    ]
+  },
+  {
+    "code": "15",
+    "nameFr": "Tizi Ouzou",
+    "nameAr": "تيزي وزو",
+    "municipalities": [
+      {
+        "code": "DZ-15-001",
+        "nameFr": "Mizrana",
+        "nameAr": "ميزرانـــة"
+      },
+      {
+        "code": "DZ-15-002",
+        "nameFr": "Iflissen",
+        "nameAr": "إفليـــسن"
+      },
+      {
+        "code": "DZ-15-003",
+        "nameFr": "Tigzirt",
+        "nameAr": "تيقـزيرت"
+      },
+      {
+        "code": "DZ-15-004",
+        "nameFr": "Idjeur",
+        "nameAr": "إيجــار"
+      },
+      {
+        "code": "DZ-15-005",
+        "nameFr": "Beni-Zikki",
+        "nameAr": "بني زيكــي"
+      },
+      {
+        "code": "DZ-15-006",
+        "nameFr": "Illoula Oumalou",
+        "nameAr": "إيلولة أومـــالو"
+      },
+      {
+        "code": "DZ-15-007",
+        "nameFr": "Bouzeguene",
+        "nameAr": "بوزقــن"
+      },
+      {
+        "code": "DZ-15-008",
+        "nameFr": "Beni-Douala",
+        "nameAr": "بني دوالة"
+      },
+      {
+        "code": "DZ-15-009",
+        "nameFr": "Beni-Aissi",
+        "nameAr": "بني عيسي"
+      },
+      {
+        "code": "DZ-15-010",
+        "nameFr": "Ait-Mahmoud",
+        "nameAr": "أيت محمود"
+      },
+      {
+        "code": "DZ-15-011",
+        "nameFr": "Beni Zmenzer",
+        "nameAr": "بنــــي زمنزار"
+      },
+      {
+        "code": "DZ-15-012",
+        "nameFr": "Agouni-Gueghrane",
+        "nameAr": "أقني قغران"
+      },
+      {
+        "code": "DZ-15-013",
+        "nameFr": "Ait Bouaddou",
+        "nameAr": "أيت بــوادو"
+      },
+      {
+        "code": "DZ-15-014",
+        "nameFr": "Ouadhias",
+        "nameAr": "واضية"
+      },
+      {
+        "code": "DZ-15-015",
+        "nameFr": "Tizi N'tleta",
+        "nameAr": "تيزي نثلاثة"
+      },
+      {
+        "code": "DZ-15-016",
+        "nameFr": "Aghribs",
+        "nameAr": "أغريب"
+      },
+      {
+        "code": "DZ-15-017",
+        "nameFr": "Ait-Chafaa",
+        "nameAr": "أيت شافع"
+      },
+      {
+        "code": "DZ-15-018",
+        "nameFr": "Akerrou",
+        "nameAr": "أقرو"
+      },
+      {
+        "code": "DZ-15-019",
+        "nameFr": "Azeffoun",
+        "nameAr": "أزفون"
+      },
+      {
+        "code": "DZ-15-020",
+        "nameFr": "Assi-Youcef",
+        "nameAr": "أسي يوسف"
+      },
+      {
+        "code": "DZ-15-021",
+        "nameFr": "Boghni",
+        "nameAr": "بوغني"
+      },
+      {
+        "code": "DZ-15-022",
+        "nameFr": "Bounouh",
+        "nameAr": "بونوح"
+      },
+      {
+        "code": "DZ-15-023",
+        "nameFr": "Mechtras",
+        "nameAr": "مشطراس"
+      },
+      {
+        "code": "DZ-15-024",
+        "nameFr": "Draa-Ben-Khedda",
+        "nameAr": "ذراع بن خدة"
+      },
+      {
+        "code": "DZ-15-025",
+        "nameFr": "Sidi Namane",
+        "nameAr": "سيدي نعمان"
+      },
+      {
+        "code": "DZ-15-026",
+        "nameFr": "Tadmait",
+        "nameAr": "تادمايت"
+      },
+      {
+        "code": "DZ-15-027",
+        "nameFr": "Tirmitine",
+        "nameAr": "تيرمتين"
+      },
+      {
+        "code": "DZ-15-028",
+        "nameFr": "Ait Boumahdi",
+        "nameAr": "أيت بومهدي"
+      },
+      {
+        "code": "DZ-15-029",
+        "nameFr": "Ait-Toudert",
+        "nameAr": "أيت تودرت"
+      },
+      {
+        "code": "DZ-15-030",
+        "nameFr": "Ouacif",
+        "nameAr": "واسيف"
+      },
+      {
+        "code": "DZ-15-031",
+        "nameFr": "Ait Khellili",
+        "nameAr": "أيت خليلي"
+      },
+      {
+        "code": "DZ-15-032",
+        "nameFr": "Mekla",
+        "nameAr": "مقــلع"
+      },
+      {
+        "code": "DZ-15-033",
+        "nameFr": "Souama",
+        "nameAr": "صوامـــع"
+      },
+      {
+        "code": "DZ-15-034",
+        "nameFr": "Beni-Yenni",
+        "nameAr": "بني يني"
+      },
+      {
+        "code": "DZ-15-035",
+        "nameFr": "Iboudrarene",
+        "nameAr": "إبودرارن"
+      },
+      {
+        "code": "DZ-15-036",
+        "nameFr": "Yatafene",
+        "nameAr": "يطــافن"
+      },
+      {
+        "code": "DZ-15-037",
+        "nameFr": "Tizi-Ouzou",
+        "nameAr": "تيزي وزو"
+      },
+      {
+        "code": "DZ-15-038",
+        "nameFr": "Abi-Youcef",
+        "nameAr": "أبي يوسف"
+      },
+      {
+        "code": "DZ-15-039",
+        "nameFr": "Ain-El-Hammam",
+        "nameAr": "عين الحمام"
+      },
+      {
+        "code": "DZ-15-040",
+        "nameFr": "Ait-Yahia",
+        "nameAr": "أيت يحيى"
+      },
+      {
+        "code": "DZ-15-041",
+        "nameFr": "Akbil",
+        "nameAr": "اقبيل"
+      },
+      {
+        "code": "DZ-15-042",
+        "nameFr": "Boudjima",
+        "nameAr": "بوجيمة"
+      },
+      {
+        "code": "DZ-15-043",
+        "nameFr": "Makouda",
+        "nameAr": "ماكودة"
+      },
+      {
+        "code": "DZ-15-044",
+        "nameFr": "Ain-Zaouia",
+        "nameAr": "عين الزاوية"
+      },
+      {
+        "code": "DZ-15-045",
+        "nameFr": "Ait Yahia Moussa",
+        "nameAr": "أيت يحي موسى"
+      },
+      {
+        "code": "DZ-15-046",
+        "nameFr": "Draa-El-Mizan",
+        "nameAr": "ذراع الميزان"
+      },
+      {
+        "code": "DZ-15-047",
+        "nameFr": "Frikat",
+        "nameAr": "فريقات"
+      },
+      {
+        "code": "DZ-15-048",
+        "nameFr": "M'kira",
+        "nameAr": "مكيرة"
+      },
+      {
+        "code": "DZ-15-049",
+        "nameFr": "Tizi-Gheniff",
+        "nameAr": "تيزي غنيف"
+      },
+      {
+        "code": "DZ-15-050",
+        "nameFr": "Illilten",
+        "nameAr": "إيلـيــلتـن"
+      },
+      {
+        "code": "DZ-15-051",
+        "nameFr": "Imsouhal",
+        "nameAr": "إمســوحال"
+      },
+      {
+        "code": "DZ-15-052",
+        "nameFr": "Iferhounene",
+        "nameAr": "إفــرحــونان"
+      },
+      {
+        "code": "DZ-15-053",
+        "nameFr": "Azazga",
+        "nameAr": "عزازقة"
+      },
+      {
+        "code": "DZ-15-054",
+        "nameFr": "Freha",
+        "nameAr": "فريحة"
+      },
+      {
+        "code": "DZ-15-055",
+        "nameFr": "Ifigha",
+        "nameAr": "إيفيغاء"
+      },
+      {
+        "code": "DZ-15-056",
+        "nameFr": "Yakourene",
+        "nameAr": "إعــكورن"
+      },
+      {
+        "code": "DZ-15-057",
+        "nameFr": "Zekri",
+        "nameAr": "زكري"
+      },
+      {
+        "code": "DZ-15-058",
+        "nameFr": "Ait Aggouacha",
+        "nameAr": "أيت عقـواشة"
+      },
+      {
+        "code": "DZ-15-059",
+        "nameFr": "Irdjen",
+        "nameAr": "إيرجـــن"
+      },
+      {
+        "code": "DZ-15-060",
+        "nameFr": "Larbaa Nath Irathen",
+        "nameAr": "الأربعــاء ناث إيراثن"
+      },
+      {
+        "code": "DZ-15-061",
+        "nameFr": "Ait-Oumalou",
+        "nameAr": "أيت  أومالو"
+      },
+      {
+        "code": "DZ-15-062",
+        "nameFr": "Tizi-Rached",
+        "nameAr": "تيزي راشد"
+      },
+      {
+        "code": "DZ-15-063",
+        "nameFr": "Ait-Aissa-Mimoun",
+        "nameAr": "أيت عيسى ميمون"
+      },
+      {
+        "code": "DZ-15-064",
+        "nameFr": "Ouaguenoun",
+        "nameAr": "واقنون"
+      },
+      {
+        "code": "DZ-15-065",
+        "nameFr": "Timizart",
+        "nameAr": "تيمـيزار"
+      },
+      {
+        "code": "DZ-15-066",
+        "nameFr": "Maatkas",
+        "nameAr": "معـــاتقة"
+      },
+      {
+        "code": "DZ-15-067",
+        "nameFr": "Souk-El-Tenine",
+        "nameAr": "سوق الإثنين"
+      }
+    ]
+  },
+  {
+    "code": "16",
+    "nameFr": "Alger",
+    "nameAr": "الجزائر",
+    "municipalities": [
+      {
+        "code": "DZ-16-001",
+        "nameFr": "Hussein Dey",
+        "nameAr": "حسين داي"
+      },
+      {
+        "code": "DZ-16-002",
+        "nameFr": "Kouba",
+        "nameAr": "القبة"
+      },
+      {
+        "code": "DZ-16-003",
+        "nameFr": "Mohamed Belouzdad",
+        "nameAr": "محمد بلوزداد"
+      },
+      {
+        "code": "DZ-16-004",
+        "nameFr": "El Magharia",
+        "nameAr": "المغارية"
+      },
+      {
+        "code": "DZ-16-005",
+        "nameFr": "Les Eucalyptus",
+        "nameAr": "الكاليتوس"
+      },
+      {
+        "code": "DZ-16-006",
+        "nameFr": "Sidi Moussa",
+        "nameAr": "سيدي موسى"
+      },
+      {
+        "code": "DZ-16-007",
+        "nameFr": "Baraki",
+        "nameAr": "براقي"
+      },
+      {
+        "code": "DZ-16-008",
+        "nameFr": "Ain Taya",
+        "nameAr": "عين طاية"
+      },
+      {
+        "code": "DZ-16-009",
+        "nameFr": "Bab Ezzouar",
+        "nameAr": "باب الزوار"
+      },
+      {
+        "code": "DZ-16-010",
+        "nameFr": "Bordj El Kiffan",
+        "nameAr": "برج الكيفان"
+      },
+      {
+        "code": "DZ-16-011",
+        "nameFr": "Dar El Beida",
+        "nameAr": "الدار البيضاء"
+      },
+      {
+        "code": "DZ-16-012",
+        "nameFr": "Mohammadia",
+        "nameAr": "المحمدية"
+      },
+      {
+        "code": "DZ-16-013",
+        "nameFr": "Bordj El Bahri",
+        "nameAr": "برج البحري"
+      },
+      {
+        "code": "DZ-16-014",
+        "nameFr": "El Marsa",
+        "nameAr": "المرسى"
+      },
+      {
+        "code": "DZ-16-015",
+        "nameFr": "Bir Touta",
+        "nameAr": "بئر توتة"
+      },
+      {
+        "code": "DZ-16-016",
+        "nameFr": "Ouled Chebel",
+        "nameAr": "اولاد شبل"
+      },
+      {
+        "code": "DZ-16-017",
+        "nameFr": "Tessala El Merdja",
+        "nameAr": "تسالة المرجة"
+      },
+      {
+        "code": "DZ-16-018",
+        "nameFr": "Herraoua",
+        "nameAr": "هراوة"
+      },
+      {
+        "code": "DZ-16-019",
+        "nameFr": "Reghaia",
+        "nameAr": "رغاية"
+      },
+      {
+        "code": "DZ-16-020",
+        "nameFr": "Rouiba",
+        "nameAr": "الرويبة"
+      },
+      {
+        "code": "DZ-16-021",
+        "nameFr": "Maalma",
+        "nameAr": "المعالمة"
+      },
+      {
+        "code": "DZ-16-022",
+        "nameFr": "Rahmania",
+        "nameAr": "الرحمانية"
+      },
+      {
+        "code": "DZ-16-023",
+        "nameFr": "Souidania",
+        "nameAr": "سويدانية"
+      },
+      {
+        "code": "DZ-16-024",
+        "nameFr": "Staoueli",
+        "nameAr": "سطاوالي"
+      },
+      {
+        "code": "DZ-16-025",
+        "nameFr": "Zeralda",
+        "nameAr": "زرالدة"
+      },
+      {
+        "code": "DZ-16-026",
+        "nameFr": "Baba Hassen",
+        "nameAr": "بابا حسن"
+      },
+      {
+        "code": "DZ-16-027",
+        "nameFr": "Douira",
+        "nameAr": "الدويرة"
+      },
+      {
+        "code": "DZ-16-028",
+        "nameFr": "Draria",
+        "nameAr": "الدرارية"
+      },
+      {
+        "code": "DZ-16-029",
+        "nameFr": "El Achour",
+        "nameAr": "العاشور"
+      },
+      {
+        "code": "DZ-16-030",
+        "nameFr": "Khraissia",
+        "nameAr": "الخرايسية"
+      },
+      {
+        "code": "DZ-16-031",
+        "nameFr": "Ain Benian",
+        "nameAr": "عين بنيان"
+      },
+      {
+        "code": "DZ-16-032",
+        "nameFr": "Cheraga",
+        "nameAr": "الشراقة"
+      },
+      {
+        "code": "DZ-16-033",
+        "nameFr": "Dely Ibrahim",
+        "nameAr": "دالي ابراهيم"
+      },
+      {
+        "code": "DZ-16-034",
+        "nameFr": "Ouled Fayet",
+        "nameAr": "اولاد فايت"
+      },
+      {
+        "code": "DZ-16-035",
+        "nameFr": "Hammamet",
+        "nameAr": "الحمامات"
+      },
+      {
+        "code": "DZ-16-036",
+        "nameFr": "Alger Centre",
+        "nameAr": "الجزائر الوسطى"
+      },
+      {
+        "code": "DZ-16-037",
+        "nameFr": "El Madania",
+        "nameAr": "المدنية"
+      },
+      {
+        "code": "DZ-16-038",
+        "nameFr": "El Mouradia",
+        "nameAr": "المرادية"
+      },
+      {
+        "code": "DZ-16-039",
+        "nameFr": "Sidi M'hamed",
+        "nameAr": "سيدي امحمد"
+      },
+      {
+        "code": "DZ-16-040",
+        "nameFr": "Sehaoula",
+        "nameAr": "السحاولة"
+      },
+      {
+        "code": "DZ-16-041",
+        "nameFr": "Bir Mourad Rais",
+        "nameAr": "بئر مراد رايس"
+      },
+      {
+        "code": "DZ-16-042",
+        "nameFr": "Birkhadem",
+        "nameAr": "بئر خادم"
+      },
+      {
+        "code": "DZ-16-043",
+        "nameFr": "Djasr Kasentina",
+        "nameAr": "جسر قسنطينة"
+      },
+      {
+        "code": "DZ-16-044",
+        "nameFr": "Hydra",
+        "nameAr": "حيدرة"
+      },
+      {
+        "code": "DZ-16-045",
+        "nameFr": "Bologhine Ibnou Ziri",
+        "nameAr": "بولوغين بن زيري"
+      },
+      {
+        "code": "DZ-16-046",
+        "nameFr": "Casbah",
+        "nameAr": "القصبة"
+      },
+      {
+        "code": "DZ-16-047",
+        "nameFr": "Oued Koriche",
+        "nameAr": "وادي قريش"
+      },
+      {
+        "code": "DZ-16-048",
+        "nameFr": "Rais Hamidou",
+        "nameAr": "الرايس حميدو"
+      },
+      {
+        "code": "DZ-16-049",
+        "nameFr": "Bab El Oued",
+        "nameAr": "باب الوادي"
+      },
+      {
+        "code": "DZ-16-050",
+        "nameFr": "Ben Aknoun",
+        "nameAr": "ابن عكنون"
+      },
+      {
+        "code": "DZ-16-051",
+        "nameFr": "Beni Messous",
+        "nameAr": "بني مسوس"
+      },
+      {
+        "code": "DZ-16-052",
+        "nameFr": "Bouzareah",
+        "nameAr": "بوزريعة"
+      },
+      {
+        "code": "DZ-16-053",
+        "nameFr": "El Biar",
+        "nameAr": "الابيار"
+      },
+      {
+        "code": "DZ-16-054",
+        "nameFr": "Bachedjerah",
+        "nameAr": "باش جراح"
+      },
+      {
+        "code": "DZ-16-055",
+        "nameFr": "Bourouba",
+        "nameAr": "بوروبة"
+      },
+      {
+        "code": "DZ-16-056",
+        "nameFr": "El Harrach",
+        "nameAr": "الحراش"
+      },
+      {
+        "code": "DZ-16-057",
+        "nameFr": "Oued Smar",
+        "nameAr": "وادي السمار"
+      }
+    ]
+  },
+  {
+    "code": "17",
+    "nameFr": "Djelfa",
+    "nameAr": "الجلفة",
+    "municipalities": [
+      {
+        "code": "DZ-17-001",
+        "nameFr": "Hassi El Euch",
+        "nameAr": "حاسي العش"
+      },
+      {
+        "code": "DZ-17-002",
+        "nameFr": "Zaafrane",
+        "nameAr": "زعفران"
+      },
+      {
+        "code": "DZ-17-003",
+        "nameFr": "Ain Maabed",
+        "nameAr": "عين معبد"
+      },
+      {
+        "code": "DZ-17-004",
+        "nameFr": "Hassi Bahbah",
+        "nameAr": "حاسي بحبح"
+      },
+      {
+        "code": "DZ-17-005",
+        "nameFr": "Ain El Ibel",
+        "nameAr": "عين الإبل"
+      },
+      {
+        "code": "DZ-17-006",
+        "nameFr": "Tadmit",
+        "nameAr": "تعظميت"
+      },
+      {
+        "code": "DZ-17-007",
+        "nameFr": "Zaccar",
+        "nameAr": "زكار"
+      },
+      {
+        "code": "DZ-17-008",
+        "nameFr": "Moudjbara",
+        "nameAr": "مجبارة"
+      },
+      {
+        "code": "DZ-17-009",
+        "nameFr": "El Gueddid",
+        "nameAr": "القديد"
+      },
+      {
+        "code": "DZ-17-010",
+        "nameFr": "Charef",
+        "nameAr": "الشارف"
+      },
+      {
+        "code": "DZ-17-011",
+        "nameFr": "Ben Yaagoub",
+        "nameAr": "بن يعقوب"
+      },
+      {
+        "code": "DZ-17-012",
+        "nameFr": "Sidi Baizid",
+        "nameAr": "سيدي بايزيد"
+      },
+      {
+        "code": "DZ-17-013",
+        "nameFr": "M’Liliha",
+        "nameAr": "مليليحة"
+      },
+      {
+        "code": "DZ-17-014",
+        "nameFr": "Dar Chioukh",
+        "nameAr": "دار الشيوخ"
+      },
+      {
+        "code": "DZ-17-015",
+        "nameFr": "Douis",
+        "nameAr": "دويس"
+      },
+      {
+        "code": "DZ-17-016",
+        "nameFr": "El Idrissia",
+        "nameAr": "الادريسية"
+      },
+      {
+        "code": "DZ-17-017",
+        "nameFr": "Ain Chouhada",
+        "nameAr": "عين الشهداء"
+      },
+      {
+        "code": "DZ-17-018",
+        "nameFr": "Djelfa",
+        "nameAr": "الجلفة"
+      }
+    ]
+  },
+  {
+    "code": "18",
+    "nameFr": "Jijel",
+    "nameAr": "جيجل",
+    "municipalities": [
+      {
+        "code": "DZ-18-001",
+        "nameFr": "Jijel",
+        "nameAr": "جيجل"
+      },
+      {
+        "code": "DZ-18-002",
+        "nameFr": "El Aouana",
+        "nameAr": "العوانة"
+      },
+      {
+        "code": "DZ-18-003",
+        "nameFr": "Selma Benziada",
+        "nameAr": "سلمى بن زيادة"
+      },
+      {
+        "code": "DZ-18-004",
+        "nameFr": "Erraguene Souissi",
+        "nameAr": "أراقن سويسي"
+      },
+      {
+        "code": "DZ-18-005",
+        "nameFr": "Ziama Mansouriah",
+        "nameAr": "زيامة منصورية"
+      },
+      {
+        "code": "DZ-18-006",
+        "nameFr": "Boussif Ouled Askeur",
+        "nameAr": "بوسيف أولاد عسكر"
+      },
+      {
+        "code": "DZ-18-007",
+        "nameFr": "Chahna",
+        "nameAr": "الشحنة"
+      },
+      {
+        "code": "DZ-18-008",
+        "nameFr": "Emir Abdelkader",
+        "nameAr": "الامير عبد القادر"
+      },
+      {
+        "code": "DZ-18-009",
+        "nameFr": "Oudjana",
+        "nameAr": "وجانة"
+      },
+      {
+        "code": "DZ-18-010",
+        "nameFr": "Taher",
+        "nameAr": "الطاهير"
+      },
+      {
+        "code": "DZ-18-011",
+        "nameFr": "Chekfa",
+        "nameAr": "الشقفة"
+      },
+      {
+        "code": "DZ-18-012",
+        "nameFr": "El Kennar Nouchfi",
+        "nameAr": "القنار نشفي"
+      },
+      {
+        "code": "DZ-18-013",
+        "nameFr": "Sidi Abdelaziz",
+        "nameAr": "سيدي عبد العزيز"
+      },
+      {
+        "code": "DZ-18-014",
+        "nameFr": "Bordj T'har",
+        "nameAr": "برج الطهر"
+      },
+      {
+        "code": "DZ-18-015",
+        "nameFr": "El Milia",
+        "nameAr": "الميلية"
+      },
+      {
+        "code": "DZ-18-016",
+        "nameFr": "Ouled Yahia Khadrouch",
+        "nameAr": "أولاد يحيى خدروش"
+      },
+      {
+        "code": "DZ-18-017",
+        "nameFr": "Ouled Rabah",
+        "nameAr": "أولاد رابح"
+      },
+      {
+        "code": "DZ-18-018",
+        "nameFr": "Sidi Marouf",
+        "nameAr": "سيدي معروف"
+      },
+      {
+        "code": "DZ-18-019",
+        "nameFr": "Ghebala",
+        "nameAr": "غبالة"
+      },
+      {
+        "code": "DZ-18-020",
+        "nameFr": "Settara",
+        "nameAr": "السطارة"
+      },
+      {
+        "code": "DZ-18-021",
+        "nameFr": "Bouraoui Belhadef",
+        "nameAr": "بوراوي بلهادف"
+      },
+      {
+        "code": "DZ-18-022",
+        "nameFr": "El Ancer",
+        "nameAr": "العنصر"
+      },
+      {
+        "code": "DZ-18-023",
+        "nameFr": "Khiri Oued Adjoul",
+        "nameAr": "خيري واد عجول"
+      },
+      {
+        "code": "DZ-18-024",
+        "nameFr": "Djemaa Beni Habibi",
+        "nameAr": "الجمعة بني حبيبي"
+      },
+      {
+        "code": "DZ-18-025",
+        "nameFr": "Djimla",
+        "nameAr": "جيملة"
+      },
+      {
+        "code": "DZ-18-026",
+        "nameFr": "Boudria Beniyadjis",
+        "nameAr": "بودريعة بني  ياجيس"
+      },
+      {
+        "code": "DZ-18-027",
+        "nameFr": "Kaous",
+        "nameAr": "قاوس"
+      },
+      {
+        "code": "DZ-18-028",
+        "nameFr": "Texenna",
+        "nameAr": "تاكسنة"
+      }
+    ]
+  },
+  {
+    "code": "19",
+    "nameFr": "Setif",
+    "nameAr": "سطيف",
+    "municipalities": [
+      {
+        "code": "DZ-19-001",
+        "nameFr": "Rosfa",
+        "nameAr": "الرصفة"
+      },
+      {
+        "code": "DZ-19-002",
+        "nameFr": "Boutaleb",
+        "nameAr": "بوطالب"
+      },
+      {
+        "code": "DZ-19-003",
+        "nameFr": "Hamma",
+        "nameAr": "الحامة"
+      },
+      {
+        "code": "DZ-19-004",
+        "nameFr": "Ouled Tebben",
+        "nameAr": "أولاد تبان"
+      },
+      {
+        "code": "DZ-19-005",
+        "nameFr": "Salah Bey",
+        "nameAr": "صالح باي"
+      },
+      {
+        "code": "DZ-19-006",
+        "nameFr": "Oued El Bared",
+        "nameAr": "واد البارد"
+      },
+      {
+        "code": "DZ-19-007",
+        "nameFr": "Tizi N'bechar",
+        "nameAr": "تيزي نبشار"
+      },
+      {
+        "code": "DZ-19-008",
+        "nameFr": "Amoucha",
+        "nameAr": "عموشة"
+      },
+      {
+        "code": "DZ-19-009",
+        "nameFr": "Mezloug",
+        "nameAr": "مزلوق"
+      },
+      {
+        "code": "DZ-19-010",
+        "nameFr": "El Ouricia",
+        "nameAr": "أوريسيا"
+      },
+      {
+        "code": "DZ-19-011",
+        "nameFr": "Ain Abessa",
+        "nameAr": "عين عباسة"
+      },
+      {
+        "code": "DZ-19-012",
+        "nameFr": "Ain Arnat",
+        "nameAr": "عين أرنات"
+      },
+      {
+        "code": "DZ-19-013",
+        "nameFr": "Guellal",
+        "nameAr": "قلال"
+      },
+      {
+        "code": "DZ-19-014",
+        "nameFr": "Kasr El Abtal",
+        "nameAr": "قصر الابطال"
+      },
+      {
+        "code": "DZ-19-015",
+        "nameFr": "Ouled Si Ahmed",
+        "nameAr": "أولاد سي أحمد"
+      },
+      {
+        "code": "DZ-19-016",
+        "nameFr": "Ain Oulmene",
+        "nameAr": "عين ولمان"
+      },
+      {
+        "code": "DZ-19-017",
+        "nameFr": "Ait Naoual Mezada",
+        "nameAr": "أيت نوال مزادة"
+      },
+      {
+        "code": "DZ-19-018",
+        "nameFr": "Ait-Tizi",
+        "nameAr": "ايت تيزي"
+      },
+      {
+        "code": "DZ-19-019",
+        "nameFr": "Bouandas",
+        "nameAr": "بوعنداس"
+      },
+      {
+        "code": "DZ-19-020",
+        "nameFr": "Bousselam",
+        "nameAr": "بوسلام"
+      },
+      {
+        "code": "DZ-19-021",
+        "nameFr": "Hamam Soukhna",
+        "nameAr": "حمام السخنة"
+      },
+      {
+        "code": "DZ-19-022",
+        "nameFr": "Taya",
+        "nameAr": "الطاية"
+      },
+      {
+        "code": "DZ-19-023",
+        "nameFr": "Tella",
+        "nameAr": "التلة"
+      },
+      {
+        "code": "DZ-19-024",
+        "nameFr": "Ain Azel",
+        "nameAr": "عين أزال"
+      },
+      {
+        "code": "DZ-19-025",
+        "nameFr": "Ain Lahdjar",
+        "nameAr": "عين الحجر"
+      },
+      {
+        "code": "DZ-19-026",
+        "nameFr": "Beidha Bordj",
+        "nameAr": "بيضاء برج"
+      },
+      {
+        "code": "DZ-19-027",
+        "nameFr": "Bir Haddada",
+        "nameAr": "بئر حدادة"
+      },
+      {
+        "code": "DZ-19-028",
+        "nameFr": "Guenzet",
+        "nameAr": "قنزات"
+      },
+      {
+        "code": "DZ-19-029",
+        "nameFr": "Harbil",
+        "nameAr": "حربيل"
+      },
+      {
+        "code": "DZ-19-030",
+        "nameFr": "Ain-Roua",
+        "nameAr": "عين الروى"
+      },
+      {
+        "code": "DZ-19-031",
+        "nameFr": "Beni Oussine",
+        "nameAr": "بني وسين"
+      },
+      {
+        "code": "DZ-19-032",
+        "nameFr": "Bougaa",
+        "nameAr": "بوقاعة"
+      },
+      {
+        "code": "DZ-19-033",
+        "nameFr": "Draa-Kebila",
+        "nameAr": "ذراع قبيلة"
+      },
+      {
+        "code": "DZ-19-034",
+        "nameFr": "Hammam Guergour",
+        "nameAr": "حمام قرقور"
+      },
+      {
+        "code": "DZ-19-035",
+        "nameFr": "Setif",
+        "nameAr": "سطيف"
+      },
+      {
+        "code": "DZ-19-036",
+        "nameFr": "Ain El Kebira",
+        "nameAr": "عين الكبيرة"
+      },
+      {
+        "code": "DZ-19-037",
+        "nameFr": "Dehamcha",
+        "nameAr": "الدهامشة"
+      },
+      {
+        "code": "DZ-19-038",
+        "nameFr": "Ouled Addouane",
+        "nameAr": "أولاد عدوان"
+      },
+      {
+        "code": "DZ-19-039",
+        "nameFr": "Ain-Sebt",
+        "nameAr": "عين السبت"
+      },
+      {
+        "code": "DZ-19-040",
+        "nameFr": "Beni-Aziz",
+        "nameAr": "بني عزيز"
+      },
+      {
+        "code": "DZ-19-041",
+        "nameFr": "Maaouia",
+        "nameAr": "معاوية"
+      },
+      {
+        "code": "DZ-19-042",
+        "nameFr": "Bellaa",
+        "nameAr": "بلاعة"
+      },
+      {
+        "code": "DZ-19-043",
+        "nameFr": "Bir-El-Arch",
+        "nameAr": "بئر العرش"
+      },
+      {
+        "code": "DZ-19-044",
+        "nameFr": "El-Ouldja",
+        "nameAr": "الولجة"
+      },
+      {
+        "code": "DZ-19-045",
+        "nameFr": "Tachouda",
+        "nameAr": "تاشودة"
+      },
+      {
+        "code": "DZ-19-046",
+        "nameFr": "Tala-Ifacene",
+        "nameAr": "تالة إيفاسن"
+      },
+      {
+        "code": "DZ-19-047",
+        "nameFr": "Maouaklane",
+        "nameAr": "ماوكلان"
+      },
+      {
+        "code": "DZ-19-048",
+        "nameFr": "Serdj-El-Ghoul",
+        "nameAr": "سرج الغول"
+      },
+      {
+        "code": "DZ-19-049",
+        "nameFr": "Babor",
+        "nameAr": "بابور"
+      },
+      {
+        "code": "DZ-19-050",
+        "nameFr": "Guidjel",
+        "nameAr": "قجال"
+      },
+      {
+        "code": "DZ-19-051",
+        "nameFr": "Ouled Sabor",
+        "nameAr": "أولاد صابر"
+      },
+      {
+        "code": "DZ-19-052",
+        "nameFr": "Bazer-Sakra",
+        "nameAr": "بازر سكرة"
+      },
+      {
+        "code": "DZ-19-053",
+        "nameFr": "El Eulma",
+        "nameAr": "العلمة"
+      },
+      {
+        "code": "DZ-19-054",
+        "nameFr": "Guelta Zerka",
+        "nameAr": "قلتة زرقاء"
+      },
+      {
+        "code": "DZ-19-055",
+        "nameFr": "Beni Fouda",
+        "nameAr": "بني فودة"
+      },
+      {
+        "code": "DZ-19-056",
+        "nameFr": "Djemila",
+        "nameAr": "جميلة"
+      },
+      {
+        "code": "DZ-19-057",
+        "nameFr": "Ain-Legradj",
+        "nameAr": "عين لقراج"
+      },
+      {
+        "code": "DZ-19-058",
+        "nameFr": "Beni Chebana",
+        "nameAr": "بني شبانة"
+      },
+      {
+        "code": "DZ-19-059",
+        "nameFr": "Beni Ourtilane",
+        "nameAr": "بني ورتيلان"
+      },
+      {
+        "code": "DZ-19-060",
+        "nameFr": "Beni-Mouhli",
+        "nameAr": "بني موحلي"
+      }
+    ]
+  },
+  {
+    "code": "20",
+    "nameFr": "Saida",
+    "nameAr": "سعيدة",
+    "municipalities": [
+      {
+        "code": "DZ-20-001",
+        "nameFr": "Saida",
+        "nameAr": "سعيدة"
+      },
+      {
+        "code": "DZ-20-002",
+        "nameFr": "Tircine",
+        "nameAr": "تيرسين"
+      },
+      {
+        "code": "DZ-20-003",
+        "nameFr": "Ouled Brahim",
+        "nameAr": "أولاد إبراهيم"
+      },
+      {
+        "code": "DZ-20-004",
+        "nameFr": "Ain Soltane",
+        "nameAr": "عين السلطان"
+      },
+      {
+        "code": "DZ-20-005",
+        "nameFr": "Maamora",
+        "nameAr": "المعمورة"
+      },
+      {
+        "code": "DZ-20-006",
+        "nameFr": "El Hassasna",
+        "nameAr": "الحساسنة"
+      },
+      {
+        "code": "DZ-20-007",
+        "nameFr": "Ain Sekhouna",
+        "nameAr": "عين السخونة"
+      },
+      {
+        "code": "DZ-20-008",
+        "nameFr": "Sidi Boubekeur",
+        "nameAr": "سيدي بوبكر"
+      },
+      {
+        "code": "DZ-20-009",
+        "nameFr": "Ouled Khaled",
+        "nameAr": "أولاد خالد"
+      },
+      {
+        "code": "DZ-20-010",
+        "nameFr": "Hounet",
+        "nameAr": "هونت"
+      },
+      {
+        "code": "DZ-20-011",
+        "nameFr": "Sidi Amar",
+        "nameAr": "سيدي عمر"
+      },
+      {
+        "code": "DZ-20-012",
+        "nameFr": "Youb",
+        "nameAr": "يوب"
+      },
+      {
+        "code": "DZ-20-013",
+        "nameFr": "Doui Thabet",
+        "nameAr": "دوي ثابت"
+      },
+      {
+        "code": "DZ-20-014",
+        "nameFr": "Sidi Ahmed",
+        "nameAr": "سيدي احمد"
+      },
+      {
+        "code": "DZ-20-015",
+        "nameFr": "Moulay Larbi",
+        "nameAr": "مولاي العربي"
+      },
+      {
+        "code": "DZ-20-016",
+        "nameFr": "Ain El Hadjar",
+        "nameAr": "عين الحجر"
+      }
+    ]
+  },
+  {
+    "code": "21",
+    "nameFr": "Skikda",
+    "nameAr": "سكيكدة",
+    "municipalities": [
+      {
+        "code": "DZ-21-001",
+        "nameFr": "Ain Bouziane",
+        "nameAr": "عين بوزيان"
+      },
+      {
+        "code": "DZ-21-002",
+        "nameFr": "Beni Oulbane",
+        "nameAr": "بني ولبان"
+      },
+      {
+        "code": "DZ-21-003",
+        "nameFr": "Sidi Mezghiche",
+        "nameAr": "سيدي مزغيش"
+      },
+      {
+        "code": "DZ-21-004",
+        "nameFr": "Salah Bouchaour",
+        "nameAr": "صالح بو الشعور"
+      },
+      {
+        "code": "DZ-21-005",
+        "nameFr": "Zerdezas",
+        "nameAr": "زردازة"
+      },
+      {
+        "code": "DZ-21-006",
+        "nameFr": "Ouled Habbaba",
+        "nameAr": "أولاد حبابة"
+      },
+      {
+        "code": "DZ-21-007",
+        "nameFr": "Emjez Edchich",
+        "nameAr": "مجاز الدشيش"
+      },
+      {
+        "code": "DZ-21-008",
+        "nameFr": "El Arrouch",
+        "nameAr": "الحروش"
+      },
+      {
+        "code": "DZ-21-009",
+        "nameFr": "El Hadaiek",
+        "nameAr": "الحدائق"
+      },
+      {
+        "code": "DZ-21-010",
+        "nameFr": "Bouchetata",
+        "nameAr": "بوشطاطة"
+      },
+      {
+        "code": "DZ-21-011",
+        "nameFr": "Ain Zouit",
+        "nameAr": "عين زويت"
+      },
+      {
+        "code": "DZ-21-012",
+        "nameFr": "Beni Bechir",
+        "nameAr": "بني بشير"
+      },
+      {
+        "code": "DZ-21-013",
+        "nameFr": "Ramdane Djamel",
+        "nameAr": "رمضان جمال"
+      },
+      {
+        "code": "DZ-21-014",
+        "nameFr": "Bin El Ouiden",
+        "nameAr": "بين الويدان"
+      },
+      {
+        "code": "DZ-21-015",
+        "nameFr": "Tamalous",
+        "nameAr": "تمالوس"
+      },
+      {
+        "code": "DZ-21-016",
+        "nameFr": "Kerkara",
+        "nameAr": "الكركرة"
+      },
+      {
+        "code": "DZ-21-017",
+        "nameFr": "Ain Kechra",
+        "nameAr": "عين قشرة"
+      },
+      {
+        "code": "DZ-21-018",
+        "nameFr": "Ouldja Boulbalout",
+        "nameAr": "الولجة بولبلوط"
+      },
+      {
+        "code": "DZ-21-019",
+        "nameFr": "Oum Toub",
+        "nameAr": "أم الطوب"
+      },
+      {
+        "code": "DZ-21-020",
+        "nameFr": "El Ghedir",
+        "nameAr": "الغدير"
+      },
+      {
+        "code": "DZ-21-021",
+        "nameFr": "Es Sebt",
+        "nameAr": "السبت"
+      },
+      {
+        "code": "DZ-21-022",
+        "nameFr": "Ain Charchar",
+        "nameAr": "عين شرشار"
+      },
+      {
+        "code": "DZ-21-023",
+        "nameFr": "Azzaba",
+        "nameAr": "عزابة"
+      },
+      {
+        "code": "DZ-21-024",
+        "nameFr": "Djendel Saadi Mohamed",
+        "nameAr": "جندل سعدي محمد"
+      },
+      {
+        "code": "DZ-21-025",
+        "nameFr": "Zitouna",
+        "nameAr": "الزيتونة"
+      },
+      {
+        "code": "DZ-21-026",
+        "nameFr": "Kanoua",
+        "nameAr": "قنواع"
+      },
+      {
+        "code": "DZ-21-027",
+        "nameFr": "Ouled Attia",
+        "nameAr": "أولاد عطية"
+      },
+      {
+        "code": "DZ-21-028",
+        "nameFr": "Oued Zhour",
+        "nameAr": "وادي الزهور"
+      },
+      {
+        "code": "DZ-21-029",
+        "nameFr": "Khenag Maoune",
+        "nameAr": "خناق مايو"
+      },
+      {
+        "code": "DZ-21-030",
+        "nameFr": "Collo",
+        "nameAr": "القل"
+      },
+      {
+        "code": "DZ-21-031",
+        "nameFr": "Cheraia",
+        "nameAr": "الشرايع"
+      },
+      {
+        "code": "DZ-21-032",
+        "nameFr": "Beni Zid",
+        "nameAr": "بني زيد"
+      },
+      {
+        "code": "DZ-21-033",
+        "nameFr": "El Marsa",
+        "nameAr": "المرسى"
+      },
+      {
+        "code": "DZ-21-034",
+        "nameFr": "Ben Azzouz",
+        "nameAr": "بن عزوز"
+      },
+      {
+        "code": "DZ-21-035",
+        "nameFr": "Bekkouche Lakhdar",
+        "nameAr": "بكوش لخضر"
+      },
+      {
+        "code": "DZ-21-036",
+        "nameFr": "Filfila",
+        "nameAr": "فلفلة"
+      },
+      {
+        "code": "DZ-21-037",
+        "nameFr": "Hammadi Krouma",
+        "nameAr": "حمادي كرومة"
+      },
+      {
+        "code": "DZ-21-038",
+        "nameFr": "Skikda",
+        "nameAr": "سكيكدة"
+      }
+    ]
+  },
+  {
+    "code": "22",
+    "nameFr": "Sidi Bel Abbes",
+    "nameAr": "سيدي بلعباس",
+    "municipalities": [
+      {
+        "code": "DZ-22-001",
+        "nameFr": "Sidi Ali Benyoub",
+        "nameAr": "سيدي علي بن يوب"
+      },
+      {
+        "code": "DZ-22-002",
+        "nameFr": "Tabia",
+        "nameAr": "طابية"
+      },
+      {
+        "code": "DZ-22-003",
+        "nameFr": "Boukhanefis",
+        "nameAr": "بوخنفيس"
+      },
+      {
+        "code": "DZ-22-004",
+        "nameFr": "Moulay Slissen",
+        "nameAr": "مولاي سليسن"
+      },
+      {
+        "code": "DZ-22-005",
+        "nameFr": "El Hacaiba",
+        "nameAr": "الحصيبة"
+      },
+      {
+        "code": "DZ-22-006",
+        "nameFr": "Ain Tindamine",
+        "nameAr": "عين تندمين"
+      },
+      {
+        "code": "DZ-22-007",
+        "nameFr": "Tenira",
+        "nameAr": "تنيرة"
+      },
+      {
+        "code": "DZ-22-008",
+        "nameFr": "Oued Sefioun",
+        "nameAr": "وادي سفيون"
+      },
+      {
+        "code": "DZ-22-009",
+        "nameFr": "Hassi Dahou",
+        "nameAr": "حاسي دحو"
+      },
+      {
+        "code": "DZ-22-010",
+        "nameFr": "Benachiba Chelia",
+        "nameAr": "بن عشيبة شلية"
+      },
+      {
+        "code": "DZ-22-011",
+        "nameFr": "Oued Taourira",
+        "nameAr": "وادي تاوريرة"
+      },
+      {
+        "code": "DZ-22-012",
+        "nameFr": "Merine",
+        "nameAr": "مرين"
+      },
+      {
+        "code": "DZ-22-013",
+        "nameFr": "Tefessour",
+        "nameAr": "تفسور"
+      },
+      {
+        "code": "DZ-22-014",
+        "nameFr": "Taoudmout",
+        "nameAr": "تاودموت"
+      },
+      {
+        "code": "DZ-22-015",
+        "nameFr": "Sidi Yacoub",
+        "nameAr": "سيدي يعقوب"
+      },
+      {
+        "code": "DZ-22-016",
+        "nameFr": "Sidi Lahcene",
+        "nameAr": "سيدي لحسن"
+      },
+      {
+        "code": "DZ-22-017",
+        "nameFr": "Sidi Khaled",
+        "nameAr": "سيدي خالد"
+      },
+      {
+        "code": "DZ-22-018",
+        "nameFr": "Amarnas",
+        "nameAr": "العمارنة"
+      },
+      {
+        "code": "DZ-22-019",
+        "nameFr": "Sidi Brahim",
+        "nameAr": "سيدي ابراهيم"
+      },
+      {
+        "code": "DZ-22-020",
+        "nameFr": "Sidi Hamadouche",
+        "nameAr": "سيدي حمادوش"
+      },
+      {
+        "code": "DZ-22-021",
+        "nameFr": "Makedra",
+        "nameAr": "مكدرة"
+      },
+      {
+        "code": "DZ-22-022",
+        "nameFr": "Ain El Berd",
+        "nameAr": "عين البرد"
+      },
+      {
+        "code": "DZ-22-023",
+        "nameFr": "Hassi Zahana",
+        "nameAr": "حاسي زهانة"
+      },
+      {
+        "code": "DZ-22-024",
+        "nameFr": "Chetouane Belaila",
+        "nameAr": "شيطوان البلايلة"
+      },
+      {
+        "code": "DZ-22-025",
+        "nameFr": "Ben Badis",
+        "nameAr": "بن باديس"
+      },
+      {
+        "code": "DZ-22-026",
+        "nameFr": "Bedrabine El Mokrani",
+        "nameAr": "بضرابين المقراني"
+      },
+      {
+        "code": "DZ-22-027",
+        "nameFr": "Sfisef",
+        "nameAr": "سفيزف"
+      },
+      {
+        "code": "DZ-22-028",
+        "nameFr": "M'cid",
+        "nameAr": "مسيد"
+      },
+      {
+        "code": "DZ-22-029",
+        "nameFr": "Boudjebaa El Bordj",
+        "nameAr": "بوجبهة البرج"
+      },
+      {
+        "code": "DZ-22-030",
+        "nameFr": "Ain- Adden",
+        "nameAr": "عين أدن"
+      },
+      {
+        "code": "DZ-22-031",
+        "nameFr": "Sidi Chaib",
+        "nameAr": "سيدي شعيب"
+      },
+      {
+        "code": "DZ-22-032",
+        "nameFr": "Marhoum",
+        "nameAr": "مرحوم"
+      },
+      {
+        "code": "DZ-22-033",
+        "nameFr": "Bir El Hammam",
+        "nameAr": "بئر الحمام"
+      },
+      {
+        "code": "DZ-22-034",
+        "nameFr": "Redjem Demouche",
+        "nameAr": "رجم دموش"
+      },
+      {
+        "code": "DZ-22-035",
+        "nameFr": "Ras El Ma",
+        "nameAr": "راس الماء"
+      },
+      {
+        "code": "DZ-22-036",
+        "nameFr": "Oued Sebaa",
+        "nameAr": "وادي السبع"
+      },
+      {
+        "code": "DZ-22-037",
+        "nameFr": "Sidi Bel-Abbes",
+        "nameAr": "سيدي بلعباس"
+      },
+      {
+        "code": "DZ-22-038",
+        "nameFr": "Ain Thrid",
+        "nameAr": "عين الثريد"
+      },
+      {
+        "code": "DZ-22-039",
+        "nameFr": "Sehala Thaoura",
+        "nameAr": "السهالة الثورة"
+      },
+      {
+        "code": "DZ-22-040",
+        "nameFr": "Tessala",
+        "nameAr": "تسالة"
+      },
+      {
+        "code": "DZ-22-041",
+        "nameFr": "Belarbi",
+        "nameAr": "بلعربي"
+      },
+      {
+        "code": "DZ-22-042",
+        "nameFr": "Mostefa  Ben Brahim",
+        "nameAr": "مصطفى بن ابراهيم"
+      },
+      {
+        "code": "DZ-22-043",
+        "nameFr": "Tilmouni",
+        "nameAr": "تلموني"
+      },
+      {
+        "code": "DZ-22-044",
+        "nameFr": "Zerouala",
+        "nameAr": "زروالة"
+      },
+      {
+        "code": "DZ-22-045",
+        "nameFr": "Dhaya",
+        "nameAr": "الضاية"
+      },
+      {
+        "code": "DZ-22-046",
+        "nameFr": "Mezaourou",
+        "nameAr": "مزاورو"
+      },
+      {
+        "code": "DZ-22-047",
+        "nameFr": "Teghalimet",
+        "nameAr": "تغاليمت"
+      },
+      {
+        "code": "DZ-22-048",
+        "nameFr": "Telagh",
+        "nameAr": "تلاغ"
+      },
+      {
+        "code": "DZ-22-049",
+        "nameFr": "Ain Kada",
+        "nameAr": "عين قادة"
+      },
+      {
+        "code": "DZ-22-050",
+        "nameFr": "Lamtar",
+        "nameAr": "لمطار"
+      },
+      {
+        "code": "DZ-22-051",
+        "nameFr": "Sidi Ali Boussidi",
+        "nameAr": "سيدي علي بوسيدي"
+      },
+      {
+        "code": "DZ-22-052",
+        "nameFr": "Sidi Dahou Zairs",
+        "nameAr": "سيدي دحو الزاير"
+      }
+    ]
+  },
+  {
+    "code": "23",
+    "nameFr": "Annaba",
+    "nameAr": "عنابة",
+    "municipalities": [
+      {
+        "code": "DZ-23-001",
+        "nameFr": "Annaba",
+        "nameAr": "عنابة"
+      },
+      {
+        "code": "DZ-23-002",
+        "nameFr": "Seraidi",
+        "nameAr": "سرايدي"
+      },
+      {
+        "code": "DZ-23-003",
+        "nameFr": "Berrahal",
+        "nameAr": "برحال"
+      },
+      {
+        "code": "DZ-23-004",
+        "nameFr": "Oued El Aneb",
+        "nameAr": "واد العنب"
+      },
+      {
+        "code": "DZ-23-005",
+        "nameFr": "Treat",
+        "nameAr": "التريعات"
+      },
+      {
+        "code": "DZ-23-006",
+        "nameFr": "El Hadjar",
+        "nameAr": "الحجار"
+      },
+      {
+        "code": "DZ-23-007",
+        "nameFr": "Sidi Amar",
+        "nameAr": "سيدي عمار"
+      },
+      {
+        "code": "DZ-23-008",
+        "nameFr": "El Bouni",
+        "nameAr": "البوني"
+      },
+      {
+        "code": "DZ-23-009",
+        "nameFr": "Ain El Berda",
+        "nameAr": "عين الباردة"
+      },
+      {
+        "code": "DZ-23-010",
+        "nameFr": "Cheurfa",
+        "nameAr": "الشرفة"
+      },
+      {
+        "code": "DZ-23-011",
+        "nameFr": "El Eulma",
+        "nameAr": "العلمة"
+      },
+      {
+        "code": "DZ-23-012",
+        "nameFr": "Chetaibi",
+        "nameAr": "شطايبي"
+      }
+    ]
+  },
+  {
+    "code": "24",
+    "nameFr": "Guelma",
+    "nameAr": "قالمة",
+    "municipalities": [
+      {
+        "code": "DZ-24-001",
+        "nameFr": "Nechmaya",
+        "nameAr": "نشماية"
+      },
+      {
+        "code": "DZ-24-002",
+        "nameFr": "Boumahra Ahmed",
+        "nameAr": "بومهرة أحمد"
+      },
+      {
+        "code": "DZ-24-003",
+        "nameFr": "Djeballah Khemissi",
+        "nameAr": "جبالة الخميسي"
+      },
+      {
+        "code": "DZ-24-004",
+        "nameFr": "Belkheir",
+        "nameAr": "بلخير"
+      },
+      {
+        "code": "DZ-24-005",
+        "nameFr": "Beni Mezline",
+        "nameAr": "بني مزلين"
+      },
+      {
+        "code": "DZ-24-006",
+        "nameFr": "Guelaat Bou Sbaa",
+        "nameAr": "قلعة بوصبع"
+      },
+      {
+        "code": "DZ-24-007",
+        "nameFr": "Bou Hamdane",
+        "nameAr": "بوحمدان"
+      },
+      {
+        "code": "DZ-24-008",
+        "nameFr": "Hammam Debagh",
+        "nameAr": "حمام دباغ"
+      },
+      {
+        "code": "DZ-24-009",
+        "nameFr": "Roknia",
+        "nameAr": "الركنية"
+      },
+      {
+        "code": "DZ-24-010",
+        "nameFr": "Dahouara",
+        "nameAr": "الدهوارة"
+      },
+      {
+        "code": "DZ-24-011",
+        "nameFr": "Hammam N'bail",
+        "nameAr": "حمام النبايل"
+      },
+      {
+        "code": "DZ-24-012",
+        "nameFr": "Oued Cheham",
+        "nameAr": "وادي الشحم"
+      },
+      {
+        "code": "DZ-24-013",
+        "nameFr": "Guelma",
+        "nameAr": "قالمة"
+      },
+      {
+        "code": "DZ-24-014",
+        "nameFr": "Bendjarah",
+        "nameAr": "بن جراح"
+      },
+      {
+        "code": "DZ-24-015",
+        "nameFr": "Ain Ben Beida",
+        "nameAr": "عين بن بيضاء"
+      },
+      {
+        "code": "DZ-24-016",
+        "nameFr": "Bouchegouf",
+        "nameAr": "بوشقوف"
+      },
+      {
+        "code": "DZ-24-017",
+        "nameFr": "Medjez Sfa",
+        "nameAr": "مجاز الصفاء"
+      },
+      {
+        "code": "DZ-24-018",
+        "nameFr": "Oued Ferragha",
+        "nameAr": "وادي فراغة"
+      },
+      {
+        "code": "DZ-24-019",
+        "nameFr": "Bouati Mahmoud",
+        "nameAr": "بوعاتي محمود"
+      },
+      {
+        "code": "DZ-24-020",
+        "nameFr": "El Fedjoudj",
+        "nameAr": "الفجوج"
+      },
+      {
+        "code": "DZ-24-021",
+        "nameFr": "Heliopolis",
+        "nameAr": "هيليوبوليس"
+      },
+      {
+        "code": "DZ-24-022",
+        "nameFr": "Medjez Amar",
+        "nameAr": "مجاز عمار"
+      },
+      {
+        "code": "DZ-24-023",
+        "nameFr": "Houari Boumedienne",
+        "nameAr": "هواري بومدين"
+      },
+      {
+        "code": "DZ-24-024",
+        "nameFr": "Ras El Agba",
+        "nameAr": "رأس العقبة"
+      },
+      {
+        "code": "DZ-24-025",
+        "nameFr": "Sellaoua Announa",
+        "nameAr": "سلاوة عنونة"
+      },
+      {
+        "code": "DZ-24-026",
+        "nameFr": "Bordj Sabath",
+        "nameAr": "برج صباط"
+      },
+      {
+        "code": "DZ-24-027",
+        "nameFr": "Oued Zenati",
+        "nameAr": "وادي الزناتي"
+      },
+      {
+        "code": "DZ-24-028",
+        "nameFr": "Ain Regada",
+        "nameAr": "عين رقادة"
+      },
+      {
+        "code": "DZ-24-029",
+        "nameFr": "Ain Larbi",
+        "nameAr": "عين العربي"
+      },
+      {
+        "code": "DZ-24-030",
+        "nameFr": "Ain Makhlouf",
+        "nameAr": "عين مخلوف"
+      },
+      {
+        "code": "DZ-24-031",
+        "nameFr": "Tamlouka",
+        "nameAr": "تاملوكة"
+      },
+      {
+        "code": "DZ-24-032",
+        "nameFr": "Ain Sandel",
+        "nameAr": "عين صندل"
+      },
+      {
+        "code": "DZ-24-033",
+        "nameFr": "Bou Hachana",
+        "nameAr": "بوحشانة"
+      },
+      {
+        "code": "DZ-24-034",
+        "nameFr": "Khezaras",
+        "nameAr": "لخزارة"
+      }
+    ]
+  },
+  {
+    "code": "25",
+    "nameFr": "Constantine",
+    "nameAr": "قسنطينة",
+    "municipalities": [
+      {
+        "code": "DZ-25-001",
+        "nameFr": "Didouche Mourad",
+        "nameAr": "ديدوش مراد"
+      },
+      {
+        "code": "DZ-25-002",
+        "nameFr": "Hamma Bouziane",
+        "nameAr": "حامة بوزيان"
+      },
+      {
+        "code": "DZ-25-003",
+        "nameFr": "Beni Hamidane",
+        "nameAr": "بني حميدان"
+      },
+      {
+        "code": "DZ-25-004",
+        "nameFr": "Zighoud Youcef",
+        "nameAr": "زيغود يوسف"
+      },
+      {
+        "code": "DZ-25-005",
+        "nameFr": "Ain Smara",
+        "nameAr": "عين السمارة"
+      },
+      {
+        "code": "DZ-25-006",
+        "nameFr": "El Khroub",
+        "nameAr": "الخروب"
+      },
+      {
+        "code": "DZ-25-007",
+        "nameFr": "Ouled Rahmoun",
+        "nameAr": "أولاد رحمون"
+      },
+      {
+        "code": "DZ-25-008",
+        "nameFr": "Ain Abid",
+        "nameAr": "عين عبيد"
+      },
+      {
+        "code": "DZ-25-009",
+        "nameFr": "Ben Badis",
+        "nameAr": "أبن باديس الهرية"
+      },
+      {
+        "code": "DZ-25-010",
+        "nameFr": "Ibn Ziad",
+        "nameAr": "ابن زياد"
+      },
+      {
+        "code": "DZ-25-011",
+        "nameFr": "Messaoud Boudjeriou",
+        "nameAr": "بوجريو مسعود"
+      },
+      {
+        "code": "DZ-25-012",
+        "nameFr": "Constantine",
+        "nameAr": "قسنطينة"
+      }
+    ]
+  },
+  {
+    "code": "26",
+    "nameFr": "Medea",
+    "nameAr": "المدية",
+    "municipalities": [
+      {
+        "code": "DZ-26-001",
+        "nameFr": "Souagui",
+        "nameAr": "السواقي"
+      },
+      {
+        "code": "DZ-26-002",
+        "nameFr": "Djouab",
+        "nameAr": "جواب"
+      },
+      {
+        "code": "DZ-26-003",
+        "nameFr": "Sidi Zahar",
+        "nameAr": "سيدي زهار"
+      },
+      {
+        "code": "DZ-26-004",
+        "nameFr": "Sidi Ziane",
+        "nameAr": "سيدي زيان"
+      },
+      {
+        "code": "DZ-26-005",
+        "nameFr": "Al Azizia",
+        "nameAr": "العزيزية"
+      },
+      {
+        "code": "DZ-26-006",
+        "nameFr": "Meghraoua",
+        "nameAr": "مغراوة"
+      },
+      {
+        "code": "DZ-26-007",
+        "nameFr": "Mihoub",
+        "nameAr": "ميهوب"
+      },
+      {
+        "code": "DZ-26-008",
+        "nameFr": "Hannacha",
+        "nameAr": "حناشة"
+      },
+      {
+        "code": "DZ-26-009",
+        "nameFr": "Ouamri",
+        "nameAr": "عوامري"
+      },
+      {
+        "code": "DZ-26-010",
+        "nameFr": "Oued Harbil",
+        "nameAr": "وادي حربيل"
+      },
+      {
+        "code": "DZ-26-011",
+        "nameFr": "Beni Slimane",
+        "nameAr": "بني سليمان"
+      },
+      {
+        "code": "DZ-26-012",
+        "nameFr": "Bouskene",
+        "nameAr": "بوسكن"
+      },
+      {
+        "code": "DZ-26-013",
+        "nameFr": "Sidi Errabie",
+        "nameAr": "سيدي الربيع"
+      },
+      {
+        "code": "DZ-26-014",
+        "nameFr": "Bouaichoune",
+        "nameAr": "بوعيشون"
+      },
+      {
+        "code": "DZ-26-015",
+        "nameFr": "Ouled Bouachra",
+        "nameAr": "أولاد بوعشرة"
+      },
+      {
+        "code": "DZ-26-016",
+        "nameFr": "Si Mahdjoub",
+        "nameAr": "سي المحجوب"
+      },
+      {
+        "code": "DZ-26-017",
+        "nameFr": "Berrouaghia",
+        "nameAr": "البرواقية"
+      },
+      {
+        "code": "DZ-26-018",
+        "nameFr": "Ouled Deide",
+        "nameAr": "أولاد دايد"
+      },
+      {
+        "code": "DZ-26-019",
+        "nameFr": "Rebaia",
+        "nameAr": "الربعية"
+      },
+      {
+        "code": "DZ-26-020",
+        "nameFr": "Medjebar",
+        "nameAr": "مجبر"
+      },
+      {
+        "code": "DZ-26-021",
+        "nameFr": "Eddouair",
+        "nameAr": "ثلاث دوائر"
+      },
+      {
+        "code": "DZ-26-022",
+        "nameFr": "Zoubiria",
+        "nameAr": "الزبيرية"
+      },
+      {
+        "code": "DZ-26-023",
+        "nameFr": "Seghouane",
+        "nameAr": "سغوان"
+      },
+      {
+        "code": "DZ-26-024",
+        "nameFr": "Aissaouia",
+        "nameAr": "العيساوية"
+      },
+      {
+        "code": "DZ-26-025",
+        "nameFr": "El Hamdania",
+        "nameAr": "الحوضان"
+      },
+      {
+        "code": "DZ-26-026",
+        "nameFr": "Medea",
+        "nameAr": "مزغنة"
+      },
+      {
+        "code": "DZ-26-027",
+        "nameFr": "Tablat",
+        "nameAr": "تابلاط"
+      },
+      {
+        "code": "DZ-26-028",
+        "nameFr": "Draa Essamar",
+        "nameAr": "ذراع السمار"
+      },
+      {
+        "code": "DZ-26-029",
+        "nameFr": "Ouzera",
+        "nameAr": "المدية"
+      },
+      {
+        "code": "DZ-26-030",
+        "nameFr": "Tamezguida",
+        "nameAr": "تمسقيدة"
+      },
+      {
+        "code": "DZ-26-031",
+        "nameFr": "Benchicao",
+        "nameAr": "بن شكاو"
+      },
+      {
+        "code": "DZ-26-032",
+        "nameFr": "El Omaria",
+        "nameAr": "الحمدانية"
+      },
+      {
+        "code": "DZ-26-033",
+        "nameFr": "Baata",
+        "nameAr": "وزرة"
+      },
+      {
+        "code": "DZ-26-034",
+        "nameFr": "Tizi Mahdi",
+        "nameAr": "تيزي مهدي"
+      },
+      {
+        "code": "DZ-26-035",
+        "nameFr": "Sedraia",
+        "nameAr": "بعطة"
+      },
+      {
+        "code": "DZ-26-036",
+        "nameFr": "Mezghenna",
+        "nameAr": "العمارية"
+      },
+      {
+        "code": "DZ-26-037",
+        "nameFr": "Ouled Brahim",
+        "nameAr": "أولاد إبراهيم"
+      },
+      {
+        "code": "DZ-26-038",
+        "nameFr": "Bir Ben Abed",
+        "nameAr": "بئر بن عابد"
+      },
+      {
+        "code": "DZ-26-039",
+        "nameFr": "El Guelb El Kebir",
+        "nameAr": "القلب الكبير"
+      },
+      {
+        "code": "DZ-26-040",
+        "nameFr": "Sidi Naamane",
+        "nameAr": "سدراية"
+      },
+      {
+        "code": "DZ-26-041",
+        "nameFr": "Bouchrahil",
+        "nameAr": "بوشراحيل"
+      },
+      {
+        "code": "DZ-26-042",
+        "nameFr": "Khamsa Djoumaa",
+        "nameAr": "خمس جوامع"
+      },
+      {
+        "code": "DZ-26-043",
+        "nameFr": "Deux Bassins",
+        "nameAr": "سيدي نعمان"
+      }
+    ]
+  },
+  {
+    "code": "27",
+    "nameFr": "Mostaganem",
+    "nameAr": "مستغانم",
+    "municipalities": [
+      {
+        "code": "DZ-27-001",
+        "nameFr": "Fornaka",
+        "nameAr": "فرناقة"
+      },
+      {
+        "code": "DZ-27-002",
+        "nameFr": "Hassiane",
+        "nameAr": "الحسيان (بني ياحي"
+      },
+      {
+        "code": "DZ-27-003",
+        "nameFr": "Ain-Nouissy",
+        "nameAr": "عين نويسي"
+      },
+      {
+        "code": "DZ-27-004",
+        "nameFr": "Oued El Kheir",
+        "nameAr": "وادي الخير"
+      },
+      {
+        "code": "DZ-27-005",
+        "nameFr": "Ain-Tedles",
+        "nameAr": "عين تادلس"
+      },
+      {
+        "code": "DZ-27-006",
+        "nameFr": "Sidi Belaattar",
+        "nameAr": "سيدي بلعطار"
+      },
+      {
+        "code": "DZ-27-007",
+        "nameFr": "Sour",
+        "nameAr": "سور"
+      },
+      {
+        "code": "DZ-27-008",
+        "nameFr": "Hassi Mameche",
+        "nameAr": "حاسي ماماش"
+      },
+      {
+        "code": "DZ-27-009",
+        "nameFr": "Mazagran",
+        "nameAr": "مزغران"
+      },
+      {
+        "code": "DZ-27-010",
+        "nameFr": "Stidia",
+        "nameAr": "ستيدية"
+      },
+      {
+        "code": "DZ-27-011",
+        "nameFr": "Ain-Boudinar",
+        "nameAr": "عين بودينار"
+      },
+      {
+        "code": "DZ-27-012",
+        "nameFr": "Kheir-Eddine",
+        "nameAr": "خير الدين"
+      },
+      {
+        "code": "DZ-27-013",
+        "nameFr": "Sayada",
+        "nameAr": "صيادة"
+      },
+      {
+        "code": "DZ-27-014",
+        "nameFr": "Sidi Ali",
+        "nameAr": "سيدي علي"
+      },
+      {
+        "code": "DZ-27-015",
+        "nameFr": "Tazgait",
+        "nameAr": "تزقايت"
+      },
+      {
+        "code": "DZ-27-016",
+        "nameFr": "Ouled-Maalah",
+        "nameAr": "أولاد مع الله"
+      },
+      {
+        "code": "DZ-27-017",
+        "nameFr": "Benabdelmalek Ramdane",
+        "nameAr": "بن عبد المالك رمضان"
+      },
+      {
+        "code": "DZ-27-018",
+        "nameFr": "Hadjadj",
+        "nameAr": "حجاج"
+      },
+      {
+        "code": "DZ-27-019",
+        "nameFr": "Sidi-Lakhdar",
+        "nameAr": "سيدي لخضر"
+      },
+      {
+        "code": "DZ-27-020",
+        "nameFr": "Mostaganem",
+        "nameAr": "مستغانم"
+      },
+      {
+        "code": "DZ-27-021",
+        "nameFr": "Achaacha",
+        "nameAr": "عشعاشة"
+      },
+      {
+        "code": "DZ-27-022",
+        "nameFr": "Khadra",
+        "nameAr": "خضرة"
+      },
+      {
+        "code": "DZ-27-023",
+        "nameFr": "Nekmaria",
+        "nameAr": "نكمارية"
+      },
+      {
+        "code": "DZ-27-024",
+        "nameFr": "Ouled Boughalem",
+        "nameAr": "أولاد بوغالم"
+      },
+      {
+        "code": "DZ-27-025",
+        "nameFr": "Bouguirat",
+        "nameAr": "بوقيراط"
+      },
+      {
+        "code": "DZ-27-026",
+        "nameFr": "Safsaf",
+        "nameAr": "صفصاف"
+      },
+      {
+        "code": "DZ-27-027",
+        "nameFr": "Sirat",
+        "nameAr": "سيرات"
+      },
+      {
+        "code": "DZ-27-028",
+        "nameFr": "Souaflia",
+        "nameAr": "السوافلية"
+      },
+      {
+        "code": "DZ-27-029",
+        "nameFr": "Ain-Sidi Cherif",
+        "nameAr": "عين سيدي الشريف"
+      },
+      {
+        "code": "DZ-27-030",
+        "nameFr": "Mesra",
+        "nameAr": "ماسرة"
+      },
+      {
+        "code": "DZ-27-031",
+        "nameFr": "Touahria",
+        "nameAr": "الطواهرية"
+      },
+      {
+        "code": "DZ-27-032",
+        "nameFr": "Mansourah",
+        "nameAr": "منصورة"
+      }
+    ]
+  },
+  {
+    "code": "28",
+    "nameFr": "M'Sila",
+    "nameAr": "المسيلة",
+    "municipalities": [
+      {
+        "code": "DZ-28-001",
+        "nameFr": "M’Sila",
+        "nameAr": "المسيلة"
+      },
+      {
+        "code": "DZ-28-002",
+        "nameFr": "Chellal",
+        "nameAr": "شلال"
+      },
+      {
+        "code": "DZ-28-003",
+        "nameFr": "Ouled Madhi",
+        "nameAr": "أولاد ماضي"
+      },
+      {
+        "code": "DZ-28-004",
+        "nameFr": "Khetouti Sed El Djir",
+        "nameAr": "خطوطي سد الجير"
+      },
+      {
+        "code": "DZ-28-005",
+        "nameFr": "Maarif",
+        "nameAr": "المعاريف"
+      },
+      {
+        "code": "DZ-28-006",
+        "nameFr": "Magra",
+        "nameAr": "مقرة"
+      },
+      {
+        "code": "DZ-28-007",
+        "nameFr": "Berhoum",
+        "nameAr": "برهوم"
+      },
+      {
+        "code": "DZ-28-008",
+        "nameFr": "Ain Khadra",
+        "nameAr": "عين الخضراء"
+      },
+      {
+        "code": "DZ-28-009",
+        "nameFr": "Belaiba",
+        "nameAr": "بلعايبة"
+      },
+      {
+        "code": "DZ-28-010",
+        "nameFr": "Dehahna",
+        "nameAr": "دهاهنة"
+      },
+      {
+        "code": "DZ-28-011",
+        "nameFr": "Sidi Aissa",
+        "nameAr": "سيدي عيسى"
+      },
+      {
+        "code": "DZ-28-012",
+        "nameFr": "Bouti Sayah",
+        "nameAr": "بوطي السايح"
+      },
+      {
+        "code": "DZ-28-013",
+        "nameFr": "Beni Ilmane",
+        "nameAr": "بني يلمان"
+      },
+      {
+        "code": "DZ-28-014",
+        "nameFr": "Ain El Hadjel",
+        "nameAr": "عين الحجل"
+      },
+      {
+        "code": "DZ-28-015",
+        "nameFr": "Sidi Hadjeres",
+        "nameAr": "سيدي هجرس"
+      },
+      {
+        "code": "DZ-28-016",
+        "nameFr": "Hammam Dhalaa",
+        "nameAr": "حمام الضلعة"
+      },
+      {
+        "code": "DZ-28-017",
+        "nameFr": "Ouanougha",
+        "nameAr": "ونوغة"
+      },
+      {
+        "code": "DZ-28-018",
+        "nameFr": "Ouled Mansour",
+        "nameAr": "أولاد منصور"
+      },
+      {
+        "code": "DZ-28-019",
+        "nameFr": "Tarmount",
+        "nameAr": "تارمونت"
+      },
+      {
+        "code": "DZ-28-020",
+        "nameFr": "Ouled Derradj",
+        "nameAr": "أولاد دراج"
+      },
+      {
+        "code": "DZ-28-021",
+        "nameFr": "Souamaa",
+        "nameAr": "السوامع"
+      },
+      {
+        "code": "DZ-28-022",
+        "nameFr": "Ouled Addi Guebala",
+        "nameAr": "أولاد عدي لقبالة"
+      },
+      {
+        "code": "DZ-28-023",
+        "nameFr": "Maadid",
+        "nameAr": "المعاضيد"
+      },
+      {
+        "code": "DZ-28-024",
+        "nameFr": "M’Tarfa",
+        "nameAr": "امطارفة"
+      }
+    ]
+  },
+  {
+    "code": "29",
+    "nameFr": "Mascara",
+    "nameAr": "معسكر",
+    "municipalities": [
+      {
+        "code": "DZ-29-001",
+        "nameFr": "Oued El Abtal",
+        "nameAr": "وادي الأبطال"
+      },
+      {
+        "code": "DZ-29-002",
+        "nameFr": "Sidi Abdeldjebar",
+        "nameAr": "سيدي عبد الجبار"
+      },
+      {
+        "code": "DZ-29-003",
+        "nameFr": "Ain Ferah",
+        "nameAr": "عين فراح"
+      },
+      {
+        "code": "DZ-29-004",
+        "nameFr": "Sidi Abdelmoumene",
+        "nameAr": "سيدي عبد المومن"
+      },
+      {
+        "code": "DZ-29-005",
+        "nameFr": "Sedjerara",
+        "nameAr": "سجرارة"
+      },
+      {
+        "code": "DZ-29-006",
+        "nameFr": "Mocta-Douz",
+        "nameAr": "مقطع الدوز"
+      },
+      {
+        "code": "DZ-29-007",
+        "nameFr": "Ferraguig",
+        "nameAr": "فراقيق"
+      },
+      {
+        "code": "DZ-29-008",
+        "nameFr": "El Ghomri",
+        "nameAr": "الغمري"
+      },
+      {
+        "code": "DZ-29-009",
+        "nameFr": "Mohammadia",
+        "nameAr": "المحمدية"
+      },
+      {
+        "code": "DZ-29-010",
+        "nameFr": "Tighennif",
+        "nameAr": "تيغنيف"
+      },
+      {
+        "code": "DZ-29-011",
+        "nameFr": "Sidi Kada",
+        "nameAr": "سيدي قادة"
+      },
+      {
+        "code": "DZ-29-012",
+        "nameFr": "Sehailia",
+        "nameAr": "السهايلية"
+      },
+      {
+        "code": "DZ-29-013",
+        "nameFr": "Zahana",
+        "nameAr": "زهانة"
+      },
+      {
+        "code": "DZ-29-014",
+        "nameFr": "El Gaada",
+        "nameAr": "القعدة"
+      },
+      {
+        "code": "DZ-29-015",
+        "nameFr": "Ras El Ain Amirouche",
+        "nameAr": "رأس عين عميروش"
+      },
+      {
+        "code": "DZ-29-016",
+        "nameFr": "Oggaz",
+        "nameAr": "عقاز"
+      },
+      {
+        "code": "DZ-29-017",
+        "nameFr": "Alaimia",
+        "nameAr": "العلايمية"
+      },
+      {
+        "code": "DZ-29-018",
+        "nameFr": "Sig",
+        "nameAr": "سيق"
+      },
+      {
+        "code": "DZ-29-019",
+        "nameFr": "Chorfa",
+        "nameAr": "الشرفاء"
+      },
+      {
+        "code": "DZ-29-020",
+        "nameFr": "Bou Henni",
+        "nameAr": "بوهني"
+      },
+      {
+        "code": "DZ-29-021",
+        "nameFr": "El Mamounia",
+        "nameAr": "المأمونية"
+      },
+      {
+        "code": "DZ-29-022",
+        "nameFr": "El Gueitena",
+        "nameAr": "القطنة"
+      },
+      {
+        "code": "DZ-29-023",
+        "nameFr": "Bouhanifia",
+        "nameAr": "بوحنيفية"
+      },
+      {
+        "code": "DZ-29-024",
+        "nameFr": "Hacine",
+        "nameAr": "حسين"
+      },
+      {
+        "code": "DZ-29-025",
+        "nameFr": "Ain Fares",
+        "nameAr": "عين فارس"
+      },
+      {
+        "code": "DZ-29-026",
+        "nameFr": "Gharrous",
+        "nameAr": "غروس"
+      },
+      {
+        "code": "DZ-29-027",
+        "nameFr": "Benian",
+        "nameAr": "بنيان"
+      },
+      {
+        "code": "DZ-29-028",
+        "nameFr": "Aouf",
+        "nameAr": "عوف"
+      },
+      {
+        "code": "DZ-29-029",
+        "nameFr": "Guerdjoum",
+        "nameAr": "قرجوم"
+      },
+      {
+        "code": "DZ-29-030",
+        "nameFr": "Oued Taria",
+        "nameAr": "وادي التاغية"
+      },
+      {
+        "code": "DZ-29-031",
+        "nameFr": "Ain Frass",
+        "nameAr": "عين أفرص"
+      },
+      {
+        "code": "DZ-29-032",
+        "nameFr": "Ain Fekan",
+        "nameAr": "عين فكان"
+      },
+      {
+        "code": "DZ-29-033",
+        "nameFr": "Khalouia",
+        "nameAr": "خلوية"
+      },
+      {
+        "code": "DZ-29-034",
+        "nameFr": "El Menaouer",
+        "nameAr": "المنور"
+      },
+      {
+        "code": "DZ-29-035",
+        "nameFr": "El Bordj",
+        "nameAr": "البرج"
+      },
+      {
+        "code": "DZ-29-036",
+        "nameFr": "Sidi Boussaid",
+        "nameAr": "سيدي بوسعيد"
+      },
+      {
+        "code": "DZ-29-037",
+        "nameFr": "Matemore",
+        "nameAr": "المطمور"
+      },
+      {
+        "code": "DZ-29-038",
+        "nameFr": "Makhda",
+        "nameAr": "ماقضة"
+      },
+      {
+        "code": "DZ-29-039",
+        "nameFr": "Ghriss",
+        "nameAr": "غريس"
+      },
+      {
+        "code": "DZ-29-040",
+        "nameFr": "Maoussa",
+        "nameAr": "ماوسة"
+      },
+      {
+        "code": "DZ-29-041",
+        "nameFr": "Mascara",
+        "nameAr": "معسكر"
+      },
+      {
+        "code": "DZ-29-042",
+        "nameFr": "El Keurt",
+        "nameAr": "القرط"
+      },
+      {
+        "code": "DZ-29-043",
+        "nameFr": "Froha",
+        "nameAr": "فروحة"
+      },
+      {
+        "code": "DZ-29-044",
+        "nameFr": "Tizi",
+        "nameAr": "تيزي"
+      },
+      {
+        "code": "DZ-29-045",
+        "nameFr": "El Hachem",
+        "nameAr": "الحشم"
+      },
+      {
+        "code": "DZ-29-046",
+        "nameFr": "Nesmot",
+        "nameAr": "نسمط"
+      },
+      {
+        "code": "DZ-29-047",
+        "nameFr": "Zelamta",
+        "nameAr": "زلامطة"
+      }
+    ]
+  },
+  {
+    "code": "30",
+    "nameFr": "Ouargla",
+    "nameAr": "ورقلة",
+    "municipalities": [
+      {
+        "code": "DZ-30-001",
+        "nameFr": "Ouargla",
+        "nameAr": "ورقلة"
+      },
+      {
+        "code": "DZ-30-002",
+        "nameFr": "Rouissat",
+        "nameAr": "الرويسات"
+      },
+      {
+        "code": "DZ-30-003",
+        "nameFr": "Hassi Messaoud",
+        "nameAr": "حاسي مسعود"
+      },
+      {
+        "code": "DZ-30-004",
+        "nameFr": "Ain Beida",
+        "nameAr": "عين البيضاء"
+      },
+      {
+        "code": "DZ-30-005",
+        "nameFr": "Hassi Ben Abdellah",
+        "nameAr": "حاسي بن عبد الله"
+      },
+      {
+        "code": "DZ-30-006",
+        "nameFr": "Sidi Khouiled",
+        "nameAr": "سيدي خويلد"
+      },
+      {
+        "code": "DZ-30-007",
+        "nameFr": "El Borma",
+        "nameAr": "البرمة"
+      },
+      {
+        "code": "DZ-30-008",
+        "nameFr": "N'goussa",
+        "nameAr": "انقوسة"
+      }
+    ]
+  },
+  {
+    "code": "31",
+    "nameFr": "Oran",
+    "nameAr": "وهران",
+    "municipalities": [
+      {
+        "code": "DZ-31-001",
+        "nameFr": "Sidi Chami",
+        "nameAr": "سيدي الشحمي"
+      },
+      {
+        "code": "DZ-31-002",
+        "nameFr": "El Kerma",
+        "nameAr": "الكرمة"
+      },
+      {
+        "code": "DZ-31-003",
+        "nameFr": "Es Senia",
+        "nameAr": "السانية"
+      },
+      {
+        "code": "DZ-31-004",
+        "nameFr": "Hassi Mefsoukh",
+        "nameAr": "حاسي مفسوخ"
+      },
+      {
+        "code": "DZ-31-005",
+        "nameFr": "Gdyel",
+        "nameAr": "قديل"
+      },
+      {
+        "code": "DZ-31-006",
+        "nameFr": "Ben Freha",
+        "nameAr": "بن فريحة"
+      },
+      {
+        "code": "DZ-31-007",
+        "nameFr": "Bir El Djir",
+        "nameAr": "بئر الجير"
+      },
+      {
+        "code": "DZ-31-008",
+        "nameFr": "Hassi Ben Okba",
+        "nameAr": "حاسي بن عقبة"
+      },
+      {
+        "code": "DZ-31-009",
+        "nameFr": "Hassi Bounif",
+        "nameAr": "حاسي بونيف"
+      },
+      {
+        "code": "DZ-31-010",
+        "nameFr": "Arzew",
+        "nameAr": "أرزيو"
+      },
+      {
+        "code": "DZ-31-011",
+        "nameFr": "Sidi Ben Yebka",
+        "nameAr": "سيدي بن يبقى"
+      },
+      {
+        "code": "DZ-31-012",
+        "nameFr": "Ain Biya",
+        "nameAr": "عين البية"
+      },
+      {
+        "code": "DZ-31-013",
+        "nameFr": "Bethioua",
+        "nameAr": "بطيوة"
+      },
+      {
+        "code": "DZ-31-014",
+        "nameFr": "Marsat El Hadjadj",
+        "nameAr": "مرسى الحجاج"
+      },
+      {
+        "code": "DZ-31-015",
+        "nameFr": "Ain Turk",
+        "nameAr": "عين الترك"
+      },
+      {
+        "code": "DZ-31-016",
+        "nameFr": "Oran",
+        "nameAr": "وهران"
+      },
+      {
+        "code": "DZ-31-017",
+        "nameFr": "El Ancor",
+        "nameAr": "العنصر"
+      },
+      {
+        "code": "DZ-31-018",
+        "nameFr": "Mers El Kebir",
+        "nameAr": "المرسى الكبير"
+      },
+      {
+        "code": "DZ-31-019",
+        "nameFr": "Bousfer",
+        "nameAr": "بوسفر"
+      },
+      {
+        "code": "DZ-31-020",
+        "nameFr": "Boufatis",
+        "nameAr": "بوفاتيس"
+      },
+      {
+        "code": "DZ-31-021",
+        "nameFr": "El Braya",
+        "nameAr": "البراية"
+      },
+      {
+        "code": "DZ-31-022",
+        "nameFr": "Oued Tlelat",
+        "nameAr": "وادي تليلات"
+      },
+      {
+        "code": "DZ-31-023",
+        "nameFr": "Tafraoui",
+        "nameAr": "طفراوي"
+      },
+      {
+        "code": "DZ-31-024",
+        "nameFr": "Ain Kerma",
+        "nameAr": "عين الكرمة"
+      },
+      {
+        "code": "DZ-31-025",
+        "nameFr": "Boutlelis",
+        "nameAr": "بوتليليس"
+      },
+      {
+        "code": "DZ-31-026",
+        "nameFr": "Messerghin",
+        "nameAr": "مسرغين"
+      }
+    ]
+  },
+  {
+    "code": "32",
+    "nameFr": "El Bayadh",
+    "nameAr": "البيض",
+    "municipalities": [
+      {
+        "code": "DZ-32-001",
+        "nameFr": "El Bayadh",
+        "nameAr": "البيض"
+      },
+      {
+        "code": "DZ-32-002",
+        "nameFr": "Rogassa",
+        "nameAr": "رقاصة"
+      },
+      {
+        "code": "DZ-32-003",
+        "nameFr": "Cheguig",
+        "nameAr": "الشقيق"
+      },
+      {
+        "code": "DZ-32-004",
+        "nameFr": "Kef El Ahmar",
+        "nameAr": "الكاف الأحمر"
+      },
+      {
+        "code": "DZ-32-005",
+        "nameFr": "Brezina",
+        "nameAr": "بريزينة"
+      },
+      {
+        "code": "DZ-32-006",
+        "nameFr": "Ghassoul",
+        "nameAr": "غسول"
+      },
+      {
+        "code": "DZ-32-007",
+        "nameFr": "Krakda",
+        "nameAr": "كراكدة"
+      },
+      {
+        "code": "DZ-32-008",
+        "nameFr": "Bougtob",
+        "nameAr": "بوقطب"
+      },
+      {
+        "code": "DZ-32-009",
+        "nameFr": "El Kheither",
+        "nameAr": "الخيثر"
+      },
+      {
+        "code": "DZ-32-010",
+        "nameFr": "Tousmouline",
+        "nameAr": "توسمولين"
+      },
+      {
+        "code": "DZ-32-011",
+        "nameFr": "Boualem",
+        "nameAr": "بوعلام"
+      },
+      {
+        "code": "DZ-32-012",
+        "nameFr": "Sidi Slimane",
+        "nameAr": "سيدي سليمان"
+      },
+      {
+        "code": "DZ-32-013",
+        "nameFr": "Sidi Tifour",
+        "nameAr": "سيدي طيفور"
+      },
+      {
+        "code": "DZ-32-014",
+        "nameFr": "Stitten",
+        "nameAr": "ستيتن"
+      },
+      {
+        "code": "DZ-32-015",
+        "nameFr": "Sidi Amar",
+        "nameAr": "سيدي عامر"
+      }
+    ]
+  },
+  {
+    "code": "33",
+    "nameFr": "Illizi",
+    "nameAr": "إليزي",
+    "municipalities": [
+      {
+        "code": "DZ-33-001",
+        "nameFr": "Bordj Omar Driss",
+        "nameAr": "برج عمر إدريس"
+      },
+      {
+        "code": "DZ-33-002",
+        "nameFr": "Debdeb",
+        "nameAr": "دبداب"
+      },
+      {
+        "code": "DZ-33-003",
+        "nameFr": "In Amenas",
+        "nameAr": "إن أمناس"
+      },
+      {
+        "code": "DZ-33-004",
+        "nameFr": "Illizi",
+        "nameAr": "إيليزي"
+      }
+    ]
+  },
+  {
+    "code": "34",
+    "nameFr": "Bordj Bou Arreridj",
+    "nameAr": "برج بوعريريج",
+    "municipalities": [
+      {
+        "code": "DZ-34-001",
+        "nameFr": "Elhammadia",
+        "nameAr": "الحمادية"
+      },
+      {
+        "code": "DZ-34-002",
+        "nameFr": "El Euch",
+        "nameAr": "العش"
+      },
+      {
+        "code": "DZ-34-003",
+        "nameFr": "Ksour",
+        "nameAr": "القصور"
+      },
+      {
+        "code": "DZ-34-004",
+        "nameFr": "Rabta",
+        "nameAr": "الرابطة"
+      },
+      {
+        "code": "DZ-34-005",
+        "nameFr": "Ouled Sidi-Brahim",
+        "nameAr": "أولاد سيدي ابراهيم"
+      },
+      {
+        "code": "DZ-34-006",
+        "nameFr": "Ain Taghrout",
+        "nameAr": "عين تاغروت"
+      },
+      {
+        "code": "DZ-34-007",
+        "nameFr": "Tixter",
+        "nameAr": "تيكستار"
+      },
+      {
+        "code": "DZ-34-008",
+        "nameFr": "Belimour",
+        "nameAr": "بليمور"
+      },
+      {
+        "code": "DZ-34-009",
+        "nameFr": "El Annasseur",
+        "nameAr": "العناصر"
+      },
+      {
+        "code": "DZ-34-010",
+        "nameFr": "Ghailasa",
+        "nameAr": "غيلاسة"
+      },
+      {
+        "code": "DZ-34-011",
+        "nameFr": "Taglait",
+        "nameAr": "تقلعيت"
+      },
+      {
+        "code": "DZ-34-012",
+        "nameFr": "Bordj Ghedir",
+        "nameAr": "برج الغدير"
+      },
+      {
+        "code": "DZ-34-013",
+        "nameFr": "Sidi-Embarek",
+        "nameAr": "سيدي أمبارك"
+      },
+      {
+        "code": "DZ-34-014",
+        "nameFr": "Khelil",
+        "nameAr": "خليل"
+      },
+      {
+        "code": "DZ-34-015",
+        "nameFr": "Bir Kasdali",
+        "nameAr": "بئر قاصد علي"
+      },
+      {
+        "code": "DZ-34-016",
+        "nameFr": "Tefreg",
+        "nameAr": "تفرق"
+      },
+      {
+        "code": "DZ-34-017",
+        "nameFr": "El Main",
+        "nameAr": "الماين"
+      },
+      {
+        "code": "DZ-34-018",
+        "nameFr": "Djaafra",
+        "nameAr": "جعافرة"
+      },
+      {
+        "code": "DZ-34-019",
+        "nameFr": "Colla",
+        "nameAr": "القلة"
+      },
+      {
+        "code": "DZ-34-020",
+        "nameFr": "Teniet En Nasr",
+        "nameAr": "ثنية النصر"
+      },
+      {
+        "code": "DZ-34-021",
+        "nameFr": "El Achir",
+        "nameAr": "الياشير"
+      },
+      {
+        "code": "DZ-34-022",
+        "nameFr": "Hasnaoua",
+        "nameAr": "حسناوة"
+      },
+      {
+        "code": "DZ-34-023",
+        "nameFr": "Medjana",
+        "nameAr": "مجانة"
+      },
+      {
+        "code": "DZ-34-024",
+        "nameFr": "El M'hir",
+        "nameAr": "المهير"
+      },
+      {
+        "code": "DZ-34-025",
+        "nameFr": "Mansoura",
+        "nameAr": "المنصورة"
+      },
+      {
+        "code": "DZ-34-026",
+        "nameFr": "Haraza",
+        "nameAr": "حرازة"
+      },
+      {
+        "code": "DZ-34-027",
+        "nameFr": "Ben Daoud",
+        "nameAr": "بن داود"
+      },
+      {
+        "code": "DZ-34-028",
+        "nameFr": "Ain Tesra",
+        "nameAr": "عين تسرة"
+      },
+      {
+        "code": "DZ-34-029",
+        "nameFr": "Ouled Brahem",
+        "nameAr": "أولاد أبراهم"
+      },
+      {
+        "code": "DZ-34-030",
+        "nameFr": "Ras El Oued",
+        "nameAr": "رأس الوادي"
+      },
+      {
+        "code": "DZ-34-031",
+        "nameFr": "Bordj Zemmoura",
+        "nameAr": "برج زمورة"
+      },
+      {
+        "code": "DZ-34-032",
+        "nameFr": "Ouled Dahmane",
+        "nameAr": "أولاد دحمان"
+      },
+      {
+        "code": "DZ-34-033",
+        "nameFr": "Tassamert",
+        "nameAr": "تسامرت"
+      },
+      {
+        "code": "DZ-34-034",
+        "nameFr": "B. B. Arreridj",
+        "nameAr": "برج بوعريرج"
+      }
+    ]
+  },
+  {
+    "code": "35",
+    "nameFr": "Boumerdes",
+    "nameAr": "بومرداس",
+    "municipalities": [
+      {
+        "code": "DZ-35-001",
+        "nameFr": "El Kharrouba",
+        "nameAr": "الخروبة"
+      },
+      {
+        "code": "DZ-35-002",
+        "nameFr": "Bouzegza Keddara",
+        "nameAr": "بوزقزة قدارة"
+      },
+      {
+        "code": "DZ-35-003",
+        "nameFr": "Ouled Hedadj",
+        "nameAr": "أولاد هداج"
+      },
+      {
+        "code": "DZ-35-004",
+        "nameFr": "Boudouaou",
+        "nameAr": "بودواو"
+      },
+      {
+        "code": "DZ-35-005",
+        "nameFr": "Boudouaou El Bahri",
+        "nameAr": "بودواو البحري"
+      },
+      {
+        "code": "DZ-35-006",
+        "nameFr": "Dellys",
+        "nameAr": "دلس"
+      },
+      {
+        "code": "DZ-35-007",
+        "nameFr": "Ben Choud",
+        "nameAr": "بن شود"
+      },
+      {
+        "code": "DZ-35-008",
+        "nameFr": "Afir",
+        "nameAr": "أعفير"
+      },
+      {
+        "code": "DZ-35-009",
+        "nameFr": "Thenia",
+        "nameAr": "الثنية"
+      },
+      {
+        "code": "DZ-35-010",
+        "nameFr": "Beni Amrane",
+        "nameAr": "بني عمران"
+      },
+      {
+        "code": "DZ-35-011",
+        "nameFr": "Ammal",
+        "nameAr": "عمال"
+      },
+      {
+        "code": "DZ-35-012",
+        "nameFr": "Souk El Had",
+        "nameAr": "سوق الحد"
+      },
+      {
+        "code": "DZ-35-013",
+        "nameFr": "Khemis El Khechna",
+        "nameAr": "خميس الخشنة"
+      },
+      {
+        "code": "DZ-35-014",
+        "nameFr": "Larbatache",
+        "nameAr": "الاربعطاش"
+      },
+      {
+        "code": "DZ-35-015",
+        "nameFr": "Ouled Moussa",
+        "nameAr": "أولاد موسى"
+      },
+      {
+        "code": "DZ-35-016",
+        "nameFr": "Hammedi",
+        "nameAr": "حمادي"
+      },
+      {
+        "code": "DZ-35-017",
+        "nameFr": "Timezrit",
+        "nameAr": "تيمزريت"
+      },
+      {
+        "code": "DZ-35-018",
+        "nameFr": "Zemmouri",
+        "nameAr": "زموري"
+      },
+      {
+        "code": "DZ-35-019",
+        "nameFr": "Leghata",
+        "nameAr": "لقاطة"
+      },
+      {
+        "code": "DZ-35-020",
+        "nameFr": "Djinet",
+        "nameAr": "جنات"
+      },
+      {
+        "code": "DZ-35-021",
+        "nameFr": "Bordj Menaiel",
+        "nameAr": "برج منايل"
+      },
+      {
+        "code": "DZ-35-022",
+        "nameFr": "Isser",
+        "nameAr": "يسر"
+      },
+      {
+        "code": "DZ-35-023",
+        "nameFr": "Chabet El Ameur",
+        "nameAr": "شعبة العامر"
+      },
+      {
+        "code": "DZ-35-024",
+        "nameFr": "Si Mustapha",
+        "nameAr": "سي مصطفى"
+      },
+      {
+        "code": "DZ-35-025",
+        "nameFr": "Ouled Aissa",
+        "nameAr": "أولاد عيسى"
+      },
+      {
+        "code": "DZ-35-026",
+        "nameFr": "Naciria",
+        "nameAr": "الناصرية"
+      },
+      {
+        "code": "DZ-35-027",
+        "nameFr": "Sidi Daoud",
+        "nameAr": "سيدي داود"
+      },
+      {
+        "code": "DZ-35-028",
+        "nameFr": "Baghlia",
+        "nameAr": "بغلية"
+      },
+      {
+        "code": "DZ-35-029",
+        "nameFr": "Taourga",
+        "nameAr": "تاورقة"
+      },
+      {
+        "code": "DZ-35-030",
+        "nameFr": "Tidjelabine",
+        "nameAr": "تيجلابين"
+      },
+      {
+        "code": "DZ-35-031",
+        "nameFr": "Boumerdes",
+        "nameAr": "بومرداس"
+      },
+      {
+        "code": "DZ-35-032",
+        "nameFr": "Corso",
+        "nameAr": "قورصو"
+      }
+    ]
+  },
+  {
+    "code": "36",
+    "nameFr": "El Tarf",
+    "nameAr": "الطارف",
+    "municipalities": [
+      {
+        "code": "DZ-36-001",
+        "nameFr": "Ain El Assel",
+        "nameAr": "عين العسل"
+      },
+      {
+        "code": "DZ-36-002",
+        "nameFr": "Bougous",
+        "nameAr": "بوقوس"
+      },
+      {
+        "code": "DZ-36-003",
+        "nameFr": "El Tarf",
+        "nameAr": "الطارف"
+      },
+      {
+        "code": "DZ-36-004",
+        "nameFr": "Zitouna",
+        "nameAr": "الزيتونة"
+      },
+      {
+        "code": "DZ-36-005",
+        "nameFr": "Besbes",
+        "nameAr": "البسباس"
+      },
+      {
+        "code": "DZ-36-006",
+        "nameFr": "Zerizer",
+        "nameAr": "زريزر"
+      },
+      {
+        "code": "DZ-36-007",
+        "nameFr": "Asfour",
+        "nameAr": "عصفور"
+      },
+      {
+        "code": "DZ-36-008",
+        "nameFr": "Ain Kerma",
+        "nameAr": "عين الكرمة"
+      },
+      {
+        "code": "DZ-36-009",
+        "nameFr": "Bouhadjar",
+        "nameAr": "بوحجار"
+      },
+      {
+        "code": "DZ-36-010",
+        "nameFr": "Hammam Beni Salah",
+        "nameAr": "حمام بني صالح"
+      },
+      {
+        "code": "DZ-36-011",
+        "nameFr": "Oued Zitoun",
+        "nameAr": "وادي الزيتون"
+      },
+      {
+        "code": "DZ-36-012",
+        "nameFr": "Ben M Hidi",
+        "nameAr": "بن مهيدي"
+      },
+      {
+        "code": "DZ-36-013",
+        "nameFr": "Berrihane",
+        "nameAr": "بريحان"
+      },
+      {
+        "code": "DZ-36-014",
+        "nameFr": "Echatt",
+        "nameAr": "الشط"
+      },
+      {
+        "code": "DZ-36-015",
+        "nameFr": "Chebaita Mokhtar",
+        "nameAr": "شبيطة مختار"
+      },
+      {
+        "code": "DZ-36-016",
+        "nameFr": "Chihani",
+        "nameAr": "شحاني"
+      },
+      {
+        "code": "DZ-36-017",
+        "nameFr": "Drean",
+        "nameAr": "الذرعـان"
+      },
+      {
+        "code": "DZ-36-018",
+        "nameFr": "El Aioun",
+        "nameAr": "العيون"
+      },
+      {
+        "code": "DZ-36-019",
+        "nameFr": "El Kala",
+        "nameAr": "القالة"
+      },
+      {
+        "code": "DZ-36-020",
+        "nameFr": "Souarekh",
+        "nameAr": "السوارخ"
+      },
+      {
+        "code": "DZ-36-021",
+        "nameFr": "Raml Souk",
+        "nameAr": "رمل السوق"
+      },
+      {
+        "code": "DZ-36-022",
+        "nameFr": "Bouteldja",
+        "nameAr": "بوثلجة"
+      },
+      {
+        "code": "DZ-36-023",
+        "nameFr": "Chefia",
+        "nameAr": "الشافية"
+      },
+      {
+        "code": "DZ-36-024",
+        "nameFr": "Lac Des Oiseaux",
+        "nameAr": "بحيرة الطيور"
+      }
+    ]
+  },
+  {
+    "code": "37",
+    "nameFr": "Tindouf",
+    "nameAr": "تندوف",
+    "municipalities": [
+      {
+        "code": "DZ-37-001",
+        "nameFr": "Tindouf",
+        "nameAr": "تندوف"
+      },
+      {
+        "code": "DZ-37-002",
+        "nameFr": "Oum El Assel",
+        "nameAr": "أم العسل"
+      }
+    ]
+  },
+  {
+    "code": "38",
+    "nameFr": "Tissemsilt",
+    "nameAr": "تسمسيلت",
+    "municipalities": [
+      {
+        "code": "DZ-38-001",
+        "nameFr": "Khemisti",
+        "nameAr": "خميستي"
+      },
+      {
+        "code": "DZ-38-002",
+        "nameFr": "Layoune",
+        "nameAr": "العيون"
+      },
+      {
+        "code": "DZ-38-003",
+        "nameFr": "Theniet El Had",
+        "nameAr": "ثنية الاحد"
+      },
+      {
+        "code": "DZ-38-004",
+        "nameFr": "Sidi Boutouchent",
+        "nameAr": "سيدي بوتوشنت"
+      },
+      {
+        "code": "DZ-38-005",
+        "nameFr": "Ouled Bessam",
+        "nameAr": "أولاد بسام"
+      },
+      {
+        "code": "DZ-38-006",
+        "nameFr": "Tissemsilt",
+        "nameAr": "تيسمسيلت"
+      },
+      {
+        "code": "DZ-38-007",
+        "nameFr": "Sidi Lantri",
+        "nameAr": "سيدي العنتري"
+      },
+      {
+        "code": "DZ-38-008",
+        "nameFr": "Lardjem",
+        "nameAr": "لرجام"
+      },
+      {
+        "code": "DZ-38-009",
+        "nameFr": "Melaab",
+        "nameAr": "الملعب"
+      },
+      {
+        "code": "DZ-38-010",
+        "nameFr": "Tamellahet",
+        "nameAr": "تملاحت"
+      },
+      {
+        "code": "DZ-38-011",
+        "nameFr": "Beni Chaib",
+        "nameAr": "بني شعيب"
+      },
+      {
+        "code": "DZ-38-012",
+        "nameFr": "Beni Lahcene",
+        "nameAr": "بني لحسن"
+      },
+      {
+        "code": "DZ-38-013",
+        "nameFr": "Bordj Bounaama",
+        "nameAr": "برج بونعامة"
+      },
+      {
+        "code": "DZ-38-014",
+        "nameFr": "Sidi Abed",
+        "nameAr": "سيدي عابد"
+      },
+      {
+        "code": "DZ-38-015",
+        "nameFr": "Ammari",
+        "nameAr": "عماري"
+      },
+      {
+        "code": "DZ-38-016",
+        "nameFr": "Maacem",
+        "nameAr": "المعاصم"
+      },
+      {
+        "code": "DZ-38-017",
+        "nameFr": "Sidi Slimane",
+        "nameAr": "سيدي سليمان"
+      },
+      {
+        "code": "DZ-38-018",
+        "nameFr": "Boucaid",
+        "nameAr": "بوقائد"
+      },
+      {
+        "code": "DZ-38-019",
+        "nameFr": "Lazharia",
+        "nameAr": "الأزهرية"
+      },
+      {
+        "code": "DZ-38-020",
+        "nameFr": "Larbaa",
+        "nameAr": "الأربعاء"
+      },
+      {
+        "code": "DZ-38-021",
+        "nameFr": "Youssoufia",
+        "nameAr": "اليوسفية"
+      },
+      {
+        "code": "DZ-38-022",
+        "nameFr": "Bordj El Emir Abdelkader",
+        "nameAr": "برج الأمير عبد القادر"
+      }
+    ]
+  },
+  {
+    "code": "39",
+    "nameFr": "El Oued",
+    "nameAr": "الوادي",
+    "municipalities": [
+      {
+        "code": "DZ-39-001",
+        "nameFr": "Douar El Maa",
+        "nameAr": "دوار الماء"
+      },
+      {
+        "code": "DZ-39-002",
+        "nameFr": "Ben Guecha",
+        "nameAr": "بن  قشة"
+      },
+      {
+        "code": "DZ-39-003",
+        "nameFr": "Taleb Larbi",
+        "nameAr": "الطالب العربي"
+      },
+      {
+        "code": "DZ-39-004",
+        "nameFr": "El Ogla",
+        "nameAr": "العقلة"
+      },
+      {
+        "code": "DZ-39-005",
+        "nameFr": "Magrane",
+        "nameAr": "المقرن"
+      },
+      {
+        "code": "DZ-39-006",
+        "nameFr": "Sidi Aoun",
+        "nameAr": "سيدي عون"
+      },
+      {
+        "code": "DZ-39-007",
+        "nameFr": "Mih Ouansa",
+        "nameAr": "اميه وانسة"
+      },
+      {
+        "code": "DZ-39-008",
+        "nameFr": "Oued El Alenda",
+        "nameAr": "وادي العلندة"
+      },
+      {
+        "code": "DZ-39-009",
+        "nameFr": "Kouinine",
+        "nameAr": "كوينين"
+      },
+      {
+        "code": "DZ-39-010",
+        "nameFr": "El-Oued",
+        "nameAr": "الوادي"
+      },
+      {
+        "code": "DZ-39-011",
+        "nameFr": "Bayadha",
+        "nameAr": "البياضة"
+      },
+      {
+        "code": "DZ-39-012",
+        "nameFr": "Nakhla",
+        "nameAr": "النخلة"
+      },
+      {
+        "code": "DZ-39-013",
+        "nameFr": "Robbah",
+        "nameAr": "الرباح"
+      },
+      {
+        "code": "DZ-39-014",
+        "nameFr": "Guemar",
+        "nameAr": "قمار"
+      },
+      {
+        "code": "DZ-39-015",
+        "nameFr": "Ourmes",
+        "nameAr": "ورماس"
+      },
+      {
+        "code": "DZ-39-016",
+        "nameFr": "Taghzout",
+        "nameAr": "تغزوت"
+      },
+      {
+        "code": "DZ-39-017",
+        "nameFr": "Hamraia",
+        "nameAr": "الحمراية"
+      },
+      {
+        "code": "DZ-39-018",
+        "nameFr": "Reguiba",
+        "nameAr": "الرقيبة"
+      },
+      {
+        "code": "DZ-39-019",
+        "nameFr": "Debila",
+        "nameAr": "الدبيلة"
+      },
+      {
+        "code": "DZ-39-020",
+        "nameFr": "Hassani Abdelkrim",
+        "nameAr": "حساني عبد الكريم"
+      },
+      {
+        "code": "DZ-39-021",
+        "nameFr": "Hassi Khalifa",
+        "nameAr": "حاسي خليفة"
+      },
+      {
+        "code": "DZ-39-022",
+        "nameFr": "Trifaoui",
+        "nameAr": "الطريفاوي"
+      }
+    ]
+  },
+  {
+    "code": "40",
+    "nameFr": "Khenchela",
+    "nameAr": "خنشلة",
+    "municipalities": [
+      {
+        "code": "DZ-40-001",
+        "nameFr": "Khirane",
+        "nameAr": "خيران"
+      },
+      {
+        "code": "DZ-40-002",
+        "nameFr": "Djellal",
+        "nameAr": "جلال"
+      },
+      {
+        "code": "DZ-40-003",
+        "nameFr": "El Oueldja",
+        "nameAr": "الولجة"
+      },
+      {
+        "code": "DZ-40-004",
+        "nameFr": "Chechar",
+        "nameAr": "ششار"
+      },
+      {
+        "code": "DZ-40-005",
+        "nameFr": "Babar",
+        "nameAr": "بابار"
+      },
+      {
+        "code": "DZ-40-006",
+        "nameFr": "El Mahmal",
+        "nameAr": "المحمل"
+      },
+      {
+        "code": "DZ-40-007",
+        "nameFr": "Ouled Rechache",
+        "nameAr": "أولاد رشاش"
+      },
+      {
+        "code": "DZ-40-008",
+        "nameFr": "Yabous",
+        "nameAr": "يابوس"
+      },
+      {
+        "code": "DZ-40-009",
+        "nameFr": "Chelia",
+        "nameAr": "شلية"
+      },
+      {
+        "code": "DZ-40-010",
+        "nameFr": "Bouhmama",
+        "nameAr": "بوحمامة"
+      },
+      {
+        "code": "DZ-40-011",
+        "nameFr": "M'sara",
+        "nameAr": "مصارة"
+      },
+      {
+        "code": "DZ-40-012",
+        "nameFr": "Khenchela",
+        "nameAr": "خنشلة"
+      },
+      {
+        "code": "DZ-40-013",
+        "nameFr": "Kais",
+        "nameAr": "قايس"
+      },
+      {
+        "code": "DZ-40-014",
+        "nameFr": "Remila",
+        "nameAr": "الرميلة"
+      },
+      {
+        "code": "DZ-40-015",
+        "nameFr": "Taouzianat",
+        "nameAr": "تاوزيانت"
+      },
+      {
+        "code": "DZ-40-016",
+        "nameFr": "Baghai",
+        "nameAr": "بغاي"
+      },
+      {
+        "code": "DZ-40-017",
+        "nameFr": "El Hamma",
+        "nameAr": "الحامة"
+      },
+      {
+        "code": "DZ-40-018",
+        "nameFr": "Ensigha",
+        "nameAr": "انسيغة"
+      },
+      {
+        "code": "DZ-40-019",
+        "nameFr": "Tamza",
+        "nameAr": "طامزة"
+      },
+      {
+        "code": "DZ-40-020",
+        "nameFr": "Ain Touila",
+        "nameAr": "عين الطويلة"
+      },
+      {
+        "code": "DZ-40-021",
+        "nameFr": "M'toussa",
+        "nameAr": "متوسة"
+      }
+    ]
+  },
+  {
+    "code": "41",
+    "nameFr": "Souk Ahras",
+    "nameAr": "سوق أهراس",
+    "municipalities": [
+      {
+        "code": "DZ-41-001",
+        "nameFr": "Souk Ahras",
+        "nameAr": "سوق أهراس"
+      },
+      {
+        "code": "DZ-41-002",
+        "nameFr": "Ain Soltane",
+        "nameAr": "عين سلطان"
+      },
+      {
+        "code": "DZ-41-003",
+        "nameFr": "Sedrata",
+        "nameAr": "سدراتة"
+      },
+      {
+        "code": "DZ-41-004",
+        "nameFr": "Khemissa",
+        "nameAr": "خميسة"
+      },
+      {
+        "code": "DZ-41-005",
+        "nameFr": "Hanencha",
+        "nameAr": "الحنانشة"
+      },
+      {
+        "code": "DZ-41-006",
+        "nameFr": "Machroha",
+        "nameAr": "المشروحة"
+      },
+      {
+        "code": "DZ-41-007",
+        "nameFr": "Ain Zana",
+        "nameAr": "عين الزانة"
+      },
+      {
+        "code": "DZ-41-008",
+        "nameFr": "Ouled Driss",
+        "nameAr": "أولاد إدريس"
+      },
+      {
+        "code": "DZ-41-009",
+        "nameFr": "Terraguelt",
+        "nameAr": "ترقالت"
+      },
+      {
+        "code": "DZ-41-010",
+        "nameFr": "Oum El Adhaim",
+        "nameAr": "أم العظايم"
+      },
+      {
+        "code": "DZ-41-011",
+        "nameFr": "Oued Kebrit",
+        "nameAr": "وادي الكبريت"
+      },
+      {
+        "code": "DZ-41-012",
+        "nameFr": "Tiffech",
+        "nameAr": "تيفاش"
+      },
+      {
+        "code": "DZ-41-013",
+        "nameFr": "Ragouba",
+        "nameAr": "الراقوبة"
+      },
+      {
+        "code": "DZ-41-014",
+        "nameFr": "M'daourouche",
+        "nameAr": "مداوروش"
+      },
+      {
+        "code": "DZ-41-015",
+        "nameFr": "Drea",
+        "nameAr": "الدريعة"
+      },
+      {
+        "code": "DZ-41-016",
+        "nameFr": "Taoura",
+        "nameAr": "تاورة"
+      },
+      {
+        "code": "DZ-41-017",
+        "nameFr": "Zaarouria",
+        "nameAr": "الزعرورية"
+      },
+      {
+        "code": "DZ-41-018",
+        "nameFr": "Haddada",
+        "nameAr": "الحدادة"
+      },
+      {
+        "code": "DZ-41-019",
+        "nameFr": "Khedara",
+        "nameAr": "الخضارة"
+      },
+      {
+        "code": "DZ-41-020",
+        "nameFr": "Ouled Moumen",
+        "nameAr": "أولاد مومن"
+      },
+      {
+        "code": "DZ-41-021",
+        "nameFr": "Merahna",
+        "nameAr": "المراهنة"
+      },
+      {
+        "code": "DZ-41-022",
+        "nameFr": "Ouillen",
+        "nameAr": "ويلان"
+      },
+      {
+        "code": "DZ-41-023",
+        "nameFr": "Sidi Fredj",
+        "nameAr": "سيدي فرج"
+      },
+      {
+        "code": "DZ-41-024",
+        "nameFr": "Bir Bouhouche",
+        "nameAr": "بئر بوحوش"
+      },
+      {
+        "code": "DZ-41-025",
+        "nameFr": "Safel El Ouiden",
+        "nameAr": "سافل الويدان"
+      },
+      {
+        "code": "DZ-41-026",
+        "nameFr": "Zouabi",
+        "nameAr": "الزوابي"
+      }
+    ]
+  },
+  {
+    "code": "42",
+    "nameFr": "Tipaza",
+    "nameAr": "تيبازة",
+    "municipalities": [
+      {
+        "code": "DZ-42-001",
+        "nameFr": "Hadjout",
+        "nameAr": "حجوط"
+      },
+      {
+        "code": "DZ-42-002",
+        "nameFr": "Merad",
+        "nameAr": "مراد"
+      },
+      {
+        "code": "DZ-42-003",
+        "nameFr": "Menaceur",
+        "nameAr": "مناصر"
+      },
+      {
+        "code": "DZ-42-004",
+        "nameFr": "Nador",
+        "nameAr": "الناظور"
+      },
+      {
+        "code": "DZ-42-005",
+        "nameFr": "Sidi-Amar",
+        "nameAr": "سيدي عامر"
+      },
+      {
+        "code": "DZ-42-006",
+        "nameFr": "Aghbal",
+        "nameAr": "أغبال"
+      },
+      {
+        "code": "DZ-42-007",
+        "nameFr": "Gouraya",
+        "nameAr": "قوراية"
+      },
+      {
+        "code": "DZ-42-008",
+        "nameFr": "Messelmoun",
+        "nameAr": "مسلمون"
+      },
+      {
+        "code": "DZ-42-009",
+        "nameFr": "Cherchell",
+        "nameAr": "شرشال"
+      },
+      {
+        "code": "DZ-42-010",
+        "nameFr": "Hadjret Ennous",
+        "nameAr": "حجرة النص"
+      },
+      {
+        "code": "DZ-42-011",
+        "nameFr": "Sidi Ghiles",
+        "nameAr": "سيدي غيلاس"
+      },
+      {
+        "code": "DZ-42-012",
+        "nameFr": "Sidi Semiane",
+        "nameAr": "سيدي سميان"
+      },
+      {
+        "code": "DZ-42-013",
+        "nameFr": "Damous",
+        "nameAr": "الداموس"
+      },
+      {
+        "code": "DZ-42-014",
+        "nameFr": "Larhat",
+        "nameAr": "الأرهاط"
+      },
+      {
+        "code": "DZ-42-015",
+        "nameFr": "Beni Mileuk",
+        "nameAr": "بني ميلك"
+      },
+      {
+        "code": "DZ-42-016",
+        "nameFr": "Fouka",
+        "nameAr": "فوكة"
+      },
+      {
+        "code": "DZ-42-017",
+        "nameFr": "Douaouda",
+        "nameAr": "دواودة"
+      },
+      {
+        "code": "DZ-42-018",
+        "nameFr": "Ain Tagourait",
+        "nameAr": "عين تاقورايت"
+      },
+      {
+        "code": "DZ-42-019",
+        "nameFr": "Bou Haroun",
+        "nameAr": "بوهارون"
+      },
+      {
+        "code": "DZ-42-020",
+        "nameFr": "Bou Ismail",
+        "nameAr": "بواسماعيل"
+      },
+      {
+        "code": "DZ-42-021",
+        "nameFr": "Khemisti",
+        "nameAr": "خميستي"
+      },
+      {
+        "code": "DZ-42-022",
+        "nameFr": "Ahmer El Ain",
+        "nameAr": "أحمر العين"
+      },
+      {
+        "code": "DZ-42-023",
+        "nameFr": "Bourkika",
+        "nameAr": "بورقيقة"
+      },
+      {
+        "code": "DZ-42-024",
+        "nameFr": "Sidi Rached",
+        "nameAr": "سيدي راشد"
+      },
+      {
+        "code": "DZ-42-025",
+        "nameFr": "Attatba",
+        "nameAr": "الحطاطبة"
+      },
+      {
+        "code": "DZ-42-026",
+        "nameFr": "Chaiba",
+        "nameAr": "الشعيبة"
+      },
+      {
+        "code": "DZ-42-027",
+        "nameFr": "Kolea",
+        "nameAr": "القليعة"
+      },
+      {
+        "code": "DZ-42-028",
+        "nameFr": "Tipaza",
+        "nameAr": "تيبازة"
+      }
+    ]
+  },
+  {
+    "code": "43",
+    "nameFr": "Mila",
+    "nameAr": "ميلة",
+    "municipalities": [
+      {
+        "code": "DZ-43-001",
+        "nameFr": "El Mechira",
+        "nameAr": "مشيرة"
+      },
+      {
+        "code": "DZ-43-002",
+        "nameFr": "Teleghma",
+        "nameAr": "التلاغمة"
+      },
+      {
+        "code": "DZ-43-003",
+        "nameFr": "Oued Seguen",
+        "nameAr": "وادي سقان"
+      },
+      {
+        "code": "DZ-43-004",
+        "nameFr": "El Ayadi Barbes",
+        "nameAr": "العياضي برباس"
+      },
+      {
+        "code": "DZ-43-005",
+        "nameFr": "Ain Beida Harriche",
+        "nameAr": "عين البيضاء أحريش"
+      },
+      {
+        "code": "DZ-43-006",
+        "nameFr": "Tassala Lematai",
+        "nameAr": "تسالة لمطاعي"
+      },
+      {
+        "code": "DZ-43-007",
+        "nameFr": "Terrai Bainen",
+        "nameAr": "ترعي باينان"
+      },
+      {
+        "code": "DZ-43-008",
+        "nameFr": "Amira Arres",
+        "nameAr": "اعميرة اراس"
+      },
+      {
+        "code": "DZ-43-009",
+        "nameFr": "Tassadane Haddada",
+        "nameAr": "تسدان حدادة"
+      },
+      {
+        "code": "DZ-43-010",
+        "nameFr": "Minar Zarza",
+        "nameAr": "مينار زارزة"
+      },
+      {
+        "code": "DZ-43-011",
+        "nameFr": "Sidi Merouane",
+        "nameAr": "سيدي مروان"
+      },
+      {
+        "code": "DZ-43-012",
+        "nameFr": "Chigara",
+        "nameAr": "الشيقارة"
+      },
+      {
+        "code": "DZ-43-013",
+        "nameFr": "Hamala",
+        "nameAr": "حمالة"
+      },
+      {
+        "code": "DZ-43-014",
+        "nameFr": "Grarem Gouga",
+        "nameAr": "القرارم قوقة"
+      },
+      {
+        "code": "DZ-43-015",
+        "nameFr": "Tiberguent",
+        "nameAr": "تيبرقنت"
+      },
+      {
+        "code": "DZ-43-016",
+        "nameFr": "Rouached",
+        "nameAr": "الرواشد"
+      },
+      {
+        "code": "DZ-43-017",
+        "nameFr": "Derrahi Bousselah",
+        "nameAr": "دراحي بوصلاح"
+      },
+      {
+        "code": "DZ-43-018",
+        "nameFr": "Bouhatem",
+        "nameAr": "بوحاتم"
+      },
+      {
+        "code": "DZ-43-019",
+        "nameFr": "Zeghaia",
+        "nameAr": "زغاية"
+      },
+      {
+        "code": "DZ-43-020",
+        "nameFr": "Oued Endja",
+        "nameAr": "وادي النجاء"
+      },
+      {
+        "code": "DZ-43-021",
+        "nameFr": "Ahmed Rachedi",
+        "nameAr": "أحمد راشدي"
+      },
+      {
+        "code": "DZ-43-022",
+        "nameFr": "Tadjenanet",
+        "nameAr": "تاجنانت"
+      },
+      {
+        "code": "DZ-43-023",
+        "nameFr": "Ouled Khalouf",
+        "nameAr": "أولاد اخلوف"
+      },
+      {
+        "code": "DZ-43-024",
+        "nameFr": "Benyahia Abderrahmane",
+        "nameAr": "بن يحي عبد الرحمن"
+      },
+      {
+        "code": "DZ-43-025",
+        "nameFr": "Ain Mellouk",
+        "nameAr": "عين الملوك"
+      },
+      {
+        "code": "DZ-43-026",
+        "nameFr": "Oued Athmenia",
+        "nameAr": "وادي العثمانية"
+      },
+      {
+        "code": "DZ-43-027",
+        "nameFr": "Chelghoum Laid",
+        "nameAr": "شلغوم العيد"
+      },
+      {
+        "code": "DZ-43-028",
+        "nameFr": "Ain Tine",
+        "nameAr": "عين التين"
+      },
+      {
+        "code": "DZ-43-029",
+        "nameFr": "Sidi Khelifa",
+        "nameAr": "سيدي خليفة"
+      },
+      {
+        "code": "DZ-43-030",
+        "nameFr": "Mila",
+        "nameAr": "ميلة"
+      },
+      {
+        "code": "DZ-43-031",
+        "nameFr": "Yahia Beniguecha",
+        "nameAr": "يحي بني قشة"
+      },
+      {
+        "code": "DZ-43-032",
+        "nameFr": "Ferdjioua",
+        "nameAr": "فرجيوة"
+      }
+    ]
+  },
+  {
+    "code": "44",
+    "nameFr": "Ain Defla",
+    "nameAr": "عين الدفلى",
+    "municipalities": [
+      {
+        "code": "DZ-44-001",
+        "nameFr": "Khemis-Miliana",
+        "nameAr": "خميس مليانة"
+      },
+      {
+        "code": "DZ-44-002",
+        "nameFr": "Sidi-Lakhdar",
+        "nameAr": "سيدي الأخضر"
+      },
+      {
+        "code": "DZ-44-003",
+        "nameFr": "Ain-Benian",
+        "nameAr": "عين البنيان"
+      },
+      {
+        "code": "DZ-44-004",
+        "nameFr": "Ain-Torki",
+        "nameAr": "عين التركي"
+      },
+      {
+        "code": "DZ-44-005",
+        "nameFr": "Hammam-Righa",
+        "nameAr": "حمام ريغة"
+      },
+      {
+        "code": "DZ-44-006",
+        "nameFr": "Bourached",
+        "nameAr": "بوراشد"
+      },
+      {
+        "code": "DZ-44-007",
+        "nameFr": "Djelida",
+        "nameAr": "جليدة"
+      },
+      {
+        "code": "DZ-44-008",
+        "nameFr": "Djemaa Ouled Cheikh",
+        "nameAr": "جمعة أولاد الشيخ"
+      },
+      {
+        "code": "DZ-44-009",
+        "nameFr": "Hoceinia",
+        "nameAr": "الحسينية"
+      },
+      {
+        "code": "DZ-44-010",
+        "nameFr": "Boumedfaa",
+        "nameAr": "بومدفع"
+      },
+      {
+        "code": "DZ-44-011",
+        "nameFr": "Arib",
+        "nameAr": "عريب"
+      },
+      {
+        "code": "DZ-44-012",
+        "nameFr": "El-Amra",
+        "nameAr": "العامرة"
+      },
+      {
+        "code": "DZ-44-013",
+        "nameFr": "Mekhatria",
+        "nameAr": "المخاطرية"
+      },
+      {
+        "code": "DZ-44-014",
+        "nameFr": "El-Attaf",
+        "nameAr": "العطاف"
+      },
+      {
+        "code": "DZ-44-015",
+        "nameFr": "Tiberkanine",
+        "nameAr": "تبركانين"
+      },
+      {
+        "code": "DZ-44-016",
+        "nameFr": "Ain-Bouyahia",
+        "nameAr": "عين بويحيى"
+      },
+      {
+        "code": "DZ-44-017",
+        "nameFr": "El-Abadia",
+        "nameAr": "العبادية"
+      },
+      {
+        "code": "DZ-44-018",
+        "nameFr": "Tacheta Zegagha",
+        "nameAr": "تاشتة زقاغة"
+      },
+      {
+        "code": "DZ-44-019",
+        "nameFr": "Birbouche",
+        "nameAr": "بربوش"
+      },
+      {
+        "code": "DZ-44-020",
+        "nameFr": "Djendel",
+        "nameAr": "جندل"
+      },
+      {
+        "code": "DZ-44-021",
+        "nameFr": "Oued Chorfa",
+        "nameAr": "وادي الشرفاء"
+      },
+      {
+        "code": "DZ-44-022",
+        "nameFr": "Ben Allal",
+        "nameAr": "بن علال"
+      },
+      {
+        "code": "DZ-44-023",
+        "nameFr": "Miliana",
+        "nameAr": "مليانة"
+      },
+      {
+        "code": "DZ-44-024",
+        "nameFr": "Ain-Lechiakh",
+        "nameAr": "عين الاشياخ"
+      },
+      {
+        "code": "DZ-44-025",
+        "nameFr": "Oued Djemaa",
+        "nameAr": "واد الجمعة"
+      },
+      {
+        "code": "DZ-44-026",
+        "nameFr": "Ain-Soltane",
+        "nameAr": "عين السلطان"
+      },
+      {
+        "code": "DZ-44-027",
+        "nameFr": "El-Maine",
+        "nameAr": "الماين"
+      },
+      {
+        "code": "DZ-44-028",
+        "nameFr": "Rouina",
+        "nameAr": "الروينة"
+      },
+      {
+        "code": "DZ-44-029",
+        "nameFr": "Zeddine",
+        "nameAr": "زدين"
+      },
+      {
+        "code": "DZ-44-030",
+        "nameFr": "Bir-Ould-Khelifa",
+        "nameAr": "بئر ولد خليفة"
+      },
+      {
+        "code": "DZ-44-031",
+        "nameFr": "Bordj-Emir-Khaled",
+        "nameAr": "برج الأمير خالد"
+      },
+      {
+        "code": "DZ-44-032",
+        "nameFr": "Tarik-Ibn-Ziad",
+        "nameAr": "طارق بن زياد"
+      },
+      {
+        "code": "DZ-44-033",
+        "nameFr": "Bathia",
+        "nameAr": "بطحية"
+      },
+      {
+        "code": "DZ-44-034",
+        "nameFr": "Belaas",
+        "nameAr": "بلعاص"
+      },
+      {
+        "code": "DZ-44-035",
+        "nameFr": "Hassania",
+        "nameAr": "الحسانية"
+      },
+      {
+        "code": "DZ-44-036",
+        "nameFr": "Ain-Defla",
+        "nameAr": "عين الدفلى"
+      }
+    ]
+  },
+  {
+    "code": "45",
+    "nameFr": "Naama",
+    "nameAr": "النعامة",
+    "municipalities": [
+      {
+        "code": "DZ-45-001",
+        "nameFr": "Tiout",
+        "nameAr": "تيوت"
+      },
+      {
+        "code": "DZ-45-002",
+        "nameFr": "Ain Sefra",
+        "nameAr": "عين الصفراء"
+      },
+      {
+        "code": "DZ-45-003",
+        "nameFr": "Moghrar",
+        "nameAr": "مغرار"
+      },
+      {
+        "code": "DZ-45-004",
+        "nameFr": "Djenienne Bourezg",
+        "nameAr": "جنين بورزق"
+      },
+      {
+        "code": "DZ-45-005",
+        "nameFr": "Asla",
+        "nameAr": "عسلة"
+      },
+      {
+        "code": "DZ-45-006",
+        "nameFr": "Kasdir",
+        "nameAr": "القصدير"
+      },
+      {
+        "code": "DZ-45-007",
+        "nameFr": "Makmen Ben Amar",
+        "nameAr": "مكمن بن عمار"
+      },
+      {
+        "code": "DZ-45-008",
+        "nameFr": "Mecheria",
+        "nameAr": "المشرية"
+      },
+      {
+        "code": "DZ-45-009",
+        "nameFr": "El Biodh",
+        "nameAr": "البيوض"
+      },
+      {
+        "code": "DZ-45-010",
+        "nameFr": "Ain Ben Khelil",
+        "nameAr": "عين بن خليل"
+      },
+      {
+        "code": "DZ-45-011",
+        "nameFr": "Naama",
+        "nameAr": "النعامة"
+      },
+      {
+        "code": "DZ-45-012",
+        "nameFr": "Sfissifa",
+        "nameAr": "سفيسيفة"
+      }
+    ]
+  },
+  {
+    "code": "46",
+    "nameFr": "Ain Temouchent",
+    "nameAr": "عين تموشنت",
+    "municipalities": [
+      {
+        "code": "DZ-46-001",
+        "nameFr": "Sidi Boumediene",
+        "nameAr": "سيدي بومدين"
+      },
+      {
+        "code": "DZ-46-002",
+        "nameFr": "Tamzoura",
+        "nameAr": "تامزورة"
+      },
+      {
+        "code": "DZ-46-003",
+        "nameFr": "Oued Sebbah",
+        "nameAr": "وادي الصباح"
+      },
+      {
+        "code": "DZ-46-004",
+        "nameFr": "Ain El Arbaa",
+        "nameAr": "عين الأربعاء"
+      },
+      {
+        "code": "DZ-46-005",
+        "nameFr": "Chaabat El Ham",
+        "nameAr": "شعبة اللحم"
+      },
+      {
+        "code": "DZ-46-006",
+        "nameFr": "El Maleh",
+        "nameAr": "المالح"
+      },
+      {
+        "code": "DZ-46-007",
+        "nameFr": "Ouled Kihal",
+        "nameAr": "أولاد الكيحل"
+      },
+      {
+        "code": "DZ-46-008",
+        "nameFr": "Terga",
+        "nameAr": "تارقة"
+      },
+      {
+        "code": "DZ-46-009",
+        "nameFr": "Chentouf",
+        "nameAr": "شنتوف"
+      },
+      {
+        "code": "DZ-46-010",
+        "nameFr": "Hassasna",
+        "nameAr": "الحساسنة"
+      },
+      {
+        "code": "DZ-46-011",
+        "nameFr": "Oued Berkeche",
+        "nameAr": "وادي برقش"
+      },
+      {
+        "code": "DZ-46-012",
+        "nameFr": "Hammam Bou Hadjar",
+        "nameAr": "حمام بوحجر"
+      },
+      {
+        "code": "DZ-46-013",
+        "nameFr": "El Amria",
+        "nameAr": "العامرية"
+      },
+      {
+        "code": "DZ-46-014",
+        "nameFr": "Hassi El Ghella",
+        "nameAr": "حاسي الغلة"
+      },
+      {
+        "code": "DZ-46-015",
+        "nameFr": "Ouled Boudjemaa",
+        "nameAr": "أولاد بوجمعة"
+      },
+      {
+        "code": "DZ-46-016",
+        "nameFr": "El Messaid",
+        "nameAr": "المساعيد"
+      },
+      {
+        "code": "DZ-46-017",
+        "nameFr": "Bouzedjar",
+        "nameAr": "بوزجار"
+      },
+      {
+        "code": "DZ-46-018",
+        "nameFr": "Aghlal",
+        "nameAr": "أغلال"
+      },
+      {
+        "code": "DZ-46-019",
+        "nameFr": "Ain Kihal",
+        "nameAr": "عين الكيحل"
+      },
+      {
+        "code": "DZ-46-020",
+        "nameFr": "Ain Tolba",
+        "nameAr": "عين الطلبة"
+      },
+      {
+        "code": "DZ-46-021",
+        "nameFr": "Aoubellil",
+        "nameAr": "عقب الليل"
+      },
+      {
+        "code": "DZ-46-022",
+        "nameFr": "Beni Saf",
+        "nameAr": "بني صاف"
+      },
+      {
+        "code": "DZ-46-023",
+        "nameFr": "Sidi Safi",
+        "nameAr": "سيدي صافي"
+      },
+      {
+        "code": "DZ-46-024",
+        "nameFr": "Emir Abdelkader",
+        "nameAr": "الأمير عبد القادر"
+      },
+      {
+        "code": "DZ-46-025",
+        "nameFr": "Oulhaca El Gheraba",
+        "nameAr": "ولهاصة الغرابة"
+      },
+      {
+        "code": "DZ-46-026",
+        "nameFr": "Sidi Ouriache",
+        "nameAr": "سيدي ورياش"
+      },
+      {
+        "code": "DZ-46-027",
+        "nameFr": "Sidi Ben Adda",
+        "nameAr": "سيدي بن عدة"
+      },
+      {
+        "code": "DZ-46-028",
+        "nameFr": "Ain Temouchent",
+        "nameAr": "عين تموشنت"
+      }
+    ]
+  },
+  {
+    "code": "47",
+    "nameFr": "Ghardaia",
+    "nameAr": "غرداية",
+    "municipalities": [
+      {
+        "code": "DZ-47-001",
+        "nameFr": "Dhayet Bendhahoua",
+        "nameAr": "ضاية بن ضحوة"
+      },
+      {
+        "code": "DZ-47-002",
+        "nameFr": "Mansoura",
+        "nameAr": "المنصورة"
+      },
+      {
+        "code": "DZ-47-003",
+        "nameFr": "El Atteuf",
+        "nameAr": "العطف"
+      },
+      {
+        "code": "DZ-47-004",
+        "nameFr": "Bounoura",
+        "nameAr": "بونورة"
+      },
+      {
+        "code": "DZ-47-005",
+        "nameFr": "Zelfana",
+        "nameAr": "زلفانة"
+      },
+      {
+        "code": "DZ-47-006",
+        "nameFr": "El Guerrara",
+        "nameAr": "القرارة"
+      },
+      {
+        "code": "DZ-47-007",
+        "nameFr": "Sebseb",
+        "nameAr": "سبسب"
+      },
+      {
+        "code": "DZ-47-008",
+        "nameFr": "Metlili",
+        "nameAr": "متليلي"
+      },
+      {
+        "code": "DZ-47-009",
+        "nameFr": "Berriane",
+        "nameAr": "بريان"
+      },
+      {
+        "code": "DZ-47-010",
+        "nameFr": "Ghardaia",
+        "nameAr": "غرداية"
+      }
+    ]
+  },
+  {
+    "code": "48",
+    "nameFr": "Relizane",
+    "nameAr": "غليزان",
+    "municipalities": [
+      {
+        "code": "DZ-48-001",
+        "nameFr": "El-Guettar",
+        "nameAr": "القطار"
+      },
+      {
+        "code": "DZ-48-002",
+        "nameFr": "Mazouna",
+        "nameAr": "مازونة"
+      },
+      {
+        "code": "DZ-48-003",
+        "nameFr": "Ouled Aiche",
+        "nameAr": "أولاد يعيش"
+      },
+      {
+        "code": "DZ-48-004",
+        "nameFr": "Ammi Moussa",
+        "nameAr": "عمي موسى"
+      },
+      {
+        "code": "DZ-48-005",
+        "nameFr": "Beni Dergoun",
+        "nameAr": "بني درقن"
+      },
+      {
+        "code": "DZ-48-006",
+        "nameFr": "Dar Ben Abdelah",
+        "nameAr": "دار بن عبد الله"
+      },
+      {
+        "code": "DZ-48-007",
+        "nameFr": "Zemmoura",
+        "nameAr": "زمورة"
+      },
+      {
+        "code": "DZ-48-008",
+        "nameFr": "Djidiouia",
+        "nameAr": "جديوية"
+      },
+      {
+        "code": "DZ-48-009",
+        "nameFr": "Hamri",
+        "nameAr": "حمري"
+      },
+      {
+        "code": "DZ-48-010",
+        "nameFr": "Ouled Sidi Mihoub",
+        "nameAr": "أولاد سيدي الميهوب"
+      },
+      {
+        "code": "DZ-48-011",
+        "nameFr": "Belaassel Bouzagza",
+        "nameAr": "بلعسل بوزقزة"
+      },
+      {
+        "code": "DZ-48-012",
+        "nameFr": "El-Matmar",
+        "nameAr": "المطمر"
+      },
+      {
+        "code": "DZ-48-013",
+        "nameFr": "Sidi Khettab",
+        "nameAr": "سيدي  خطاب"
+      },
+      {
+        "code": "DZ-48-014",
+        "nameFr": "Sidi M'hamed Benaouda",
+        "nameAr": "سيدي امحمد بن عودة"
+      },
+      {
+        "code": "DZ-48-015",
+        "nameFr": "Ain-Tarek",
+        "nameAr": "عين طارق"
+      },
+      {
+        "code": "DZ-48-016",
+        "nameFr": "Had Echkalla",
+        "nameAr": "حد الشكالة"
+      },
+      {
+        "code": "DZ-48-017",
+        "nameFr": "El Ouldja",
+        "nameAr": "الولجة"
+      },
+      {
+        "code": "DZ-48-018",
+        "nameFr": "Ain Rahma",
+        "nameAr": "عين الرحمة"
+      },
+      {
+        "code": "DZ-48-019",
+        "nameFr": "Kalaa",
+        "nameAr": "القلعة"
+      },
+      {
+        "code": "DZ-48-020",
+        "nameFr": "Sidi Saada",
+        "nameAr": "سيدي سعادة"
+      },
+      {
+        "code": "DZ-48-021",
+        "nameFr": "Yellel",
+        "nameAr": "يلل"
+      },
+      {
+        "code": "DZ-48-022",
+        "nameFr": "Souk El Had",
+        "nameAr": "سوق الحد"
+      },
+      {
+        "code": "DZ-48-023",
+        "nameFr": "Mendes",
+        "nameAr": "منداس"
+      },
+      {
+        "code": "DZ-48-024",
+        "nameFr": "Oued Essalem",
+        "nameAr": "وادي السلام"
+      },
+      {
+        "code": "DZ-48-025",
+        "nameFr": "Sidi Lazreg",
+        "nameAr": "سيدي لزرق"
+      },
+      {
+        "code": "DZ-48-026",
+        "nameFr": "Ouarizane",
+        "nameAr": "واريزان"
+      },
+      {
+        "code": "DZ-48-027",
+        "nameFr": "Merdja Sidi Abed",
+        "nameAr": "مرجة سيدي عابد"
+      },
+      {
+        "code": "DZ-48-028",
+        "nameFr": "Oued-Rhiou",
+        "nameAr": "وادي رهيو"
+      },
+      {
+        "code": "DZ-48-029",
+        "nameFr": "Lahlef",
+        "nameAr": "لحلاف"
+      },
+      {
+        "code": "DZ-48-030",
+        "nameFr": "Bendaoud",
+        "nameAr": "بن داود"
+      },
+      {
+        "code": "DZ-48-031",
+        "nameFr": "Relizane",
+        "nameAr": "غليزان"
+      },
+      {
+        "code": "DZ-48-032",
+        "nameFr": "El Hassi",
+        "nameAr": "الحاسي"
+      },
+      {
+        "code": "DZ-48-033",
+        "nameFr": "Sidi M'hamed Benali",
+        "nameAr": "سيدي أمحمد بن علي"
+      },
+      {
+        "code": "DZ-48-034",
+        "nameFr": "Mediouna",
+        "nameAr": "مديونة"
+      },
+      {
+        "code": "DZ-48-035",
+        "nameFr": "Beni Zentis",
+        "nameAr": "بني زنطيس"
+      },
+      {
+        "code": "DZ-48-036",
+        "nameFr": "Oued El Djemaa",
+        "nameAr": "وادي الجمعة"
+      },
+      {
+        "code": "DZ-48-037",
+        "nameFr": "El H'madna",
+        "nameAr": "الحمادنة"
+      },
+      {
+        "code": "DZ-48-038",
+        "nameFr": "Ramka",
+        "nameAr": "الرمكة"
+      }
+    ]
+  },
+  {
+    "code": "49",
+    "nameFr": "Timimoun",
+    "nameAr": "تيميمون",
+    "municipalities": [
+      {
+        "code": "DZ-49-001",
+        "nameFr": "Tinerkouk",
+        "nameAr": "تنركوك"
+      },
+      {
+        "code": "DZ-49-002",
+        "nameFr": "Ksar Kaddour",
+        "nameAr": "قصر قدور"
+      },
+      {
+        "code": "DZ-49-003",
+        "nameFr": "Timimoun",
+        "nameAr": "تيميمون"
+      },
+      {
+        "code": "DZ-49-004",
+        "nameFr": "Ouled Said",
+        "nameAr": "أولاد السعيد"
+      },
+      {
+        "code": "DZ-49-005",
+        "nameFr": "Metarfa",
+        "nameAr": "المطارفة"
+      },
+      {
+        "code": "DZ-49-006",
+        "nameFr": "Aougrout",
+        "nameAr": "أوقروت"
+      },
+      {
+        "code": "DZ-49-007",
+        "nameFr": "Talmine",
+        "nameAr": "طالمين"
+      },
+      {
+        "code": "DZ-49-008",
+        "nameFr": "Charouine",
+        "nameAr": "شروين"
+      },
+      {
+        "code": "DZ-49-009",
+        "nameFr": "Ouled Aissa",
+        "nameAr": "أولاد عيسى"
+      },
+      {
+        "code": "DZ-49-010",
+        "nameFr": "Deldoul",
+        "nameAr": "دلدول"
+      }
+    ]
+  },
+  {
+    "code": "50",
+    "nameFr": "Bordj Badji Mokhtar",
+    "nameAr": "برج باجي مختار",
+    "municipalities": [
+      {
+        "code": "DZ-50-001",
+        "nameFr": "Timiaouine",
+        "nameAr": "تيمياوين"
+      },
+      {
+        "code": "DZ-50-002",
+        "nameFr": "Bordj Badji Mokhtar",
+        "nameAr": "برج باجي مختار"
+      }
+    ]
+  },
+  {
+    "code": "51",
+    "nameFr": "Ouled Djellal",
+    "nameAr": "أولاد جلال",
+    "municipalities": [
+      {
+        "code": "DZ-51-001",
+        "nameFr": "Ras El Miad",
+        "nameAr": "رأس الميعاد"
+      },
+      {
+        "code": "DZ-51-002",
+        "nameFr": "Besbes",
+        "nameAr": "بسباس"
+      },
+      {
+        "code": "DZ-51-003",
+        "nameFr": "Sidi Khaled",
+        "nameAr": "سيدي  خالد"
+      },
+      {
+        "code": "DZ-51-004",
+        "nameFr": "Doucen",
+        "nameAr": "الدوسن"
+      },
+      {
+        "code": "DZ-51-005",
+        "nameFr": "Ouled Djellal",
+        "nameAr": "أولاد جلال"
+      },
+      {
+        "code": "DZ-51-006",
+        "nameFr": "Chaiba",
+        "nameAr": "الشعيبة"
+      }
+    ]
+  },
+  {
+    "code": "52",
+    "nameFr": "Beni Abbes",
+    "nameAr": "بني عباس",
+    "municipalities": [
+      {
+        "code": "DZ-52-001",
+        "nameFr": "Beni-Abbes",
+        "nameAr": "بني عباس"
+      },
+      {
+        "code": "DZ-52-002",
+        "nameFr": "Tamtert",
+        "nameAr": "تامترت"
+      },
+      {
+        "code": "DZ-52-003",
+        "nameFr": "Igli",
+        "nameAr": "إقلي"
+      },
+      {
+        "code": "DZ-52-004",
+        "nameFr": "El Ouata",
+        "nameAr": "الواتة"
+      },
+      {
+        "code": "DZ-52-005",
+        "nameFr": "Ouled-Khodeir",
+        "nameAr": "أولاد خضير"
+      },
+      {
+        "code": "DZ-52-006",
+        "nameFr": "Ksabi",
+        "nameAr": "القصابي"
+      },
+      {
+        "code": "DZ-52-007",
+        "nameFr": "Kerzaz",
+        "nameAr": "كرزاز"
+      },
+      {
+        "code": "DZ-52-008",
+        "nameFr": "Timoudi",
+        "nameAr": "تيمودي"
+      },
+      {
+        "code": "DZ-52-009",
+        "nameFr": "Beni-Ikhlef",
+        "nameAr": "بن يخلف"
+      }
+    ]
+  },
+  {
+    "code": "53",
+    "nameFr": "In Salah",
+    "nameAr": "عين صالح",
+    "municipalities": [
+      {
+        "code": "DZ-53-001",
+        "nameFr": "Inghar",
+        "nameAr": "إينغر"
+      },
+      {
+        "code": "DZ-53-002",
+        "nameFr": "Ain Salah",
+        "nameAr": "عين صالح"
+      },
+      {
+        "code": "DZ-53-003",
+        "nameFr": "Foggaret Ezzoua",
+        "nameAr": "فقارة الزوى"
+      }
+    ]
+  },
+  {
+    "code": "54",
+    "nameFr": "In Guezzam",
+    "nameAr": "عين قزام",
+    "municipalities": [
+      {
+        "code": "DZ-54-001",
+        "nameFr": "Tin Zouatine",
+        "nameAr": "تين زواتين"
+      },
+      {
+        "code": "DZ-54-002",
+        "nameFr": "Ain Guezzam",
+        "nameAr": "عين قزام"
+      }
+    ]
+  },
+  {
+    "code": "55",
+    "nameFr": "Touggourt",
+    "nameAr": "تقرت",
+    "municipalities": [
+      {
+        "code": "DZ-55-001",
+        "nameFr": "Temacine",
+        "nameAr": "تماسين"
+      },
+      {
+        "code": "DZ-55-002",
+        "nameFr": "Blidet Amor",
+        "nameAr": "بلدة اعمر"
+      },
+      {
+        "code": "DZ-55-003",
+        "nameFr": "Sidi Slimane",
+        "nameAr": "سيدي سليمان"
+      },
+      {
+        "code": "DZ-55-004",
+        "nameFr": "Megarine",
+        "nameAr": "المقارين"
+      },
+      {
+        "code": "DZ-55-005",
+        "nameFr": "Nezla",
+        "nameAr": "النزلة"
+      },
+      {
+        "code": "DZ-55-006",
+        "nameFr": "Tebesbest",
+        "nameAr": "تبسبست"
+      },
+      {
+        "code": "DZ-55-007",
+        "nameFr": "Touggourt",
+        "nameAr": "تقرت"
+      },
+      {
+        "code": "DZ-55-008",
+        "nameFr": "Zaouia El Abidia",
+        "nameAr": "الزاوية العابدية"
+      },
+      {
+        "code": "DZ-55-009",
+        "nameFr": "Taibet",
+        "nameAr": "الطيبات"
+      },
+      {
+        "code": "DZ-55-010",
+        "nameFr": "Benaceur",
+        "nameAr": "بن ناصر"
+      },
+      {
+        "code": "DZ-55-011",
+        "nameFr": "M'naguer",
+        "nameAr": "المنقر"
+      },
+      {
+        "code": "DZ-55-012",
+        "nameFr": "El Alia",
+        "nameAr": "العالية"
+      },
+      {
+        "code": "DZ-55-013",
+        "nameFr": "El-Hadjira",
+        "nameAr": "الحجيرة"
+      }
+    ]
+  },
+  {
+    "code": "56",
+    "nameFr": "Djanet",
+    "nameAr": "جانت",
+    "municipalities": [
+      {
+        "code": "DZ-56-001",
+        "nameFr": "Djanet",
+        "nameAr": "جانت"
+      },
+      {
+        "code": "DZ-56-002",
+        "nameFr": "Bordj El Haouass",
+        "nameAr": "برج الحواس"
+      }
+    ]
+  },
+  {
+    "code": "57",
+    "nameFr": "El M'Ghair",
+    "nameAr": "المغير",
+    "municipalities": [
+      {
+        "code": "DZ-57-001",
+        "nameFr": "Oum Touyour",
+        "nameAr": "أم الطيور"
+      },
+      {
+        "code": "DZ-57-002",
+        "nameFr": "El-M'ghaier",
+        "nameAr": "المغير"
+      },
+      {
+        "code": "DZ-57-003",
+        "nameFr": "Still",
+        "nameAr": "سطيل"
+      },
+      {
+        "code": "DZ-57-004",
+        "nameFr": "Sidi Khelil",
+        "nameAr": "سيدي خليل"
+      },
+      {
+        "code": "DZ-57-005",
+        "nameFr": "Sidi Amrane",
+        "nameAr": "سيدي عمران"
+      },
+      {
+        "code": "DZ-57-006",
+        "nameFr": "M'rara",
+        "nameAr": "المرارة"
+      },
+      {
+        "code": "DZ-57-007",
+        "nameFr": "Djamaa",
+        "nameAr": "جامعة"
+      },
+      {
+        "code": "DZ-57-008",
+        "nameFr": "Tenedla",
+        "nameAr": "تندلة"
+      }
+    ]
+  },
+  {
+    "code": "58",
+    "nameFr": "El Meniaa",
+    "nameAr": "المنيعة",
+    "municipalities": [
+      {
+        "code": "DZ-58-001",
+        "nameFr": "El Meniaa",
+        "nameAr": "المنيعة"
+      },
+      {
+        "code": "DZ-58-002",
+        "nameFr": "Hassi Gara",
+        "nameAr": "حاسي القارة"
+      },
+      {
+        "code": "DZ-58-003",
+        "nameFr": "Hassi Fehal",
+        "nameAr": "حاسي الفحل"
+      }
+    ]
+  },
+  {
+    "code": "59",
+    "nameFr": "Aflou",
+    "nameAr": "أفلو",
+    "municipalities": [
+      {
+        "code": "DZ-59-001",
+        "nameFr": "Aflou",
+        "nameAr": "أفلو"
+      },
+      {
+        "code": "DZ-59-002",
+        "nameFr": "Sebgag",
+        "nameAr": "سبقاق"
+      },
+      {
+        "code": "DZ-59-003",
+        "nameFr": "Sidi Bouzid",
+        "nameAr": "سيدي بوزيد"
+      },
+      {
+        "code": "DZ-59-004",
+        "nameFr": "Brida",
+        "nameAr": "بريدة"
+      },
+      {
+        "code": "DZ-59-005",
+        "nameFr": "Hadj Mechri",
+        "nameAr": "الحاج المشري"
+      },
+      {
+        "code": "DZ-59-006",
+        "nameFr": "Taouiala",
+        "nameAr": "تاويالة"
+      },
+      {
+        "code": "DZ-59-007",
+        "nameFr": "Gueltat Sidi Saad",
+        "nameAr": "قلتة سيدي سعد"
+      },
+      {
+        "code": "DZ-59-008",
+        "nameFr": "Ain Sidi Ali",
+        "nameAr": "عين سيدي علي"
+      },
+      {
+        "code": "DZ-59-009",
+        "nameFr": "El Beidha",
+        "nameAr": "البيضاء"
+      },
+      {
+        "code": "DZ-59-010",
+        "nameFr": "Oued Morra",
+        "nameAr": "وادي مرة"
+      },
+      {
+        "code": "DZ-59-011",
+        "nameFr": "Oued M'Zi",
+        "nameAr": "وادي مزي"
+      },
+      {
+        "code": "DZ-59-012",
+        "nameFr": "El Ghicha",
+        "nameAr": "الغيشة"
+      }
+    ]
+  },
+  {
+    "code": "60",
+    "nameFr": "Barika",
+    "nameAr": "بريكة",
+    "municipalities": [
+      {
+        "code": "DZ-60-001",
+        "nameFr": "Barika",
+        "nameAr": "بريكة"
+      },
+      {
+        "code": "DZ-60-002",
+        "nameFr": "Bitam",
+        "nameAr": "بيطام"
+      },
+      {
+        "code": "DZ-60-003",
+        "nameFr": "M’Doukal",
+        "nameAr": "م دوكال"
+      },
+      {
+        "code": "DZ-60-004",
+        "nameFr": "Seggana",
+        "nameAr": "سقانة"
+      },
+      {
+        "code": "DZ-60-005",
+        "nameFr": "Tilatou",
+        "nameAr": "تيلاطو"
+      },
+      {
+        "code": "DZ-60-006",
+        "nameFr": "Abdelkader Azil",
+        "nameAr": "عبد القادر عزيز"
+      },
+      {
+        "code": "DZ-60-007",
+        "nameFr": "Djezzar",
+        "nameAr": "جزار"
+      },
+      {
+        "code": "DZ-60-008",
+        "nameFr": "Ouled Ammar",
+        "nameAr": "أولاد عمار"
+      }
+    ]
+  },
+  {
+    "code": "61",
+    "nameFr": "El Kantara",
+    "nameAr": "القنطرة",
+    "municipalities": [
+      {
+        "code": "DZ-61-001",
+        "nameFr": "El Kantara",
+        "nameAr": "القنطرة"
+      },
+      {
+        "code": "DZ-61-002",
+        "nameFr": "Ain Zaatout",
+        "nameAr": "عين زعطوط"
+      },
+      {
+        "code": "DZ-61-003",
+        "nameFr": "Branis",
+        "nameAr": "برانيس"
+      },
+      {
+        "code": "DZ-61-004",
+        "nameFr": "El Outaya",
+        "nameAr": "الوتیة"
+      },
+      {
+        "code": "DZ-61-005",
+        "nameFr": "Djemourah",
+        "nameAr": "جمورة"
+      }
+    ]
+  },
+  {
+    "code": "62",
+    "nameFr": "Bir El Ater",
+    "nameAr": "بئر العاتر",
+    "municipalities": [
+      {
+        "code": "DZ-62-001",
+        "nameFr": "Bir El Ater",
+        "nameAr": "بئر العاتر"
+      },
+      {
+        "code": "DZ-62-002",
+        "nameFr": "Negrine",
+        "nameAr": "نقرين"
+      },
+      {
+        "code": "DZ-62-003",
+        "nameFr": "El Ogla El Melha",
+        "nameAr": "العقلة المالحة"
+      },
+      {
+        "code": "DZ-62-004",
+        "nameFr": "Ferkane",
+        "nameAr": "فركان"
+      }
+    ]
+  },
+  {
+    "code": "63",
+    "nameFr": "El Aricha",
+    "nameAr": "العريشة",
+    "municipalities": [
+      {
+        "code": "DZ-63-001",
+        "nameFr": "El Aricha",
+        "nameAr": "العريشة"
+      },
+      {
+        "code": "DZ-63-002",
+        "nameFr": "El Gor",
+        "nameAr": "الگور"
+      },
+      {
+        "code": "DZ-63-003",
+        "nameFr": "Sidi Djillali",
+        "nameAr": "سيدي جيلالي"
+      },
+      {
+        "code": "DZ-63-004",
+        "nameFr": "El Bouihi",
+        "nameAr": "البويهي"
+      }
+    ]
+  },
+  {
+    "code": "64",
+    "nameFr": "Ksar Chellala",
+    "nameAr": "قصر الشلالة",
+    "municipalities": [
+      {
+        "code": "DZ-64-001",
+        "nameFr": "Ksar Chellala",
+        "nameAr": "قصر الشلالة"
+      },
+      {
+        "code": "DZ-64-002",
+        "nameFr": "Zmalet El Emir Abdelkader",
+        "nameAr": "زمالة الأمير عبد القادر"
+      },
+      {
+        "code": "DZ-64-003",
+        "nameFr": "Hamadia",
+        "nameAr": "حمادية"
+      },
+      {
+        "code": "DZ-64-004",
+        "nameFr": "Rechaiga",
+        "nameAr": "الرشايقة"
+      },
+      {
+        "code": "DZ-64-005",
+        "nameFr": "Serguine",
+        "nameAr": "سرغين"
+      },
+      {
+        "code": "DZ-64-006",
+        "nameFr": "Bougara",
+        "nameAr": "بوغارة"
+      }
+    ]
+  },
+  {
+    "code": "65",
+    "nameFr": "Ain Oussara",
+    "nameAr": "عين وسارة",
+    "municipalities": [
+      {
+        "code": "DZ-65-001",
+        "nameFr": "Ain Ouessara",
+        "nameAr": "عين وسارة"
+      },
+      {
+        "code": "DZ-65-002",
+        "nameFr": "El Khemis",
+        "nameAr": "الخميس"
+      },
+      {
+        "code": "DZ-65-003",
+        "nameFr": "Birine",
+        "nameAr": "البيرين"
+      },
+      {
+        "code": "DZ-65-004",
+        "nameFr": "Bouira Lahdab",
+        "nameAr": "بويرة الأحداب"
+      },
+      {
+        "code": "DZ-65-005",
+        "nameFr": "Sidi Ladjel",
+        "nameAr": "سيدي لخضر"
+      },
+      {
+        "code": "DZ-65-006",
+        "nameFr": "Hassi Fedoul",
+        "nameAr": "حاسي فدول"
+      },
+      {
+        "code": "DZ-65-007",
+        "nameFr": "Ain Fekka",
+        "nameAr": "عين فكة"
+      },
+      {
+        "code": "DZ-65-008",
+        "nameFr": "Had Sahary",
+        "nameAr": "حاضرة"
+      },
+      {
+        "code": "DZ-65-009",
+        "nameFr": "Guernini",
+        "nameAr": "قرنيني"
+      },
+      {
+        "code": "DZ-65-010",
+        "nameFr": "Benhar",
+        "nameAr": "بنهار"
+      }
+    ]
+  },
+  {
+    "code": "66",
+    "nameFr": "Messaad",
+    "nameAr": "مسعد",
+    "municipalities": [
+      {
+        "code": "DZ-66-001",
+        "nameFr": "Messaad",
+        "nameAr": "مسعد"
+      },
+      {
+        "code": "DZ-66-002",
+        "nameFr": "Selmana",
+        "nameAr": "سلمانة"
+      },
+      {
+        "code": "DZ-66-003",
+        "nameFr": "Deldoul",
+        "nameAr": "دلدول"
+      },
+      {
+        "code": "DZ-66-004",
+        "nameFr": "Faidh El Botma",
+        "nameAr": "فيض البطمة"
+      },
+      {
+        "code": "DZ-66-005",
+        "nameFr": "Oum Laadham",
+        "nameAr": "أم العظام"
+      },
+      {
+        "code": "DZ-66-006",
+        "nameFr": "Amourah",
+        "nameAr": "عمورة"
+      },
+      {
+        "code": "DZ-66-007",
+        "nameFr": "Sed Rahal",
+        "nameAr": "سد الرحال"
+      },
+      {
+        "code": "DZ-66-008",
+        "nameFr": "Guettara",
+        "nameAr": "قطارة"
+      }
+    ]
+  },
+  {
+    "code": "67",
+    "nameFr": "Ksar El Boukhari",
+    "nameAr": "قصر البخاري",
+    "municipalities": [
+      {
+        "code": "DZ-67-001",
+        "nameFr": "Ksar El Boukhari",
+        "nameAr": "قصر البخاري"
+      },
+      {
+        "code": "DZ-67-002",
+        "nameFr": "Ouled Maaref",
+        "nameAr": "أولاد معرف"
+      },
+      {
+        "code": "DZ-67-003",
+        "nameFr": "Sidi Damed",
+        "nameAr": "سيدي دامد"
+      },
+      {
+        "code": "DZ-67-004",
+        "nameFr": "Ain Boucif",
+        "nameAr": "عين بوسيف"
+      },
+      {
+        "code": "DZ-67-005",
+        "nameFr": "Kef Lakhdar",
+        "nameAr": "الكاف الأحمر"
+      },
+      {
+        "code": "DZ-67-006",
+        "nameFr": "Ain Ouksir",
+        "nameAr": "عين اقصير"
+      },
+      {
+        "code": "DZ-67-007",
+        "nameFr": "Derrag",
+        "nameAr": "الدراق"
+      },
+      {
+        "code": "DZ-67-008",
+        "nameFr": "Bouaiche",
+        "nameAr": "بوطاط"
+      },
+      {
+        "code": "DZ-67-009",
+        "nameFr": "Chelalet El Adhaoura",
+        "nameAr": "شلالة العذاورة"
+      },
+      {
+        "code": "DZ-67-010",
+        "nameFr": "Boghar",
+        "nameAr": "بوغار"
+      },
+      {
+        "code": "DZ-67-011",
+        "nameFr": "Ouled Antar",
+        "nameAr": "أولاد عنتر"
+      },
+      {
+        "code": "DZ-67-012",
+        "nameFr": "El Ouinet",
+        "nameAr": "العوينات"
+      },
+      {
+        "code": "DZ-67-013",
+        "nameFr": "Aziz",
+        "nameAr": "عزيز"
+      },
+      {
+        "code": "DZ-67-014",
+        "nameFr": "Chahbounia",
+        "nameAr": "شهبونية"
+      },
+      {
+        "code": "DZ-67-015",
+        "nameFr": "Cheniguel",
+        "nameAr": "شنيقل"
+      },
+      {
+        "code": "DZ-67-016",
+        "nameFr": "Oum El Djallil",
+        "nameAr": "أم الجليل"
+      },
+      {
+        "code": "DZ-67-017",
+        "nameFr": "M’Fatha",
+        "nameAr": "مفاتحة"
+      },
+      {
+        "code": "DZ-67-018",
+        "nameFr": "Boughezoul",
+        "nameAr": "بوقزول"
+      },
+      {
+        "code": "DZ-67-019",
+        "nameFr": "Saneg",
+        "nameAr": "السناقصة"
+      },
+      {
+        "code": "DZ-67-020",
+        "nameFr": "Ouled Hellal",
+        "nameAr": "أولاد هلال"
+      },
+      {
+        "code": "DZ-67-021",
+        "nameFr": "Tafraout",
+        "nameAr": "تفراوت"
+      }
+    ]
+  },
+  {
+    "code": "68",
+    "nameFr": "Bou Saada",
+    "nameAr": "بوسعادة",
+    "municipalities": [
+      {
+        "code": "DZ-68-001",
+        "nameFr": "Bou Saada",
+        "nameAr": "بوسعادة"
+      },
+      {
+        "code": "DZ-68-002",
+        "nameFr": "Ouled Sidi Brahim",
+        "nameAr": "أولاد سيدي ابراهيم"
+      },
+      {
+        "code": "DZ-68-003",
+        "nameFr": "Sidi Ameur",
+        "nameAr": "سيدي عامر"
+      },
+      {
+        "code": "DZ-68-004",
+        "nameFr": "Tamsa",
+        "nameAr": "تامسة"
+      },
+      {
+        "code": "DZ-68-005",
+        "nameFr": "Khoubana",
+        "nameAr": "خوبانة"
+      },
+      {
+        "code": "DZ-68-006",
+        "nameFr": "M’Cif",
+        "nameAr": "مصيف"
+      },
+      {
+        "code": "DZ-68-007",
+        "nameFr": "Ouled Slimane",
+        "nameAr": "أولاد سلامة"
+      },
+      {
+        "code": "DZ-68-008",
+        "nameFr": "Ben Srour",
+        "nameAr": "بن سرور"
+      },
+      {
+        "code": "DZ-68-009",
+        "nameFr": "El Houamed",
+        "nameAr": "الحمادين"
+      },
+      {
+        "code": "DZ-68-010",
+        "nameFr": "El Hamel",
+        "nameAr": "الهامل"
+      },
+      {
+        "code": "DZ-68-011",
+        "nameFr": "Zarzour",
+        "nameAr": "الزرق"
+      },
+      {
+        "code": "DZ-68-012",
+        "nameFr": "Mouhamed Boudiaf",
+        "nameAr": "محمد بودياف"
+      },
+      {
+        "code": "DZ-68-013",
+        "nameFr": "Benzouh",
+        "nameAr": "بنزو"
+      },
+      {
+        "code": "DZ-68-014",
+        "nameFr": "Bir Foda",
+        "nameAr": "بئر فضة"
+      },
+      {
+        "code": "DZ-68-015",
+        "nameFr": "Ain Fares",
+        "nameAr": "عين فارس"
+      },
+      {
+        "code": "DZ-68-016",
+        "nameFr": "Sidi M’Hamed",
+        "nameAr": "سيدي امحمد"
+      },
+      {
+        "code": "DZ-68-017",
+        "nameFr": "Menaa",
+        "nameAr": "مضاء"
+      },
+      {
+        "code": "DZ-68-018",
+        "nameFr": "Ain El Meleh",
+        "nameAr": "عين الملح"
+      },
+      {
+        "code": "DZ-68-019",
+        "nameFr": "Medjedel",
+        "nameAr": "مدجيدل"
+      },
+      {
+        "code": "DZ-68-020",
+        "nameFr": "Slim",
+        "nameAr": "سليم"
+      },
+      {
+        "code": "DZ-68-021",
+        "nameFr": "Ain Errich",
+        "nameAr": "عين الرش"
+      },
+      {
+        "code": "DZ-68-022",
+        "nameFr": "Oultem",
+        "nameAr": "أولتام"
+      },
+      {
+        "code": "DZ-68-023",
+        "nameFr": "Djebel Messaad",
+        "nameAr": "جبل مسعد"
+      }
+    ]
+  },
+  {
+    "code": "69",
+    "nameFr": "El Abiodh Sidi Cheikh",
+    "nameAr": "الأبيض سيدي الشيخ",
+    "municipalities": [
+      {
+        "code": "DZ-69-001",
+        "nameFr": "El Abiodh Sidi Cheikh",
+        "nameAr": "الأبيض سيدي الشيخ"
+      },
+      {
+        "code": "DZ-69-002",
+        "nameFr": "Ain El Orak",
+        "nameAr": "عين العراك"
+      },
+      {
+        "code": "DZ-69-003",
+        "nameFr": "Arbaouat",
+        "nameAr": "أربوات"
+      },
+      {
+        "code": "DZ-69-004",
+        "nameFr": "El Bnoud",
+        "nameAr": "البنود"
+      },
+      {
+        "code": "DZ-69-005",
+        "nameFr": "Boussemghoun",
+        "nameAr": "بوسمغون"
+      },
+      {
+        "code": "DZ-69-006",
+        "nameFr": "Chellala",
+        "nameAr": "الشلالة"
+      },
+      {
+        "code": "DZ-69-007",
+        "nameFr": "El Meharra",
+        "nameAr": "المحرة"
+      }
+    ]
+  }
+]
