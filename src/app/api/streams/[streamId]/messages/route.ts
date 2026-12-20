@@ -54,23 +54,35 @@ export async function POST(request: Request, context: Context) {
   });
   if (!stream) return NextResponse.json({ error: 'LIVE_STREAM_NOT_FOUND' }, { status: 404 });
 
-  const since = new Date(Date.now() - 10_000);
-  const recentCount = await prisma.chatMessage.count({
-    where: { streamId, userId: user.id, createdAt: { gte: since } },
-  });
-  if (recentCount >= 6) return NextResponse.json({ error: 'CHAT_RATE_LIMITED' }, { status: 429 });
+  // Serialize sends from the same user in the same stream so concurrent requests
+  // cannot all pass the count check before any of them inserts a message.
+  const result = await prisma.$transaction(async tx => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${streamId}), hashtext(${user.id}))`;
 
-  const message = await prisma.chatMessage.create({
-    data: { streamId, userId: user.id, body: parsed.data.body },
-    select: { id: true, body: true, createdAt: true },
+    const since = new Date(Date.now() - 10_000);
+    const recentCount = await tx.chatMessage.count({
+      where: { streamId, userId: user.id, createdAt: { gte: since } },
+    });
+    if (recentCount >= 6) return { limited: true as const };
+
+    const message = await tx.chatMessage.create({
+      data: { streamId, userId: user.id, body: parsed.data.body },
+      select: { id: true, body: true, createdAt: true },
+    });
+    return { limited: false as const, message };
   });
+
+  if (result.limited) {
+    return NextResponse.json({ error: 'CHAT_RATE_LIMITED' }, { status: 429 });
+  }
+
   return NextResponse.json({
     message: {
-      id: message.id,
-      text: message.body,
+      id: result.message.id,
+      text: result.message.body,
       sender: user.fullName.slice(0, 60),
       isMine: true,
-      createdAt: message.createdAt.toISOString(),
+      createdAt: result.message.createdAt.toISOString(),
     },
   }, { status: 201, headers: { 'Cache-Control': 'private, no-store' } });
 }
