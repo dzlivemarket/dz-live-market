@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 type Product = {
   id: string; nameFr: string; nameAr: string | null; descriptionFr: string | null; descriptionAr: string | null;
@@ -55,6 +55,7 @@ export default function ShopPage() {
   const [municipalityCode, setMunicipalityCode] = useState('');
   const [quote, setQuote] = useState<Quote | null>(null);
   const [address, setAddress] = useState({ fullName: '', phone: '', street: '', postalCode: '' });
+  const handledProductLink = useRef(false);
   const t = copy[locale];
 
   const loadProducts = useCallback(async () => {
@@ -62,6 +63,8 @@ export default function ShopPage() {
     try {
       const params = new URLSearchParams();
       if (query.trim()) params.set('q', query.trim());
+      const linkedProductId = new URLSearchParams(window.location.search).get('productId');
+      if (linkedProductId) params.set('productId', linkedProductId);
       const response = await fetch('/api/products?' + params.toString(), { cache: 'no-store' });
       if (!response.ok) throw new Error('PRODUCTS');
       const data = await response.json() as { products: Product[] };
@@ -110,6 +113,17 @@ export default function ShopPage() {
     });
     setMessage('');
   }
+  useEffect(() => {
+    if (handledProductLink.current || products.length === 0) return;
+    const linkedProductId = new URLSearchParams(window.location.search).get('productId');
+    if (!linkedProductId) { handledProductLink.current = true; return; }
+    const linkedProduct = products.find(product => product.id === linkedProductId);
+    if (!linkedProduct) return;
+    handledProductLink.current = true;
+    add(linkedProduct);
+    window.history.replaceState(null, '', '/shop');
+  }, [products]);
+
   function changeQuantity(product: Product, quantity: number) {
     if (quantity <= 0) setCart(current => current.filter(line => line.productId !== product.id));
     else setCart(current => current.map(line => line.productId === product.id ? { ...line, quantity: Math.min(product.stock, quantity) } : line));
