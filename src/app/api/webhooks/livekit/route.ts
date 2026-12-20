@@ -19,8 +19,7 @@ export async function POST(request: Request) {
 
   let event;
   try {
-    const receiver = new WebhookReceiver(config.apiKey, config.apiSecret);
-    event = await receiver.receive(rawBody, authorization);
+    event = await new WebhookReceiver(config.apiKey, config.apiSecret).receive(rawBody, authorization);
   } catch {
     return NextResponse.json({ error: 'INVALID_WEBHOOK_SIGNATURE' }, { status: 401 });
   }
@@ -30,34 +29,42 @@ export async function POST(request: Request) {
   }
 
   try {
-    await prisma.liveKitWebhookEvent.create({
-      data: { eventId: event.id, event: event.event },
-    });
+    await prisma.liveKitWebhookEvent.create({ data: { eventId: event.id, event: event.event } });
   } catch (error) {
-    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
-      return NextResponse.json({ received: true, duplicate: true });
-    }
-    throw error;
+    if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2002') throw error;
+    const previous = await prisma.liveKitWebhookEvent.findUnique({
+      where: { eventId: event.id },
+      select: { processedAt: true },
+    });
+    if (previous?.processedAt) return NextResponse.json({ received: true, duplicate: true });
   }
 
+  const markProcessed = () => prisma.liveKitWebhookEvent.update({
+    where: { eventId: event.id },
+    data: { processedAt: new Date() },
+  });
+
   const roomName = event.room?.name;
-  if (!roomName) return NextResponse.json({ received: true, ignored: true });
+  if (!roomName) {
+    await markProcessed();
+    return NextResponse.json({ received: true, ignored: true });
+  }
 
   const stream = await prisma.liveStream.findFirst({
     where: { providerRoomId: roomName },
-    select: { id: true, status: true },
+    select: { id: true },
   });
-  if (!stream) return NextResponse.json({ received: true, ignored: true });
+  if (!stream) {
+    await markProcessed();
+    return NextResponse.json({ received: true, ignored: true });
+  }
 
   if (event.event === 'room_finished') {
     await prisma.liveStream.updateMany({
       where: { id: stream.id, status: 'LIVE' },
       data: { status: 'ENDED', endedAt: new Date(), viewerCount: 0 },
     });
-    return NextResponse.json({ received: true });
-  }
-
-  if (event.event === 'participant_joined' || event.event === 'participant_left') {
+  } else if (event.event === 'participant_joined' || event.event === 'participant_left') {
     try {
       const participants = await createLiveKitRoomService(config).listParticipants(roomName);
       const viewerCount = participants.filter(participant => participant.name !== 'Host').length;
@@ -66,10 +73,10 @@ export async function POST(request: Request) {
         data: { viewerCount },
       });
     } catch {
-      // LiveKit retries webhook delivery; keep the event accepted and allow the next event to refresh presence.
-      return NextResponse.json({ received: true, presencePending: true });
+      return NextResponse.json({ error: 'PRESENCE_SYNC_RETRY' }, { status: 503 });
     }
   }
 
+  await markProcessed();
   return NextResponse.json({ received: true });
 }
