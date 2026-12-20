@@ -1,29 +1,80 @@
-# DZ Live Market
+# DZ LIVE MARKET
 
-Marketplace algérienne multi-vendeurs dédiée au commerce en direct.
+Marketplace multi-vendeurs algérienne, conçue pour le commerce en direct et la vente de produits entre vendeurs et clients en Algérie.
 
-## Paramètres du produit
-- Algérie uniquement (`DZ`)
-- Langue initiale française (`fr`), arabe (`ar`) disponible
-- Devise unique : DZD
-- Fuseau : `Africa/Algiers`
-- 69 wilayas ; référentiel communes à importer d'une source administrative vérifiée
-- Marché multi-vendeurs avec validation administrative
-- Paiement à la livraison prévu pour la première version
+## Règles du produit
 
-## Stack
-Next.js 15, React 19, TypeScript, Prisma, PostgreSQL, Tailwind CSS 3.
+- Marché réservé à l'Algérie.
+- 69 wilayas et 1 541 communes dans le référentiel livré.
+- Français par défaut et arabe disponible.
+- Devise unique : DZD.
+- Fuseau horaire : `Africa/Algiers`.
+- Les vendeurs doivent être approuvés par l'administration.
+- Un panier multi-vendeur produit une commande distincte par vendeur.
+- Les frais de livraison sont calculés pour chaque commande vendeur selon la commune de destination et les tarifs configurés par l'administration.
+
+## Stack technique
+
+- Next.js 15 App Router, React 19 et TypeScript.
+- Prisma 6 et PostgreSQL.
+- Tailwind CSS 3.
+- Authentification par cookie de session httpOnly, JWT (`jose`) et mots de passe hachés avec bcrypt.
 
 ## Démarrage local
-1. Installer Node.js LTS.
-2. `npm install`
-3. Copier `.env.example` vers `.env` et renseigner `DATABASE_URL`.
-4. `npx prisma generate`
-5. `npx prisma db push`
-6. `npm run dev`
-7. Vérifier `/api/health`.
 
-## État honnête de cette livraison
-Le socle contient la structure Next.js, l'accueil de démonstration, le schéma de données initial, le contrat d'architecture et un endpoint de santé. Ce n'est pas encore une marketplace de production. L'authentification réelle, les autorisations serveur, les formulaires et opérations CRUD, le processus de commande transactionnel, les données territoriales vérifiées, le paiement/livraison intégrés, la diffusion réelle, le chat, les outils d'administration et les tests de sécurité doivent encore être construits et validés.
+1. Installer Node.js 22 LTS.
+2. Cloner le dépôt et exécuter `npm install`.
+3. Copier `.env.example` vers `.env`.
+4. Renseigner `DATABASE_URL` avec une base PostgreSQL de développement.
+5. Générer le client : `npm run db:generate`.
+6. Appliquer le schéma : `npm run db:push`.
+7. Importer les données territoriales : `npm run db:seed`.
+8. Démarrer : `npm run dev`.
+9. Vérifier les contrôles : `npm run db:validate`, `npm run typecheck`, puis `npm run build`.
 
-Ne pas ouvrir au public ni traiter de vraies commandes avec cette version initiale.
+Le projet utilise actuellement `prisma db push` pour synchroniser le schéma. Avant une base de production, effectuer une sauvegarde et examiner le diff Prisma. La base de production et les données seed ne sont pas configurées par ce dépôt.
+
+## Fonctionnalités présentes dans le dépôt
+
+### Comptes et vendeurs
+- Inscription et connexion des clients.
+- Demande d'ouverture de boutique.
+- Approbation, refus et suspension des vendeurs par l'administration.
+- Gestion des produits du vendeur : brouillons, modification, images par URL, publication et masquage.
+
+### Catalogue et commandes
+- Catalogue public avec recherche et catégories.
+- Panier multi-vendeur et adresses clients.
+- Vérification des prix et stocks côté serveur.
+- Création transactionnelle d'une commande par vendeur.
+- Réservation du stock au passage de commande.
+- Frais de livraison par commune et par vendeur.
+- Protection d'idempotence au checkout : le client transmet un en-tête `Idempotency-Key`; une nouvelle tentative avec la même clé et le même contenu renvoie la commande déjà créée au lieu de la dupliquer.
+- Historique des commandes client.
+- Gestion des commandes vendeur, avec transitions limitées à confirmation, préparation et expédition.
+- Gestion des commandes et paiements par l'administration.
+- Restauration du stock lors d'une annulation administrative.
+
+### Administration
+- Tableau de bord et gestion des vendeurs, utilisateurs, produits, catégories et commandes.
+- Configuration des frais et délais de livraison par commune.
+
+## Limites importantes avant toute mise en production
+
+Ce dépôt n'est pas encore un service de commerce en production. Les points suivants restent à réaliser ou à valider :
+
+- Configurer PostgreSQL de production, appliquer le schéma, importer les données et exécuter des tests d'intégration avec plusieurs comptes réels de test.
+- Mettre en place une procédure sûre de création du premier compte administrateur.
+- Ajouter la vérification d'adresse e-mail, la récupération de mot de passe, la limitation de débit, la journalisation et les protections de sécurité complémentaires.
+- Mettre en place le stockage réel des images et les contrôles de fichiers ; les images produits sont actuellement ajoutées par URL.
+- Intégrer un fournisseur de diffusion vidéo en direct, la génération sécurisée de jetons, le chat temps réel et les événements de présence. Le schéma de données seul ne constitue pas un système de streaming opérationnel.
+- Finaliser les politiques de paiement, livraison, annulation, retour et remboursement. Le modèle de paiement actuel ne contient que `CASH_ON_DELIVERY`; cela ne vaut pas décision commerciale définitive sur les moyens de paiement.
+- Définir le contrôle des produits retournés avant leur remise éventuelle en stock.
+- Ajouter des tests automatisés unitaires, API et end-to-end, puis tester les flux complets sur une base PostgreSQL dédiée.
+- Choisir et configurer un hébergement et des services compatibles avec une activité commerciale réelle.
+
+## Vérifications CI
+
+GitHub Actions vérifie actuellement la validation Prisma, TypeScript et le build Next.js. Un CI vert ne remplace pas les tests d'intégration sur une vraie base PostgreSQL ni la configuration des services externes.
+
+Ne pas ouvrir le marché au public et ne pas traiter de vraies commandes avant la réalisation des points de mise en production ci-dessus.
