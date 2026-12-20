@@ -8,6 +8,7 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const q = (url.searchParams.get('q') || '').trim().slice(0, 100);
   const categoryId = url.searchParams.get('categoryId') || undefined;
+  const productId = (url.searchParams.get('productId') || '').trim().slice(0, 128);
   const page = Math.max(1, Math.min(10000, Number(url.searchParams.get('page')) || 1));
   const pageSize = 24;
   const where = {
@@ -15,6 +16,7 @@ export async function GET(request: Request) {
     stock: { gt: 0 },
     seller: { status: 'APPROVED' as const },
     ...(categoryId ? { categoryId } : {}),
+    ...(productId ? { id: productId } : {}),
     ...(q ? { OR: [
       { nameFr: { contains: q, mode: 'insensitive' as const } },
       { nameAr: { contains: q, mode: 'insensitive' as const } },
