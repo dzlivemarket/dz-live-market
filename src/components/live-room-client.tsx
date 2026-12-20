@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Room, RoomEvent, Track } from 'livekit-client';
 
-type ChatItem = { id: string; sender: string; text: string; createdAt?: string };
+type ChatItem = { id: string; sender: string; text: string; createdAt?: string; isMine?: boolean };
 
 type Props = {
   streamId: string;
@@ -152,7 +152,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'CHAT_SEND_FAILED');
-      const item: ChatItem = payload.message;
+      const item: ChatItem = { ...payload.message, isMine: true };
       const data = new TextEncoder().encode(JSON.stringify({ type: 'chat', ...item }));
       await room.localParticipant.publishData(data, { reliable: true, topic: 'chat' });
       setMessages(previous => previous.some(existing => existing.id === item.id) ? previous : [...previous.slice(-99), item]);
@@ -248,7 +248,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
               <div className="mb-1 text-xs font-semibold text-slate-500">{item.sender}</div>
               <p className="break-words">{item.text}</p>
               <div className="mt-2 flex justify-end gap-3">
-                {!moderationMode && <button type="button" onClick={() => void reportMessage(item.id)} className="text-xs text-slate-500 underline">{copy.report}</button>}
+                {!moderationMode && !item.isMine && <button type="button" onClick={() => void reportMessage(item.id)} className="text-xs text-slate-500 underline">{copy.report}</button>}
                 {moderationMode && <button type="button" onClick={() => void hideMessage(item.id)} className="text-xs font-semibold text-red-600 underline">{copy.hide}</button>}
               </div>
             </div>
