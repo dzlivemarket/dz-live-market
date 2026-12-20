@@ -316,5 +316,6 @@ model LiveKitWebhookEvent {
   eventId    String   @id
   event      String
   receivedAt DateTime @default(now())
+  processedAt DateTime?
   @@index([receivedAt])
 }
