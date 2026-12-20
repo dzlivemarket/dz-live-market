@@ -51,15 +51,19 @@ export async function PATCH(request: Request, context: Context) {
       if (parsed.data.paymentStatus === 'REFUNDED' && current.status !== 'RETURNED' && parsed.data.status !== 'RETURNED') {
         return { error: 'REFUND_REQUIRES_RETURNED_ORDER' as const };
       }
-      const updated = await tx.order.update({
-        where: { id: orderId },
+      const changed = await tx.order.updateMany({
+        where: { id: orderId, status: current.status, paymentStatus: current.paymentStatus },
         data: parsed.data,
+      });
+      if (changed.count !== 1) return { error: 'ORDER_CHANGED_RELOAD' as const };
+      const updated = await tx.order.findUnique({
+        where: { id: orderId },
         select: { id: true, orderNumber: true, status: true, paymentMethod: true, paymentStatus: true, subtotalDzd: true, deliveryDzd: true, totalDzd: true, updatedAt: true },
       });
-      return { order: updated };
+      return updated ? { order: updated } : { error: 'ORDER_NOT_FOUND' as const };
     });
     if ('error' in result) {
-      const status = result.error === 'ORDER_NOT_FOUND' ? 404 : result.error === 'INVALID_STATUS_TRANSITION' ? 409 : 400;
+      const status = result.error === 'ORDER_NOT_FOUND' ? 404 : result.error === 'INVALID_STATUS_TRANSITION' || result.error === 'ORDER_CHANGED_RELOAD' ? 409 : 400;
       return NextResponse.json(result, { status });
     }
     return NextResponse.json(result);
