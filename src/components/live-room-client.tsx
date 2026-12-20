@@ -153,7 +153,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'CHAT_SEND_FAILED');
       const item: ChatItem = { ...payload.message, isMine: true };
-      const data = new TextEncoder().encode(JSON.stringify({ type: 'chat', ...item }));
+      const data = new TextEncoder().encode(JSON.stringify({ type: 'chat', id: item.id, sender: item.sender, text: item.text, createdAt: item.createdAt }));
       await room.localParticipant.publishData(data, { reliable: true, topic: 'chat' });
       setMessages(previous => previous.some(existing => existing.id === item.id) ? previous : [...previous.slice(-99), item]);
       setMessage('');
@@ -241,6 +241,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
 
       <aside className="flex min-h-[420px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="border-b border-slate-200 p-4 font-semibold dark:border-slate-800">{copy.chat}</div>
+        {error && connection === 'connected' && <p role="status" className="border-b border-slate-200 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-slate-800 dark:bg-amber-950 dark:text-amber-100">{error}</p>}
         <div className="flex-1 space-y-3 overflow-y-auto p-3" aria-live="polite">
           {messages.length === 0 && <p className="text-sm text-slate-500">{ar ? 'لا توجد رسائل بعد.' : 'Aucun message pour le moment.'}</p>}
           {messages.map(item => (
