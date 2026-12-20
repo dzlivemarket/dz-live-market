@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { hash } from 'bcryptjs';
 import { prisma } from '@/lib/prisma';
-import { createSession } from '@/lib/auth';
+import { assertAuthConfiguration, createSession } from '@/lib/auth';
 import { registerSchema } from '@/lib/auth-validation';
 
 export const runtime = 'nodejs';
@@ -17,6 +17,7 @@ export async function POST(request: Request) {
       );
     }
 
+    assertAuthConfiguration();
     const { fullName, email, password, preferredLocale } = parsed.data;
     const existing = await prisma.user.findUnique({ where: { email }, select: { id: true } });
     if (existing) {
