@@ -30,7 +30,7 @@ export async function GET(request: Request) {
         id: true, nameFr: true, nameAr: true, descriptionFr: true, descriptionAr: true,
         priceDzd: true, stock: true,
         images: { orderBy: { sortOrder: 'asc' }, take: 1, select: { url: true, altFr: true, altAr: true } },
-        seller: { select: { shopNameFr: true, shopNameAr: true } },
+        seller: { select: { id: true, shopNameFr: true, shopNameAr: true } },
         category: { select: { nameFr: true, nameAr: true } },
       },
     }),
