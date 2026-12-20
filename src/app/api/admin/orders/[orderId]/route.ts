@@ -48,7 +48,7 @@ export async function PATCH(request: Request, context: Context) {
       if (parsed.data.paymentStatus === 'PAID' && current.status !== 'DELIVERED' && parsed.data.status !== 'DELIVERED') {
         return { error: 'PAYMENT_REQUIRES_DELIVERED_ORDER' as const };
       }
-      if (parsed.data.paymentStatus === 'REFUNDED' && parsed.data.status && parsed.data.status !== 'RETURNED') {
+      if (parsed.data.paymentStatus === 'REFUNDED' && current.status !== 'RETURNED' && parsed.data.status !== 'RETURNED') {
         return { error: 'REFUND_REQUIRES_RETURNED_ORDER' as const };
       }
       const updated = await tx.order.update({
