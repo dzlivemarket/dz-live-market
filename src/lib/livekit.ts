@@ -24,10 +24,12 @@ export async function createLiveKitParticipantToken(input: {
   roomName: string;
   identity: string;
   canPublish: boolean;
+  participantName: 'Host' | 'Viewer';
 }) {
   const token = new AccessToken(input.config.apiKey, input.config.apiSecret, {
     identity: input.identity,
     ttl: '15m',
+    name: input.participantName,
   });
   token.addGrant({
     roomJoin: true,
