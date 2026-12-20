@@ -47,6 +47,7 @@ export default function ShopPage() {
   const [municipalities, setMunicipalities] = useState<Municipality[]>([]);
   const [query, setQuery] = useState('');
   const [cart, setCart] = useState<CartLine[]>([]);
+  const [cartLoaded, setCartLoaded] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -74,6 +75,27 @@ export default function ShopPage() {
   }, [query, t.failed]);
 
   useEffect(() => { void loadProducts(); }, [loadProducts]);
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('dzlm_cart_v1');
+      if (stored) {
+        const parsed: unknown = JSON.parse(stored);
+        if (Array.isArray(parsed)) {
+          setCart(parsed.filter((line): line is CartLine =>
+            line && typeof line.productId === 'string' &&
+            Number.isInteger(line.quantity) && line.quantity > 0 && line.quantity <= 50
+          ));
+        }
+      }
+    } catch {
+      localStorage.removeItem('dzlm_cart_v1');
+    } finally {
+      setCartLoaded(true);
+    }
+  }, []);
+  useEffect(() => {
+    if (cartLoaded) localStorage.setItem('dzlm_cart_v1', JSON.stringify(cart));
+  }, [cart, cartLoaded]);
   useEffect(() => {
     void fetch('/api/wilayas?locale=fr').then(r => r.json()).then((d: { wilayas?: Wilaya[] }) => setWilayas(d.wilayas || [])).catch(() => undefined);
     void fetch('/api/auth/me', { cache: 'no-store' }).then(r => setAuthenticated(r.ok)).catch(() => setAuthenticated(false));
@@ -114,7 +136,7 @@ export default function ShopPage() {
     setMessage('');
   }
   useEffect(() => {
-    if (handledProductLink.current || products.length === 0) return;
+    if (!cartLoaded || handledProductLink.current || products.length === 0) return;
     const linkedProductId = new URLSearchParams(window.location.search).get('productId');
     if (!linkedProductId) { handledProductLink.current = true; return; }
     const linkedProduct = products.find(product => product.id === linkedProductId);
@@ -122,7 +144,7 @@ export default function ShopPage() {
     handledProductLink.current = true;
     add(linkedProduct);
     window.history.replaceState(null, '', '/shop');
-  }, [products]);
+  }, [products, cartLoaded]);
 
   function changeQuantity(product: Product, quantity: number) {
     if (quantity <= 0) setCart(current => current.filter(line => line.productId !== product.id));
