@@ -1,5 +1,11 @@
-generator client { provider = "prisma-client-js" }
-datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
 
 enum UserRole { CUSTOMER SELLER MODERATOR ADMIN }
 enum SellerStatus { PENDING APPROVED REJECTED SUSPENDED }
@@ -11,198 +17,204 @@ enum PaymentStatus { UNPAID PAID REFUNDED }
 enum Locale { fr ar }
 
 model User {
- id String @id @default(cuid())
- email String @unique
- phone String? @unique
- passwordHash String
- fullName String
- role UserRole @default(CUSTOMER)
- preferredLocale Locale @default(fr)
- isActive Boolean @default(true)
- createdAt DateTime @default(now())
- updatedAt DateTime @updatedAt
- seller Seller?
- addresses Address[]
- orders Order[] @relation("CustomerOrders")
- reviews Review[]
- follows Follow[]
- messages ChatMessage[]
+  id              String   @id @default(cuid())
+  email           String   @unique
+  phone           String?  @unique
+  passwordHash    String
+  fullName        String
+  role            UserRole @default(CUSTOMER)
+  preferredLocale Locale  @default(fr)
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  seller          Seller?
+  addresses       Address[]
+  orders          Order[] @relation("CustomerOrders")
+  reviews         Review[]
+  follows         Follow[]
+  messages        ChatMessage[]
 }
 
 model Seller {
- id String @id @default(cuid())
- userId String @unique
- user User @relation(fields:[userId],references:[id],onDelete:Cascade)
- shopNameFr String
- shopNameAr String?
- descriptionFr String?
- descriptionAr String?
- status SellerStatus @default(PENDING)
- wilayaCode String
- municipalityCode String
- commissionRate Decimal @default(5.00) @db.Decimal(5,2)
- createdAt DateTime @default(now())
- updatedAt DateTime @updatedAt
- products Product[]
- streams LiveStream[]
- orders Order[]
+  id               String       @id @default(cuid())
+  userId           String       @unique
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  shopNameFr       String
+  shopNameAr       String?
+  descriptionFr    String?
+  descriptionAr    String?
+  status           SellerStatus @default(PENDING)
+  wilayaCode       String
+  municipalityCode String
+  commissionRate   Decimal      @default(5.00) @db.Decimal(5, 2)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  products         Product[]
+  streams          LiveStream[]
+  orders           Order[]
+  followers        Follow[]
 }
 
 model Wilaya {
- code String @id
- nameFr String
- nameAr String
- municipalities Municipality[]
+  code          String         @id
+  nameFr        String
+  nameAr        String
+  municipalities Municipality[]
 }
+
 model Municipality {
- code String @id
- nameFr String
- nameAr String
- wilayaCode String
- wilaya Wilaya @relation(fields:[wilayaCode],references:[code])
- addresses Address[]
- sellers Seller[]
+  code       String    @id
+  nameFr     String
+  nameAr     String
+  wilayaCode String
+  wilaya     Wilaya    @relation(fields: [wilayaCode], references: [code])
+  addresses  Address[]
 }
 
 model Address {
- id String @id @default(cuid())
- userId String
- user User @relation(fields:[userId],references:[id],onDelete:Cascade)
- fullName String
- phone String
- street String
- municipalityCode String
- municipality Municipality @relation(fields:[municipalityCode],references:[code])
- postalCode String?
- isDefault Boolean @default(false)
+  id               String       @id @default(cuid())
+  userId           String
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fullName         String
+  phone            String
+  street           String
+  municipalityCode String
+  municipality     Municipality @relation(fields: [municipalityCode], references: [code])
+  postalCode       String?
+  isDefault        Boolean      @default(false)
 }
 
 model Category {
- id String @id @default(cuid())
- slug String @unique
- nameFr String
- nameAr String
- parentId String?
- parent Category? @relation("CategoryTree",fields:[parentId],references:[id])
- children Category[] @relation("CategoryTree")
- products Product[]
+  id        String     @id @default(cuid())
+  slug      String     @unique
+  nameFr    String
+  nameAr    String
+  parentId  String?
+  parent    Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children  Category[] @relation("CategoryTree")
+  products  Product[]
 }
 
 model Product {
- id String @id @default(cuid())
- sellerId String
- seller Seller @relation(fields:[sellerId],references:[id],onDelete:Cascade)
- categoryId String
- category Category @relation(fields:[categoryId],references:[id])
- nameFr String
- nameAr String?
- descriptionFr String?
- descriptionAr String?
- priceDzd Decimal @db.Decimal(12,2)
- stock Int @default(0)
- status ProductStatus @default(DRAFT)
- images ProductImage[]
- createdAt DateTime @default(now())
- updatedAt DateTime @updatedAt
- orderItems OrderItem[]
- streamPins StreamProduct[]
+  id             String           @id @default(cuid())
+  sellerId       String
+  seller         Seller           @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  categoryId     String
+  category       Category         @relation(fields: [categoryId], references: [id])
+  nameFr         String
+  nameAr         String?
+  descriptionFr  String?
+  descriptionAr  String?
+  priceDzd       Decimal          @db.Decimal(12, 2)
+  stock          Int              @default(0)
+  status         ProductStatus    @default(DRAFT)
+  images         ProductImage[]
+  reviews        Review[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  orderItems     OrderItem[]
+  streamPins     StreamProduct[]
 }
 
 model ProductImage {
- id String @id @default(cuid())
- productId String
- product Product @relation(fields:[productId],references:[id],onDelete:Cascade)
- url String
- altFr String?
- altAr String?
- sortOrder Int @default(0)
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  altFr     String?
+  altAr     String?
+  sortOrder Int     @default(0)
 }
 
 model LiveStream {
- id String @id @default(cuid())
- sellerId String
- seller Seller @relation(fields:[sellerId],references:[id],onDelete:Cascade)
- titleFr String
- titleAr String?
- status StreamStatus @default(SCHEDULED)
- providerRoomId String? @unique
- thumbnailUrl String?
- startedAt DateTime?
- endedAt DateTime?
- viewerCount Int @default(0)
- createdAt DateTime @default(now())
- pinnedProducts StreamProduct[]
- messages ChatMessage[]
+  id             String          @id @default(cuid())
+  sellerId       String
+  seller         Seller          @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  titleFr        String
+  titleAr        String?
+  status         StreamStatus    @default(SCHEDULED)
+  providerRoomId String?         @unique
+  thumbnailUrl   String?
+  startedAt      DateTime?
+  endedAt        DateTime?
+  viewerCount    Int             @default(0)
+  createdAt      DateTime        @default(now())
+  pinnedProducts StreamProduct[]
+  messages       ChatMessage[]
 }
 
 model StreamProduct {
- streamId String
- productId String
- stream LiveStream @relation(fields:[streamId],references:[id],onDelete:Cascade)
- product Product @relation(fields;productId,references:[id],onDelete:Cascade)
- isPinned Boolean @default(false)
- @@id([streamId,productId])
+  streamId  String
+  productId String
+  stream    LiveStream @relation(fields: [streamId], references: [id], onDelete: Cascade)
+  product   Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  isPinned  Boolean    @default(false)
+  @@id([streamId, productId])
 }
 
 model ChatMessage {
- id String @id @default(cuid())
- streamId String
- stream LiveStream @relation(fields:[streamId],references:[id],onDelete:Cascade)
- userId String
- user User @relation(fields:[userId],references:[id],onDelete:Cascade)
- body String
- createdAt DateTime @default(now())
+  id        String     @id @default(cuid())
+  streamId  String
+  stream    LiveStream @relation(fields: [streamId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  body      String
+  createdAt DateTime   @default(now())
 }
 
 model Order {
- id String @id @default(cuid())
- orderNumber String @unique
- customerId String
- customer User @relation("CustomerOrders",fields:[customerId],references:[id])
- sellerId String
- seller Seller @relation(fields:[sellerId],references:[id])
- addressId String
- status OrderStatus @default(PENDING)
- paymentMethod PaymentMethod @default(CASH_ON_DELIVERY)
- paymentStatus PaymentStatus @default(UNPAID)
- subtotalDzd Decimal @db.Decimal(12,2)
- deliveryDzd Decimal @db.Decimal(12,2)
- totalDzd Decimal @db.Decimal(12,2)
- notes String?
- items OrderItem[]
- createdAt DateTime @default(now())
- updatedAt DateTime @updatedAt
+  id             String        @id @default(cuid())
+  orderNumber    String        @unique
+  customerId     String
+  customer       User          @relation("CustomerOrders", fields: [customerId], references: [id])
+  sellerId       String
+  seller         Seller        @relation(fields: [sellerId], references: [id])
+  addressId      String
+  status         OrderStatus   @default(PENDING)
+  paymentMethod  PaymentMethod @default(CASH_ON_DELIVERY)
+  paymentStatus  PaymentStatus @default(UNPAID)
+  subtotalDzd    Decimal       @db.Decimal(12, 2)
+  deliveryDzd    Decimal       @db.Decimal(12, 2)
+  totalDzd       Decimal       @db.Decimal(12, 2)
+  notes          String?
+  items          OrderItem[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
 }
 
 model OrderItem {
- id String @id @default(cuid())
- orderId String
- order Order @relation(fields:[orderId],references:[id],onDelete:Cascade)
- productId String
- product Product @relation(fields:[productId],references:[id])
- productNameSnapshot String
- unitPriceDzd Decimal @db.Decimal(12,2)
- quantity Int
+  id                   String   @id @default(cuid())
+  orderId              String
+  order                Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId            String
+  product              Product  @relation(fields: [productId], references: [id])
+  productNameSnapshot  String
+  unitPriceDzd         Decimal  @db.Decimal(12, 2)
+  quantity             Int
 }
 
 model Review {
- id String @id @default(cuid())
- userId String
- user User @relation(fields:[userId],references:[id])
- productId String
- rating Int
- comment String?
- createdAt DateTime @default(now())
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
 }
+
 model Follow {
- userId String
- sellerId String
- user User @relation(fields:[userId],references:[id],onDelete:Cascade)
- createdAt DateTime @default(now())
- @@id([userId,sellerId])
+  userId    String
+  sellerId  String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  seller    Seller   @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  @@id([userId, sellerId])
 }
+
 model PlatformSetting {
- key String @id
- value Json
- updatedAt DateTime @updatedAt
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
 }
