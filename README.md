@@ -54,13 +54,14 @@ Le projet utilise actuellement `prisma db push` pour synchroniser le schéma. Av
 - Historique des commandes client.
 - Gestion des commandes vendeur, avec transitions limitées à confirmation, préparation et expédition.
 - Gestion des commandes et paiements par l'administration.
-- Premiers flux LiveKit : création/fin du direct côté vendeur, découverte publique des directs, jetons d'accès de 15 minutes émis côté serveur avec droits de publication réservés au vendeur propriétaire, interface vidéo/données temps réel avec chat de session, et webhooks signés pour la présence.
-- Produits épinglés pendant un direct : le vendeur peut épingler/retirer ses produits actifs, les spectateurs voient les cartes produit, et le bouton d'achat ouvre le marché en ajoutant automatiquement le produit à leur panier.
+- Premiers flux LiveKit : création/fin du direct côté vendeur, découverte publique des directs, jetons d'accès de 15 minutes émis côté serveur avec droits de publication réservés au vendeur propriétaire, interface vidéo/données temps réel, chat persistant en base avec historique et synchronisation temps réel, et webhooks signés pour la présence.
+- Produits épinglés pendant un direct : le vendeur peut épingler/retirer ses produits actifs, les spectateurs voient les cartes produit, et le bouton d'achat ouvre le marché en ajoutant automatiquement le produit à leur panier, lequel est conservé localement lors du changement de page.
 - Restauration du stock lors d'une annulation administrative.
 
 ### Administration
 - Tableau de bord et gestion des vendeurs, utilisateurs, produits, catégories et commandes.
 - Configuration des frais et délais de livraison par commune.
+- File de modération des messages signalés : examen par les modérateurs/administrateurs, masquage des messages et clôture des signalements.
 
 ## Limites importantes avant toute mise en production
 
@@ -70,7 +71,7 @@ Ce dépôt n'est pas encore un service de commerce en production. Les points sui
 - Exécuter la procédure CLI de création du premier compte administrateur sur la base cible ; elle est fournie mais n'a pas encore été exécutée sur une base réelle.
 - Ajouter la vérification d'adresse e-mail, la récupération de mot de passe, la limitation de débit, la journalisation et les protections de sécurité complémentaires.
 - Mettre en place le stockage réel des images et les contrôles de fichiers ; les images produits sont actuellement ajoutées par URL.
-- Configurer un projet LiveKit Cloud ou un serveur LiveKit et renseigner `LIVEKIT_URL`, `LIVEKIT_API_KEY` et `LIVEKIT_API_SECRET`. Les routes et l'interface LiveKit sont intégrées, mais le fonctionnement média réel n'a pas été validé avec des identifiants de fournisseur. Le chat actuel est transmis en temps réel via les données LiveKit, sans persistance ni outils de modération. Pour synchroniser les compteurs de spectateurs et la fin des salles, configurer dans LiveKit Cloud un webhook POST vers `https://VOTRE_DOMAINE/api/webhooks/livekit`, signé avec la même clé API, et activer `participant_joined`, `participant_left` et `room_finished`. Les webhooks sont vérifiés côté serveur et traités de façon idempotente.
+- Configurer un projet LiveKit Cloud ou un serveur LiveKit et renseigner `LIVEKIT_URL`, `LIVEKIT_API_KEY` et `LIVEKIT_API_SECRET`. Les routes et l'interface LiveKit sont intégrées, mais le fonctionnement média réel n'a pas été validé avec des identifiants de fournisseur. Pour synchroniser les compteurs de spectateurs et la fin des salles, configurer dans LiveKit Cloud un webhook POST vers `https://VOTRE_DOMAINE/api/webhooks/livekit`, signé avec la même clé API, et activer `participant_joined`, `participant_left` et `room_finished`. Les webhooks sont vérifiés côté serveur et traités de façon idempotente. Le chat persiste désormais les messages, limite les envois côté API, accepte les signalements et fournit une file de modération pour المشرفين والمديرين.
 - Finaliser les politiques de paiement, livraison, annulation, retour et remboursement. Le modèle de paiement actuel ne contient que `CASH_ON_DELIVERY`; cela ne vaut pas décision commerciale définitive sur les moyens de paiement.
 - Définir le contrôle des produits retournés avant leur remise éventuelle en stock.
 - Ajouter des tests automatisés unitaires, API et end-to-end, puis tester les flux complets sur une base PostgreSQL dédiée.
