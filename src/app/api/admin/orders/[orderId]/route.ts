@@ -56,7 +56,15 @@ export async function PATCH(request: Request, context: Context) {
         data: parsed.data,
       });
       if (changed.count !== 1) return { error: 'ORDER_CHANGED_RELOAD' as const };
-      if (parsed.data.status === 'CANCELLED' && current.status !== 'CANCELLED') {\n        for (const item of current.items) {\n          await tx.product.updateMany({\n            where: { id: item.productId },\n            data: { stock: { increment: item.quantity } },\n          });\n        }\n      }\n      const updated = await tx.order.findUnique({
+      if (parsed.data.status === 'CANCELLED' && current.status !== 'CANCELLED') {
+        for (const item of current.items) {
+          await tx.product.updateMany({
+            where: { id: item.productId },
+            data: { stock: { increment: item.quantity } },
+          });
+        }
+      }
+      const updated = await tx.order.findUnique({
         where: { id: orderId },
         select: { id: true, orderNumber: true, status: true, paymentMethod: true, paymentStatus: true, subtotalDzd: true, deliveryDzd: true, totalDzd: true, updatedAt: true },
       });
