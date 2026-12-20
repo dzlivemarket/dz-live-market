@@ -43,6 +43,7 @@ export async function POST(_request: Request, context: RouteContext) {
     roomName: stream.providerRoomId,
     identity: 'participant_' + randomUUID().replace(/-/g, ''),
     canPublish,
+    participantName: canPublish ? 'Host' : 'Viewer',
   });
 
   return NextResponse.json({
