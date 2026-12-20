@@ -71,6 +71,7 @@ model User {
   reviews         Review[]
   follows         Follow[]
   messages        ChatMessage[]
+  chatReports     ChatMessageReport[]
   @@index([role, isActive])
 }
 
@@ -213,7 +214,23 @@ model ChatMessage {
   user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   body      String
   createdAt DateTime   @default(now())
+  isHidden  Boolean    @default(false)
+  reports   ChatMessageReport[]
   @@index([streamId, createdAt])
+  @@index([userId, createdAt])
+}
+
+model ChatMessageReport {
+  id         String      @id @default(cuid())
+  messageId  String
+  message    ChatMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  reporterId String
+  reporter   User        @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+  reason     String      @db.VarChar(300)
+  status     String      @default("OPEN") @db.VarChar(20)
+  createdAt  DateTime    @default(now())
+  @@unique([messageId, reporterId])
+  @@index([status, createdAt])
 }
 
 model Order {
