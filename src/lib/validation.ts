@@ -15,7 +15,7 @@ export const productInputSchema = z.object({
 
 export const addressInputSchema = z.object({
   fullName: z.string().trim().min(2).max(120),
-  phone: z.string().trim().regex(/^(\\+213|0)(5|6|7)[0-9]{8}$/),
+  phone: z.string().trim().regex(/^(\+213|0)(5|6|7)[0-9]{8}$/),
   street: z.string().trim().min(5).max(300),
   municipalityCode: idSchema,
   postalCode: z.string().trim().max(12).optional(),
