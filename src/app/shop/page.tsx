@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 type Product = {
   id: string; nameFr: string; nameAr: string | null; descriptionFr: string | null; descriptionAr: string | null;
   priceDzd: string; stock: number; images: { url: string; altFr: string | null; altAr: string | null }[];
-  seller: { shopNameFr: string; shopNameAr: string | null }; category: { nameFr: string; nameAr: string };
+  seller: { id: string; shopNameFr: string; shopNameAr: string | null }; category: { nameFr: string; nameAr: string };
 };
 type Wilaya = { code: string; nameFr: string; nameAr: string };
 type Municipality = { code: string; nameFr: string; nameAr: string };
@@ -98,7 +98,7 @@ export default function ShopPage() {
     line, product: products.find(product => product.id === line.productId),
   })).filter((entry): entry is { line: CartLine; product: Product } => Boolean(entry.product)), [cart, products]);
   const subtotal = cartProducts.reduce((sum, entry) => sum + Number(entry.product.priceDzd) * entry.line.quantity, 0);
-  const sellerCount = new Set(cartProducts.map(entry => entry.product.seller.shopNameFr)).size;
+  const sellerCount = new Set(cartProducts.map(entry => entry.product.seller.id)).size;
   const delivery = quote?.available && quote.feeDzd ? Number(quote.feeDzd) * sellerCount : 0;
   const total = subtotal + delivery;
 
