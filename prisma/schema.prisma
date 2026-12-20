@@ -7,14 +7,51 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum UserRole { CUSTOMER SELLER MODERATOR ADMIN }
-enum SellerStatus { PENDING APPROVED REJECTED SUSPENDED }
-enum ProductStatus { DRAFT ACTIVE HIDDEN ARCHIVED }
-enum StreamStatus { SCHEDULED LIVE ENDED CANCELLED }
-enum OrderStatus { PENDING CONFIRMED PROCESSING SHIPPED DELIVERED CANCELLED RETURNED }
-enum PaymentMethod { CASH_ON_DELIVERY }
-enum PaymentStatus { UNPAID PAID REFUNDED }
-enum Locale { fr ar }
+enum UserRole {
+  CUSTOMER
+  SELLER
+  MODERATOR
+  ADMIN
+}
+enum SellerStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  HIDDEN
+  ARCHIVED
+}
+enum StreamStatus {
+  SCHEDULED
+  LIVE
+  ENDED
+  CANCELLED
+}
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  RETURNED
+}
+enum PaymentMethod {
+  CASH_ON_DELIVERY
+}
+enum PaymentStatus {
+  UNPAID
+  PAID
+  REFUNDED
+}
+enum Locale {
+  fr
+  ar
+}
 
 model User {
   id              String   @id @default(cuid())
@@ -33,6 +70,7 @@ model User {
   reviews         Review[]
   follows         Follow[]
   messages        ChatMessage[]
+  @@index([role, isActive])
 }
 
 model Seller {
@@ -53,6 +91,10 @@ model Seller {
   streams          LiveStream[]
   orders           Order[]
   followers        Follow[]
+  wilaya           Wilaya       @relation(fields: [wilayaCode], references: [code])
+  municipality     Municipality @relation(fields: [municipalityCode], references: [code])
+  @@index([status, createdAt])
+  @@index([wilayaCode, municipalityCode])
 }
 
 model Wilaya {
@@ -60,6 +102,7 @@ model Wilaya {
   nameFr        String
   nameAr        String
   municipalities Municipality[]
+  sellers        Seller[]
 }
 
 model Municipality {
@@ -69,6 +112,7 @@ model Municipality {
   wilayaCode String
   wilaya     Wilaya    @relation(fields: [wilayaCode], references: [code])
   addresses  Address[]
+  sellers    Seller[]
 }
 
 model Address {
@@ -82,6 +126,10 @@ model Address {
   municipality     Municipality @relation(fields: [municipalityCode], references: [code])
   postalCode       String?
   isDefault        Boolean      @default(false)
+  orders           Order[]
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  @@index([userId, isDefault])
 }
 
 model Category {
@@ -114,6 +162,8 @@ model Product {
   updatedAt      DateTime         @updatedAt
   orderItems     OrderItem[]
   streamPins     StreamProduct[]
+  @@index([sellerId, status, createdAt])
+  @@index([categoryId, status])
 }
 
 model ProductImage {
@@ -141,6 +191,7 @@ model LiveStream {
   createdAt      DateTime        @default(now())
   pinnedProducts StreamProduct[]
   messages       ChatMessage[]
+  @@index([status, createdAt])
 }
 
 model StreamProduct {
@@ -160,6 +211,7 @@ model ChatMessage {
   user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   body      String
   createdAt DateTime   @default(now())
+  @@index([streamId, createdAt])
 }
 
 model Order {
@@ -170,6 +222,13 @@ model Order {
   sellerId       String
   seller         Seller        @relation(fields: [sellerId], references: [id])
   addressId      String
+  address        Address       @relation(fields: [addressId], references: [id])
+  shippingNameSnapshot         String
+  shippingPhoneSnapshot        String
+  shippingStreetSnapshot       String
+  shippingMunicipalitySnapshot String
+  shippingWilayaSnapshot       String
+  shippingPostalCodeSnapshot   String?
   status         OrderStatus   @default(PENDING)
   paymentMethod  PaymentMethod @default(CASH_ON_DELIVERY)
   paymentStatus  PaymentStatus @default(UNPAID)
@@ -180,9 +239,9 @@ model Order {
   items          OrderItem[]
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
-}
-
-model OrderItem {
+  @@index([customerId, createdAt])
+  @@index([sellerId, status, createdAt])
+} {
   id                   String   @id @default(cuid())
   orderId              String
   order                Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
@@ -191,6 +250,7 @@ model OrderItem {
   productNameSnapshot  String
   unitPriceDzd         Decimal  @db.Decimal(12, 2)
   quantity             Int
+  @@index([productId])
 }
 
 model Review {
@@ -202,6 +262,8 @@ model Review {
   rating    Int
   comment   String?
   createdAt DateTime @default(now())
+  @@unique([userId, productId])
+  @@index([productId, createdAt])
 }
 
 model Follow {
@@ -211,6 +273,7 @@ model Follow {
   seller    Seller   @relation(fields: [sellerId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   @@id([userId, sellerId])
+  @@index([sellerId, createdAt])
 }
 
 model PlatformSetting {
