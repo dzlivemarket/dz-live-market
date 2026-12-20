@@ -31,6 +31,7 @@ Marketplace multi-vendeurs algérienne, conçue pour le commerce en direct et la
 7. Importer les données territoriales : `npm run db:seed`.
 8. Démarrer : `npm run dev`.
 9. Vérifier les contrôles : `npm run db:validate`, `npm run typecheck`, puis `npm run build`.
+10. Après avoir créé le compte qui deviendra administrateur, lancer une seule fois `ADMIN_BOOTSTRAP_EMAIL="admin@example.com" npm run admin:bootstrap` avec l'accès à la base configurée. Le script refuse toute promotion si un administrateur existe déjà.
 
 Le projet utilise actuellement `prisma db push` pour synchroniser le schéma. Avant une base de production, effectuer une sauvegarde et examiner le diff Prisma. La base de production et les données seed ne sont pas configurées par ce dépôt.
 
@@ -64,7 +65,7 @@ Le projet utilise actuellement `prisma db push` pour synchroniser le schéma. Av
 Ce dépôt n'est pas encore un service de commerce en production. Les points suivants restent à réaliser ou à valider :
 
 - Configurer PostgreSQL de production, appliquer le schéma, importer les données et exécuter des tests d'intégration avec plusieurs comptes réels de test.
-- Mettre en place une procédure sûre de création du premier compte administrateur.
+- Exécuter la procédure CLI de création du premier compte administrateur sur la base cible ; elle est fournie mais n'a pas encore été exécutée sur une base réelle.
 - Ajouter la vérification d'adresse e-mail, la récupération de mot de passe, la limitation de débit, la journalisation et les protections de sécurité complémentaires.
 - Mettre en place le stockage réel des images et les contrôles de fichiers ; les images produits sont actuellement ajoutées par URL.
 - Intégrer un fournisseur de diffusion vidéo en direct, la génération sécurisée de jetons, le chat temps réel et les événements de présence. Le schéma de données seul ne constitue pas un système de streaming opérationnel.
