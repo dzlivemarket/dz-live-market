@@ -16,11 +16,11 @@ export default function Home() {
           <div className="muted" style={{ fontSize: 12 }}>LE COMMERCE ALGÉRIEN EN DIRECT</div>
         </div>
         <nav style={{ display: 'flex', gap: 18, fontSize: 14 }}>
-          <a href="#live">Direct</a><a href="#categories">Catégories</a><a href="#seller">Devenir vendeur</a>
+          <a href="/shop">Boutique</a><a href="#live">Direct</a><a href="#categories">Catégories</a><a href="#seller">Devenir vendeur</a>
         </nav>
         <div style={{ display: 'flex', gap: 10 }}>
-          <button className="panel" style={{ padding: '10px 14px' }}>العربية</button>
-          <button style={{ background: 'var(--gold)', color: '#171717', border: 0, borderRadius: 10, padding: '10px 16px', fontWeight: 700 }}>Connexion</button>
+          <a href="/login" className="panel" style={{ padding: "10px 14px" }}>Connexion</a>
+          <a href="/shop" style={{ background: "var(--gold)", color: "#171717", border: 0, borderRadius: 10, padding: "10px 16px", fontWeight: 700 }}>Explorer la boutique</a>
         </div>
       </header>
 
