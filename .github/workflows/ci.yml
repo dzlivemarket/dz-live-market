@@ -38,6 +38,8 @@ jobs:
         run: npx prisma validate
       - name: Apply schema to ephemeral PostgreSQL
         run: npx prisma db push
+      - name: Seed Algerian geography and verify counts
+        run: npm run db:seed
       - name: Type check
         run: npm run typecheck
       - name: Build
