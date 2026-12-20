@@ -54,6 +54,7 @@ Le projet utilise actuellement `prisma db push` pour synchroniser le schéma. Av
 - Historique des commandes client.
 - Gestion des commandes vendeur, avec transitions limitées à confirmation, préparation et expédition.
 - Gestion des commandes et paiements par l'administration.
+- Premiers flux LiveKit : création/fin du direct côté vendeur, découverte publique des directs, jetons d'accès de 15 minutes émis côté serveur avec droits de publication réservés au vendeur propriétaire, et interface vidéo/données temps réel avec chat de session.
 - Restauration du stock lors d'une annulation administrative.
 
 ### Administration
@@ -68,7 +69,7 @@ Ce dépôt n'est pas encore un service de commerce en production. Les points sui
 - Exécuter la procédure CLI de création du premier compte administrateur sur la base cible ; elle est fournie mais n'a pas encore été exécutée sur une base réelle.
 - Ajouter la vérification d'adresse e-mail, la récupération de mot de passe, la limitation de débit, la journalisation et les protections de sécurité complémentaires.
 - Mettre en place le stockage réel des images et les contrôles de fichiers ; les images produits sont actuellement ajoutées par URL.
-- Intégrer un fournisseur de diffusion vidéo en direct, la génération sécurisée de jetons, le chat temps réel et les événements de présence. Le schéma de données seul ne constitue pas un système de streaming opérationnel.
+- Configurer un projet LiveKit Cloud ou un serveur LiveKit et renseigner `LIVEKIT_URL`, `LIVEKIT_API_KEY` et `LIVEKIT_API_SECRET`. Les routes et l'interface LiveKit sont intégrées, mais le fonctionnement média réel n'a pas été validé avec des identifiants de fournisseur. Le chat actuel est transmis en temps réel via les données LiveKit, sans persistance ni outils de modération; les compteurs de spectateurs et les événements de présence nécessitent encore leur intégration.
 - Finaliser les politiques de paiement, livraison, annulation, retour et remboursement. Le modèle de paiement actuel ne contient que `CASH_ON_DELIVERY`; cela ne vaut pas décision commerciale définitive sur les moyens de paiement.
 - Définir le contrôle des produits retournés avant leur remise éventuelle en stock.
 - Ajouter des tests automatisés unitaires, API et end-to-end, puis tester les flux complets sur une base PostgreSQL dédiée.
