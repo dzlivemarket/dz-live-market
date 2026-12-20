@@ -1,0 +1,116 @@
+import { randomUUID } from 'node:crypto';
+import { NextResponse } from 'next/server';
+import { Prisma } from '@prisma/client';
+import { z } from 'zod';
+import { getCurrentUser } from '@/lib/auth';
+import { prisma } from '@/lib/prisma';
+import { createLiveKitRoomService, getLiveKitConfig } from '@/lib/livekit';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+const createSchema = z.object({
+  titleFr: z.string().trim().min(3).max(120),
+  titleAr: z.string().trim().min(3).max(120).optional(),
+}).strict();
+
+export async function GET() {
+  const user = await getCurrentUser();
+  if (!user) return NextResponse.json({ error: 'UNAUTHENTICATED' }, { status: 401 });
+  if (user.role !== 'SELLER') return NextResponse.json({ error: 'FORBIDDEN' }, { status: 403 });
+
+  const seller = await prisma.seller.findUnique({
+    where: { userId: user.id },
+    select: { id: true, status: true },
+  });
+  if (!seller || seller.status !== 'APPROVED') {
+    return NextResponse.json({ error: 'APPROVED_SELLER_REQUIRED' }, { status: 403 });
+  }
+
+  const streams = await prisma.liveStream.findMany({
+    where: { sellerId: seller.id },
+    orderBy: { createdAt: 'desc' },
+    take: 30,
+    select: {
+      id: true, titleFr: true, titleAr: true, status: true,
+      startedAt: true, endedAt: true, viewerCount: true, createdAt: true,
+    },
+  });
+  return NextResponse.json({ streams }, { headers: { 'Cache-Control': 'private, no-store' } });
+}
+
+export async function POST(request: Request) {
+  const user = await getCurrentUser();
+  if (!user) return NextResponse.json({ error: 'UNAUTHENTICATED' }, { status: 401 });
+  if (user.role !== 'SELLER') return NextResponse.json({ error: 'FORBIDDEN' }, { status: 403 });
+
+  const config = getLiveKitConfig();
+  if (!config) {
+    return NextResponse.json({ error: 'LIVE_STREAM_PROVIDER_NOT_CONFIGURED' }, { status: 503 });
+  }
+
+  const seller = await prisma.seller.findUnique({
+    where: { userId: user.id },
+    select: { id: true, status: true },
+  });
+  if (!seller || seller.status !== 'APPROVED') {
+    return NextResponse.json({ error: 'APPROVED_SELLER_REQUIRED' }, { status: 403 });
+  }
+
+  const body: unknown = await request.json().catch(() => null);
+  const parsed = createSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: 'INVALID_INPUT', details: parsed.error.flatten().fieldErrors }, { status: 400 });
+  }
+
+  const roomName = 'dzlm_' + randomUUID().replace(/-/g, '');
+  let stream;
+  try {
+    stream = await prisma.$transaction(async tx => {
+      const active = await tx.liveStream.count({
+        where: { sellerId: seller.id, status: 'LIVE' },
+      });
+      if (active > 0) throw new Error('SELLER_ALREADY_LIVE');
+      return tx.liveStream.create({
+        data: {
+          sellerId: seller.id,
+          titleFr: parsed.data.titleFr,
+          titleAr: parsed.data.titleAr,
+          status: 'SCHEDULED',
+          providerRoomId: roomName,
+        },
+        select: { id: true, titleFr: true, titleAr: true, status: true },
+      });
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+  } catch (error) {
+    if (error instanceof Error && error.message === 'SELLER_ALREADY_LIVE') {
+      return NextResponse.json({ error: 'SELLER_ALREADY_LIVE' }, { status: 409 });
+    }
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2034') {
+      return NextResponse.json({ error: 'STREAM_START_CONFLICT_RETRY' }, { status: 409 });
+    }
+    throw error;
+  }
+
+  const roomService = createLiveKitRoomService(config);
+  try {
+    await roomService.createRoom({
+      name: roomName,
+      emptyTimeout: 10 * 60,
+      maxParticipants: 1000,
+    });
+    const updated = await prisma.liveStream.update({
+      where: { id: stream.id },
+      data: { status: 'LIVE', startedAt: new Date() },
+      select: { id: true, titleFr: true, titleAr: true, status: true, startedAt: true },
+    });
+    return NextResponse.json({ stream: updated }, { status: 201 });
+  } catch {
+    await prisma.liveStream.updateMany({
+      where: { id: stream.id, status: 'SCHEDULED' },
+      data: { status: 'CANCELLED', endedAt: new Date() },
+    });
+    try { await roomService.deleteRoom(roomName); } catch { /* provider room may not have been created */ }
+    return NextResponse.json({ error: 'LIVE_STREAM_START_FAILED' }, { status: 502 });
+  }
+}
