@@ -70,7 +70,7 @@ export default function Home() {
       <section id="seller" className="panel" style={{ padding: 24, marginTop: 36 }}>
         <h2 style={{ marginTop: 0 }}>Vous êtes vendeur en Algérie ?</h2>
         <p className="muted">Créez votre boutique, présentez vos produits en direct et développez votre clientèle.</p>
-        <button style={{ background: 'var(--gold)', color: '#171717', border: 0, borderRadius: 10, padding: '12px 18px', fontWeight: 800 }}>Découvrir l’espace vendeur</button>
+        <a href="/seller/apply" style={{ display: 'inline-block', background: 'var(--gold)', color: '#171717', borderRadius: 10, padding: '12px 18px', fontWeight: 800 }}>Déposer ma demande vendeur</a>
       </section>
       <footer className="muted" style={{ padding: '28px 0', fontSize: 12 }}>DZ Live Market · Algérie · Prix en DZD · Français / العربية</footer>
     </main>
