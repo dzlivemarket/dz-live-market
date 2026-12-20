@@ -67,6 +67,7 @@ model User {
   seller          Seller?
   addresses       Address[]
   orders          Order[] @relation("CustomerOrders")
+  checkoutRequests CheckoutIdempotency[]
   reviews         Review[]
   follows         Follow[]
   messages        ChatMessage[]
@@ -254,6 +255,18 @@ model OrderItem {
   unitPriceDzd         Decimal  @db.Decimal(12, 2)
   quantity             Int
   @@index([productId])
+}
+
+model CheckoutIdempotency {
+  id          String   @id @default(cuid())
+  customerId  String
+  customer    User     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  key         String   @db.VarChar(128)
+  requestHash String   @db.VarChar(64)
+  response    Json?
+  createdAt   DateTime @default(now())
+  @@unique([customerId, key])
+  @@index([createdAt])
 }
 
 model Review {
