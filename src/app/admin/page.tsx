@@ -104,6 +104,7 @@ export default function AdminDashboardPage() {
             <button onClick={() => setLocale(locale === 'fr' ? 'ar' : 'fr')} style={buttonStyle}>{locale === 'fr' ? 'العربية' : 'Français'}</button>
             <button onClick={() => void load()} style={buttonStyle}>{t.refresh}</button>
             <a href="/admin/sellers" style={{ ...buttonStyle, background: '#e7b64b', color: '#171717', textDecoration: 'none' }}>{t.sellersPage}</a>
+            <a href="/admin/users" style={{ ...buttonStyle, textDecoration: 'none' }}>{locale === 'fr' ? 'Utilisateurs' : 'المستخدمون'}</a>
             <a href="/" style={{ ...buttonStyle, textDecoration: 'none' }}>{t.market}</a>
           </div>
         </header>
