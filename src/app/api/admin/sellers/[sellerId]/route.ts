@@ -1,0 +1,53 @@
+import { NextResponse } from 'next/server';
+import { z } from 'zod';
+import { getCurrentUser } from '@/lib/auth';
+import { prisma } from '@/lib/prisma';
+
+export const runtime = 'nodejs';
+
+const decisionSchema = z.object({
+  status: z.enum(['APPROVED', 'REJECTED', 'SUSPENDED']),
+}).strict();
+
+type RouteContext = { params: Promise<{ sellerId: string }> };
+
+export async function PATCH(request: Request, context: RouteContext) {
+  const user = await getCurrentUser();
+  if (!user) return NextResponse.json({ error: 'UNAUTHENTICATED' }, { status: 401 });
+  if (user.role !== 'ADMIN') return NextResponse.json({ error: 'FORBIDDEN' }, { status: 403 });
+
+  const body: unknown = await request.json().catch(() => null);
+  const parsed = decisionSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: 'INVALID_INPUT', details: parsed.error.flatten().fieldErrors },
+      { status: 400 },
+    );
+  }
+
+  const { sellerId } = await context.params;
+  const existing = await prisma.seller.findUnique({
+    where: { id: sellerId },
+    select: { id: true, userId: true, status: true },
+  });
+  if (!existing) return NextResponse.json({ error: 'SELLER_NOT_FOUND' }, { status: 404 });
+
+  const updated = await prisma.$transaction(async (tx) => {
+    const seller = await tx.seller.update({
+      where: { id: sellerId },
+      data: { status: parsed.data.status },
+      select: { id: true, shopNameFr: true, shopNameAr: true, status: true, updatedAt: true },
+    });
+
+    if (parsed.data.status === 'APPROVED') {
+      await tx.user.update({
+        where: { id: existing.userId },
+        data: { role: 'SELLER' },
+      });
+    }
+
+    return seller;
+  });
+
+  return NextResponse.json({ application: updated });
+}
