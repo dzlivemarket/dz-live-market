@@ -24,7 +24,7 @@ export async function GET(_request: Request, context: Context) {
     orderBy: { createdAt: 'desc' },
     take: 100,
     select: {
-      id: true, body: true, createdAt: true,
+      id: true, body: true, createdAt: true, userId: true,
       user: { select: { fullName: true } },
     },
   });
@@ -33,6 +33,7 @@ export async function GET(_request: Request, context: Context) {
       id: row.id,
       text: row.body,
       sender: row.user.fullName.slice(0, 60),
+      isMine: row.userId === user.id,
       createdAt: row.createdAt.toISOString(),
     })),
   }, { headers: { 'Cache-Control': 'private, no-store' } });
@@ -68,6 +69,7 @@ export async function POST(request: Request, context: Context) {
       id: message.id,
       text: message.body,
       sender: user.fullName.slice(0, 60),
+      isMine: true,
       createdAt: message.createdAt.toISOString(),
     },
   }, { status: 201, headers: { 'Cache-Control': 'private, no-store' } });
