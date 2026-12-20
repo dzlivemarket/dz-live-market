@@ -1,5 +1,6 @@
 import { notFound, redirect } from 'next/navigation';
 import LiveRoomClient from '@/components/live-room-client';
+import LiveStreamProducts from '@/components/live-stream-products';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 
@@ -29,6 +30,7 @@ export default async function LiveStreamPage({ params }: PageProps) {
           <a href={hostMode ? '/seller/live' : '/live'} className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold dark:border-slate-700">{user.preferredLocale === 'ar' ? 'رجوع' : 'Retour'}</a>
         </header>
         <LiveRoomClient streamId={stream.id} hostMode={hostMode} locale={user.preferredLocale} />
+        <LiveStreamProducts streamId={stream.id} hostMode={hostMode} locale={user.preferredLocale} />
       </div>
     </main>
   );
