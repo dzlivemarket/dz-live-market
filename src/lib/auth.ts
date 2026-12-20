@@ -5,6 +5,8 @@ import { prisma } from '@/lib/prisma';
 const COOKIE_NAME = 'dzlm_session';
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7;
 
+export function assertAuthConfiguration() { getSecret(); }
+
 function getSecret() {
   const value = process.env.SESSION_SECRET;
   if (!value || value.length < 32) {
