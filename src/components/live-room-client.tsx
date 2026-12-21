@@ -17,6 +17,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
   const roomRef = useRef<Room | null>(null);
   const audioEnabledRef = useRef(false);
   const streamEndedRef = useRef(false);
+  const historyCursorRef = useRef<{ id: string; createdAt: string } | null>(null);
   const [connection, setConnection] = useState<'connecting' | 'connected' | 'reconnecting' | 'error' | 'ended'>('connecting');
   const [connectionAttempt, setConnectionAttempt] = useState(0);
   const [error, setError] = useState('');
@@ -211,12 +212,29 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
   useEffect(() => {
     if (connection === 'ended') return;
     let active = true;
+    historyCursorRef.current = null;
     const loadHistory = async () => {
       try {
-        const response = await fetch(`/api/streams/${encodeURIComponent(streamId)}/messages`, { cache: 'no-store' });
+        const cursor = historyCursorRef.current;
+        const query = cursor
+          ? `?afterId=${encodeURIComponent(cursor.id)}&afterCreatedAt=${encodeURIComponent(cursor.createdAt)}`
+          : '';
+        const response = await fetch(`/api/streams/${encodeURIComponent(streamId)}/messages${query}`, { cache: 'no-store' });
         if (!response.ok) return;
         const payload = await response.json();
-        if (active && Array.isArray(payload.messages)) setMessages(payload.messages.slice(-100));
+        if (!active || !Array.isArray(payload.messages) || payload.messages.length === 0) return;
+        const incoming = payload.messages as ChatItem[];
+        const last = incoming[incoming.length - 1];
+        if (last?.id && last.createdAt) {
+          historyCursorRef.current = { id: last.id, createdAt: last.createdAt };
+        }
+        setMessages(previous => {
+          const merged = new Map(previous.map(item => [item.id, item]));
+          incoming.forEach(item => merged.set(item.id, { ...merged.get(item.id), ...item }));
+          return Array.from(merged.values())
+            .sort((a, b) => (a.createdAt || '').localeCompare(b.createdAt || '') || a.id.localeCompare(b.id))
+            .slice(-100);
+        });
       } catch { /* Keep the live connection usable during temporary history failures. */ }
     };
     void loadHistory();
