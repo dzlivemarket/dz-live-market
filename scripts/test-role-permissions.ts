@@ -1,0 +1,156 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import bcrypt from 'bcryptjs';
+import { prisma } from '../src/lib/prisma';
+
+const port = 3188;
+const baseUrl = `http://127.0.0.1:${port}`;
+const suffix = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const password = 'CI-Role-Test-Password-2026!';
+const accounts = {
+  customer: `ci-customer-${suffix}@example.test`,
+  seller: `ci-seller-${suffix}@example.test`,
+  admin: `ci-admin-${suffix}@example.test`,
+};
+const server = spawn(
+  process.execPath,
+  ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', String(port)],
+  {
+    env: {
+      ...process.env,
+      NODE_ENV: 'production',
+      SESSION_SECRET: process.env.SESSION_SECRET || 'ci-session-secret-at-least-32-characters-long',
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  },
+);
+
+let serverOutput = '';
+server.stdout.on('data', chunk => { serverOutput += chunk.toString(); });
+server.stderr.on('data', chunk => { serverOutput += chunk.toString(); });
+
+async function waitForServer() {
+  const deadline = Date.now() + 45_000;
+  while (Date.now() < deadline) {
+    if (server.exitCode !== null) throw new Error(`Next.js server exited early.\n${serverOutput}`);
+    try {
+      const response = await fetch(`${baseUrl}/api/auth/me`);
+      if (response.status === 401) return;
+    } catch {
+      // Wait until the production server is ready.
+    }
+    await new Promise(resolve => setTimeout(resolve, 500));
+  }
+  throw new Error(`Next.js server did not become ready.\n${serverOutput}`);
+}
+
+function sessionCookie(response: Response) {
+  const value = response.headers.getSetCookie().find(cookie => cookie.startsWith('dzlm_session='));
+  assert.ok(value, 'Expected an httpOnly session cookie.');
+  return value.split(';', 1)[0];
+}
+
+async function request(path: string, cookie: string, method = 'GET', body?: unknown) {
+  return fetch(`${baseUrl}${path}`, {
+    method,
+    headers: {
+      Cookie: cookie,
+      ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+    },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+}
+
+async function main() {
+  const passwordHash = await bcrypt.hash(password, 10);
+  const wilaya = await prisma.wilaya.findFirst({
+    select: { code: true, municipalities: { take: 1, select: { code: true } } },
+  });
+  assert.ok(wilaya?.municipalities[0], 'Seeded Algerian municipality is required for the seller fixture.');
+
+  const customer = await prisma.user.create({
+    data: { email: accounts.customer, fullName: 'CI Customer', passwordHash, role: 'CUSTOMER' },
+    select: { id: true },
+  });
+  const sellerUser = await prisma.user.create({
+    data: {
+      email: accounts.seller, fullName: 'CI Seller', passwordHash, role: 'SELLER',
+      seller: {
+        create: {
+          shopNameFr: 'CI Test Shop',
+          wilayaCode: wilaya.code,
+          municipalityCode: wilaya.municipalities[0].code,
+          status: 'APPROVED',
+        },
+      },
+    },
+    select: { id: true },
+  });
+  const admin = await prisma.user.create({
+    data: { email: accounts.admin, fullName: 'CI Admin', passwordHash, role: 'ADMIN' },
+    select: { id: true },
+  });
+
+  try {
+    await waitForServer();
+
+    const [customerLogin, sellerLogin, adminLogin] = await Promise.all(
+      [accounts.customer, accounts.seller, accounts.admin].map(email =>
+        fetch(`${baseUrl}/api/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        }),
+      ),
+    );
+    assert.equal(customerLogin.status, 200);
+    assert.equal(sellerLogin.status, 200);
+    assert.equal(adminLogin.status, 200);
+
+    const customerCookie = sessionCookie(customerLogin);
+    const sellerCookie = sessionCookie(sellerLogin);
+    const adminCookie = sessionCookie(adminLogin);
+
+    // Customer: own customer area only; no seller or administration access.
+    assert.equal((await request('/api/orders', customerCookie)).status, 200);
+    assert.equal((await request('/api/admin/overview', customerCookie)).status, 403);
+    assert.equal((await request('/api/admin/users', customerCookie)).status, 403);
+    assert.equal((await request('/api/seller/orders', customerCookie)).status, 403);
+    assert.equal((await request('/api/seller/products', customerCookie)).status, 403);
+
+    // Approved seller: seller workspace only; no platform administration access.
+    assert.equal((await request('/api/seller/orders', sellerCookie)).status, 200);
+    assert.equal((await request('/api/seller/products', sellerCookie)).status, 200);
+    assert.equal((await request('/api/admin/overview', sellerCookie)).status, 403);
+    assert.equal((await request('/api/admin/users', sellerCookie)).status, 403);
+
+    // Administrator: administration access, but not seller-owned workspace access.
+    assert.equal((await request('/api/admin/overview', adminCookie)).status, 200);
+    assert.equal((await request('/api/admin/users', adminCookie)).status, 200);
+    assert.equal((await request('/api/seller/orders', adminCookie)).status, 403);
+
+    // A non-admin cannot change another account's activation state.
+    assert.equal(
+      (await request(`/api/admin/users/${customer.id}`, customerCookie, 'PATCH', { isActive: false })).status,
+      403,
+    );
+    assert.equal(
+      (await request(`/api/admin/users/${customer.id}`, sellerCookie, 'PATCH', { isActive: false })).status,
+      403,
+    );
+
+    console.log('Role authorization integration tests passed (CUSTOMER, SELLER, ADMIN).');
+  } finally {
+    server.kill('SIGTERM');
+    await prisma.user.deleteMany({ where: { email: { in: Object.values(accounts) } } });
+    await prisma.$disconnect();
+  }
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+  server.kill('SIGTERM');
+  void prisma.user.deleteMany({ where: { email: { in: Object.values(accounts) } } })
+    .finally(() => prisma.$disconnect());
+});
