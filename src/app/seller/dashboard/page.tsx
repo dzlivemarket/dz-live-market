@@ -71,6 +71,24 @@ export default function SellerDashboardPage() {
     finally { setBusy(false); }
   }
 
+  async function removeImage(productId: string, imageId: string) {
+    if (!confirm('Supprimer cette image ?')) return;
+    setBusy(true); setError(''); setNotice('');
+    try {
+      const response = await fetch(`/api/seller/products/${productId}/images/${imageId}`, { method: 'DELETE' });
+      const result = await response.json() as ApiError & { storageDeleted?: boolean };
+      if (!response.ok) throw new Error(result.error || 'Échec de la suppression.');
+      setNotice(result.storageDeleted
+        ? 'Image supprimée.'
+        : 'Image retirée du produit ; le nettoyage du stockage distant reste à effectuer.');
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Erreur de suppression.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function addImage(productId: string) {
     const file = imageFiles[productId];
     if (!file) return;
@@ -126,7 +144,13 @@ export default function SellerDashboardPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(270px,1fr))', gap: 14 }}>
             {products.map(p => <article key={p.id} style={{ ...panel, padding: 0, overflow: 'hidden' }}>
               {p.images[0] ? <img src={p.images[0].url} alt={p.nameFr} style={{ width: '100%', height: 170, objectFit: 'cover', background: '#080a0e' }} /> : <div style={{ height: 110, display: 'grid', placeItems: 'center', color: '#9299a8', background: '#10141d' }}>Aucune image</div>}
-              <div style={{ padding: 16 }}>
+              <div style={{ padding: 12, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {p.images.map(image => <div key={image.id} style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#0b0f17', border: '1px solid #343d50', borderRadius: 8, padding: 5 }}>
+                  <img src={image.url} alt={image.altFr || p.nameFr} style={{ width: 44, height: 44, objectFit: 'cover', borderRadius: 5 }} />
+                  <button type="button" disabled={busy} aria-label="Supprimer cette image" onClick={() => void removeImage(p.id, image.id)} style={{ ...button, padding: '6px 8px', background: '#482329', color: '#ffdce0' }}>×</button>
+                </div>)}
+              </div>
+              <div style={{ padding: 16, paddingTop: 0 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}><strong>{p.nameFr}</strong><small style={{ color: p.status === 'ACTIVE' ? '#6ee7ad' : '#e7b64b' }}>{p.status}</small></div>
                 <p style={{ color: '#e7b64b', margin: '8px 0' }}>{Number(p.priceDzd).toLocaleString('fr-DZ')} DA · Stock : {p.stock}</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
