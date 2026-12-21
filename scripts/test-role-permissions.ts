@@ -164,6 +164,7 @@ async function main() {
     assert.equal((await request('/api/admin/overview', sellerCookie)).status, 403);
     assert.equal((await request('/api/admin/users', sellerCookie)).status, 403);
     assert.equal((await request('/api/admin/audit-logs', sellerCookie)).status, 403);
+    assert.equal((await fetch(`${baseUrl}/api/admin/audit-logs`)).status, 401);
 
     // Administrator: administration access, but not seller-owned workspace access.
     assert.equal((await request('/api/admin/overview', adminCookie)).status, 200);
@@ -188,6 +189,14 @@ async function main() {
     assert.equal(auditResponse.status, 200, 'Administrator should be able to inspect audit events.');
     const auditPayload = await auditResponse.json() as { events: Array<{ actorId: string; action: string; entityId: string }> };
     assert.ok(auditPayload.events.some(event => event.actorId === admin.id && event.action === 'USER_DEACTIVATED' && event.entityId === customer.id), 'User deactivation must be recorded in the audit log.');
+    const filteredAudit = await request('/api/admin/audit-logs?entityType=USER&action=USER_DEACTIVATED&page=1', adminCookie);
+    assert.equal(filteredAudit.status, 200);
+    const filteredPayload = await filteredAudit.json() as { events: Array<{ action: string; entityType: string }>; pagination: { page: number; pageSize: number; total: number } };
+    assert.ok(filteredPayload.events.length > 0 && filteredPayload.events.every(event => event.action === 'USER_DEACTIVATED' && event.entityType === 'USER'), 'Audit filters must be applied together.');
+    assert.equal(filteredPayload.pagination.page, 1);
+    assert.equal(filteredPayload.pagination.pageSize, 50);
+    assert.ok(filteredPayload.pagination.total >= filteredPayload.events.length);
+    assert.equal(filteredAudit.headers.get('cache-control'), 'private, no-store, max-age=0');
 
     console.log('Role and seller resource-ownership integration tests passed (CUSTOMER, SELLER, ADMIN, cross-seller product isolation).');
   } finally {
