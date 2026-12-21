@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { writeAuditEvent } from '@/lib/audit-log';
 
 export const runtime = 'nodejs';
 
@@ -21,6 +22,8 @@ async function authorize() {
 export async function PATCH(request: Request, context: Context) {
   const denied = await authorize();
   if (denied) return denied;
+  const actor = await getCurrentUser();
+  if (!actor) return NextResponse.json({ error: 'UNAUTHENTICATED' }, { status: 401 });
   const body: unknown = await request.json().catch(() => null);
   const parsed = schema.safeParse(body);
   if (!parsed.success || Object.keys(parsed.data || {}).length === 0) return NextResponse.json({ error: 'INVALID_INPUT' }, { status: 400 });
@@ -45,7 +48,11 @@ export async function PATCH(request: Request, context: Context) {
     }
   }
   try {
-    const category = await prisma.category.update({ where: { id: categoryId }, data: parsed.data });
+    const category = await prisma.$transaction(async tx => {
+      const updated = await tx.category.update({ where: { id: categoryId }, data: parsed.data });
+      await writeAuditEvent(tx, { actorId: actor.id, actorRole: 'ADMIN', action: 'CATEGORY_UPDATED', entityType: 'CATEGORY', entityId: categoryId, metadata: { slug: parsed.data.slug ?? null, nameFrChanged: parsed.data.nameFr !== undefined, nameArChanged: parsed.data.nameAr !== undefined, parentChanged: parsed.data.parentId !== undefined } });
+      return updated;
+    });
     return NextResponse.json({ category });
   } catch (error) {
     if (error && typeof error === 'object' && 'code' in error && error.code === 'P2002') return NextResponse.json({ error: 'SLUG_ALREADY_EXISTS' }, { status: 409 });
@@ -56,6 +63,8 @@ export async function PATCH(request: Request, context: Context) {
 export async function DELETE(_request: Request, context: Context) {
   const denied = await authorize();
   if (denied) return denied;
+  const actor = await getCurrentUser();
+  if (!actor) return NextResponse.json({ error: 'UNAUTHENTICATED' }, { status: 401 });
   const { categoryId } = await context.params;
   const category = await prisma.category.findUnique({
     where: { id: categoryId },
@@ -65,6 +74,9 @@ export async function DELETE(_request: Request, context: Context) {
   if (category._count.products || category._count.children) {
     return NextResponse.json({ error: 'CATEGORY_IN_USE', products: category._count.products, children: category._count.children }, { status: 409 });
   }
-  await prisma.category.delete({ where: { id: categoryId } });
+  await prisma.$transaction(async tx => {
+    await tx.category.delete({ where: { id: categoryId } });
+    await writeAuditEvent(tx, { actorId: actor.id, actorRole: 'ADMIN', action: 'CATEGORY_DELETED', entityType: 'CATEGORY', entityId: categoryId });
+  });
   return NextResponse.json({ success: true });
 }
