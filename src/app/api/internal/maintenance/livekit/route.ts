@@ -84,11 +84,21 @@ export async function POST(request: Request) {
     where: { processedAt: { lt: retentionCutoff } },
   });
 
+  const expiredSessionsDeleted = await prisma.userSession.deleteMany({
+    where: {
+      OR: [
+        { expiresAt: { lt: now } },
+        { revokedAt: { lt: retentionCutoff } },
+      ],
+    },
+  });
+
   return NextResponse.json({
     success: true,
     scanned: candidates.length,
     completed,
     deferred,
     webhookEventsDeleted: webhookEventsDeleted.count,
+    expiredSessionsDeleted: expiredSessionsDeleted.count,
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
