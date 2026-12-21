@@ -1,7 +1,6 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '../src/lib/prisma';
 import locations from '../data/algeria-2026.json';
 
-const prisma = new PrismaClient();
 
 async function main() {
   for (const wilaya of locations) {
