@@ -19,7 +19,8 @@
     "test:livekit-maintenance": "tsx scripts/test-livekit-maintenance.ts",
     "test:product-image-storage": "tsx scripts/test-product-image-storage.ts",
     "test:livekit-token-permissions": "tsx scripts/test-livekit-token-permissions.ts",
-    "test:live-chat": "tsx scripts/test-live-chat.ts"
+    "test:live-chat": "tsx scripts/test-live-chat.ts",
+    "test:live-stream-products": "tsx scripts/test-live-stream-products.ts"
   },
   "dependencies": {
     "@prisma/client": "^7.6.0",
