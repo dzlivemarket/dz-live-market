@@ -45,12 +45,14 @@ L'inscription publique crée exclusivement un compte `CUSTOMER`. La promotion in
 - Les messages sont persistés dans PostgreSQL et l'API applique une limite d'envoi par utilisateur et par direct.
 - Les signalements sont uniques par message et reporter ; la modération permet l'examen, le masquage et la clôture.
 - Le webhook LiveKit doit être configuré sur `/api/webhooks/livekit` avec la signature vérifiée côté serveur.
+- La fin d'un direct place la suppression de la salle LiveKit dans une file PostgreSQL persistante ; une tentative immédiate est faite, puis les échecs sont réessayés avec un délai exponentiel par `/api/internal/maintenance/livekit`.
+- Le worker de maintenance exige `Authorization: Bearer <CRON_SECRET>`, traite au plus 25 salles par exécution, récupère les baux de traitement périmés et supprime les reçus webhook traités après 30 jours. Un ordonnanceur externe doit appeler périodiquement cette route ; le fournisseur d'hébergement et sa planification restent à choisir.
 
 ## Données et déploiement
 
 - Les données de production ne sont pas incluses dans le dépôt.
 - Le schéma est actuellement synchronisé avec `prisma db push`. Aucun historique de migrations Prisma n'est encore livré ; une stratégie de migrations versionnées et une procédure de sauvegarde/restauration sont requises avant production.
-- La configuration de production doit fournir au minimum `DATABASE_URL` et un `SESSION_SECRET` aléatoire d'au moins 32 caractères. Les variables LiveKit sont requises pour valider le média réel.
+- La configuration de production doit fournir au minimum `DATABASE_URL`, un `SESSION_SECRET` aléatoire d'au moins 32 caractères et un `CRON_SECRET` robuste pour le worker de maintenance. Les variables LiveKit sont requises pour valider le média réel.
 - Ne jamais committer les secrets, jetons, mots de passe ou fichiers `.env`.
 
 ## Travaux requis avant ouverture publique
