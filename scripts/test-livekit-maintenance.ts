@@ -5,7 +5,12 @@ import { prisma } from '../src/lib/prisma';
 const port = 3190;
 const baseUrl = `http://127.0.0.1:${port}`;
 const cronSecret = 'ci-maintenance-secret-at-least-32-characters';
-const roomName = `ci-cleanup-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const unique = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const roomName = `ci-cleanup-${unique}`;
+const testEmail = `ci-maintenance-${unique}@example.test`;
+const testJti = `ci-maintenance-${unique}`;
+const oldWebhookEventId = `ci-maintenance-${unique}`;
+let testUserId: string | undefined;
 const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', String(port)], {
   env: {
     ...process.env,
@@ -37,6 +42,21 @@ async function waitForServer() {
 
 async function main() {
   try {
+    const testUser = await prisma.user.create({
+      data: { email: testEmail, fullName: 'CI Maintenance Test', passwordHash: 'not-a-login-password' },
+      select: { id: true },
+    });
+    testUserId = testUser.id;
+    await prisma.userSession.create({
+      data: { jti: testJti, userId: testUser.id, expiresAt: new Date(Date.now() - 60_000) },
+    });
+    await prisma.liveKitWebhookEvent.create({
+      data: {
+        eventId: oldWebhookEventId,
+        event: 'room_finished',
+        processedAt: new Date(Date.now() - 31 * 24 * 60 * 60 * 1000),
+      },
+    });
     await prisma.liveKitRoomCleanup.create({ data: { roomName } });
     await waitForServer();
 
@@ -47,7 +67,15 @@ async function main() {
       method: 'POST',
       headers: { Authorization: `Bearer ${cronSecret}` },
     });
-    assert.equal(authorizedWithoutProvider.status, 503, 'Maintenance worker must not run without LiveKit configuration');
+    assert.equal(authorizedWithoutProvider.status, 503, 'Room cleanup must remain disabled without LiveKit configuration');
+    const maintenanceResult = await authorizedWithoutProvider.json() as {
+      expiredSessionsDeleted: number;
+      webhookEventsDeleted: number;
+    };
+    assert.equal(maintenanceResult.expiredSessionsDeleted, 1, 'Expired sessions must be pruned even when LiveKit is unavailable.');
+    assert.equal(maintenanceResult.webhookEventsDeleted, 1, 'Old webhook receipts must be pruned even when LiveKit is unavailable.');
+    assert.equal(await prisma.userSession.count({ where: { jti: testJti } }), 0);
+    assert.equal(await prisma.liveKitWebhookEvent.count({ where: { eventId: oldWebhookEventId } }), 0);
 
     const queued = await prisma.liveKitRoomCleanup.findUniqueOrThrow({ where: { roomName } });
     assert.equal(queued.completedAt, null);
@@ -57,6 +85,9 @@ async function main() {
   } finally {
     server.kill('SIGTERM');
     await prisma.liveKitRoomCleanup.deleteMany({ where: { roomName } });
+    await prisma.userSession.deleteMany({ where: { jti: testJti } });
+    await prisma.liveKitWebhookEvent.deleteMany({ where: { eventId: oldWebhookEventId } });
+    if (testUserId) await prisma.user.deleteMany({ where: { id: testUserId } });
     await prisma.$disconnect();
   }
 }
