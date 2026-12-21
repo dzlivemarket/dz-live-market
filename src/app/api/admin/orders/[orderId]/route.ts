@@ -37,7 +37,7 @@ export async function PATCH(request: Request, context: Context) {
     const result = await prisma.$transaction(async tx => {
       const current = await tx.order.findUnique({
         where: { id: orderId },
-        select: { id: true, status: true, paymentStatus: true, paymentMethod: true, items: { select: { productId: true, quantity: true } } },
+        select: { id: true, orderNumber: true, customerId: true, status: true, paymentStatus: true, paymentMethod: true, items: { select: { productId: true, quantity: true } } },
       });
       if (!current) return { error: 'ORDER_NOT_FOUND' as const };
       if (parsed.data.status && parsed.data.status !== current.status && !transitions[current.status].includes(parsed.data.status)) {
@@ -70,6 +70,21 @@ export async function PATCH(request: Request, context: Context) {
         select: { id: true, orderNumber: true, status: true, paymentMethod: true, paymentStatus: true, subtotalDzd: true, deliveryDzd: true, totalDzd: true, updatedAt: true },
       });
       if (!updated) return { error: 'ORDER_NOT_FOUND' as const };
+      if (parsed.data.status && parsed.data.status !== current.status) {
+        await tx.notification.createMany({
+          data: [{
+            userId: current.customerId,
+            type: 'ORDER_STATUS',
+            titleFr: 'Mise à jour de votre commande',
+            titleAr: 'تحديث حالة طلبك',
+            bodyFr: `La commande ${current.orderNumber} : ${updated.status}.`,
+            bodyAr: `حالة الطلب ${current.orderNumber}: ${updated.status}.`,
+            href: '/my-orders',
+            dedupeKey: `order-status:${updated.id}:${updated.status}`,
+          }],
+          skipDuplicates: true,
+        });
+      }
       await writeAuditEvent(tx, {
         actorId: admin.id, actorRole: 'ADMIN', action: 'ORDER_UPDATED',
         entityType: 'ORDER', entityId: orderId,
