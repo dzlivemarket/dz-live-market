@@ -72,6 +72,7 @@ model User {
   follows         Follow[]
   messages        ChatMessage[]
   chatReports     ChatMessageReport[]
+  sessions        UserSession[]
   @@index([role, isActive])
 }
 
@@ -363,4 +364,17 @@ model LiveKitRoomCleanup {
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
   @@index([completedAt, nextAttemptAt, processingStartedAt])
+}
+
+
+model UserSession {
+  id        String    @id @default(cuid())
+  jti       String    @unique @db.VarChar(64)
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  @@index([userId, revokedAt, expiresAt])
+  @@index([expiresAt])
 }
