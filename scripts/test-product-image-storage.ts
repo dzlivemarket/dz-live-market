@@ -26,7 +26,7 @@ async function main() {
     assert.ok(stored.url.startsWith(
       `${storageUrl}/storage/v1/object/public/${bucket}/products/product-ci-123/`,
     ));
-    assert.match(stored.url, /[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\.png$/);
+    assert.match(stored.url, /[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}[.]png$/);
     assert.equal(requests.length, 1);
     assert.equal(requests[0].method, 'POST');
     assert.match(requests[0].url, /\/storage\/v1\/object\/product-images\/products\/product-ci-123\//);
@@ -34,8 +34,8 @@ async function main() {
     const beforeDelete = requests.length;
     assert.equal(await deleteProductImageObject(stored.url), true);
     assert.equal(requests.length, beforeDelete + 1);
-    assert.equal(requests.at(-1)?.method, 'DELETE');
-    const deleteBody = JSON.parse(String(requests.at(-1)?.body)) as { prefixes: string[] };
+    assert.equal(requests[requests.length - 1]?.method, 'DELETE');
+    const deleteBody = JSON.parse(String(requests[requests.length - 1]?.body)) as { prefixes: string[] };
     assert.equal(deleteBody.prefixes.length, 1);
     assert.match(deleteBody.prefixes[0], /^products\/product-ci-123\/[0-9a-f-]{36}\.png$/);
 
