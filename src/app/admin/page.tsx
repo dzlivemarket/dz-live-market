@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import NotificationCenter from '@/components/notification-center';
 
 type Overview = {
   stats: {
@@ -101,6 +102,7 @@ export default function AdminDashboardPage() {
             <div style={{ color: '#9299a8', fontSize: 13 }}>{t.subtitle}</div>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <NotificationCenter locale={locale} />
             <button onClick={() => setLocale(locale === 'fr' ? 'ar' : 'fr')} style={buttonStyle}>{locale === 'fr' ? 'العربية' : 'Français'}</button>
             <button onClick={() => void load()} style={buttonStyle}>{t.refresh}</button>
             <a href="/admin/sellers" style={{ ...buttonStyle, background: '#e7b64b', color: '#171717', textDecoration: 'none' }}>{t.sellersPage}</a>
