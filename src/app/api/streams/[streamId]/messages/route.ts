@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 type Context = { params: Promise<{ streamId: string }> };
 const messageSchema = z.object({ body: z.string().trim().min(1).max(500) }).strict();
 
-export async function GET(_request: Request, context: Context) {
+export async function GET(request: Request, context: Context) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: 'UNAUTHENTICATED' }, { status: 401 });
   const { streamId } = await context.params;
@@ -21,17 +21,35 @@ export async function GET(_request: Request, context: Context) {
   });
   if (!stream) return NextResponse.json({ error: 'LIVE_STREAM_NOT_FOUND' }, { status: 404 });
 
+  const url = new URL(request.url);
+  const afterId = url.searchParams.get('afterId');
+  const afterCreatedAtRaw = url.searchParams.get('afterCreatedAt');
+  const afterCreatedAt = afterCreatedAtRaw ? new Date(afterCreatedAtRaw) : null;
+  if ((afterId && !afterCreatedAt) || (afterCreatedAt && (!afterId || Number.isNaN(afterCreatedAt.getTime())))) {
+    return NextResponse.json({ error: 'INVALID_CHAT_CURSOR' }, { status: 400 });
+  }
+
   const rows = await prisma.chatMessage.findMany({
-    where: { streamId, isHidden: false },
-    orderBy: { createdAt: 'desc' },
+    where: {
+      streamId,
+      isHidden: false,
+      ...(afterId && afterCreatedAt ? {
+        OR: [
+          { createdAt: { gt: afterCreatedAt } },
+          { createdAt: afterCreatedAt, id: { gt: afterId } },
+        ],
+      } : {}),
+    },
+    orderBy: afterId ? [{ createdAt: 'asc' }, { id: 'asc' }] : [{ createdAt: 'desc' }, { id: 'desc' }],
     take: 100,
     select: {
       id: true, body: true, createdAt: true, userId: true,
       user: { select: { fullName: true } },
     },
   });
+  const orderedRows = afterId ? rows : rows.reverse();
   return NextResponse.json({
-    messages: rows.reverse().map(row => ({
+    messages: orderedRows.map(row => ({
       id: row.id,
       text: row.body,
       sender: row.user.fullName.slice(0, 60),
