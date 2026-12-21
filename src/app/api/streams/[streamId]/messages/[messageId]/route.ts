@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { broadcastChatMessageHidden } from '@/lib/live-chat-events';
 
 export const runtime = 'nodejs';
 type Context = { params: Promise<{ streamId: string; messageId: string }> };
@@ -29,5 +30,6 @@ export async function PATCH(request: Request, context: Context) {
     where: { id: messageId },
     data: { isHidden: parsed.data.isHidden },
   });
+  if (parsed.data.isHidden) await broadcastChatMessageHidden(streamId, messageId);
   return NextResponse.json({ success: true });
 }
