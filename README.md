@@ -16,7 +16,7 @@ Marketplace multi-vendeurs algérienne, conçue pour le commerce en direct et la
 ## Stack technique
 
 - Next.js 15 App Router, React 19 et TypeScript.
-- Prisma 6 et PostgreSQL.
+- Prisma ORM 7.6 et PostgreSQL, avec `@prisma/adapter-pg` comme driver adapter.
 - Tailwind CSS 3.
 - Authentification par cookie de session httpOnly, JWT (`jose`) et mots de passe hachés avec bcrypt.
 
@@ -28,12 +28,14 @@ Marketplace multi-vendeurs algérienne, conçue pour le commerce en direct et la
 4. Renseigner `DATABASE_URL` avec une base PostgreSQL de développement.
 5. Générer le client : `npm run db:generate`.
 6. Appliquer le schéma : `npm run db:push`.
-7. Importer les données territoriales : `npm run db:seed`.
+7. Importer les données territoriales : `npm run db:seed` (via la configuration `migrations.seed` de Prisma 7).
 8. Démarrer : `npm run dev`.
 9. Vérifier les contrôles : `npm run db:validate`, `npm run typecheck`, puis `npm run build`.
 10. Après avoir créé le compte qui deviendra administrateur, lancer une seule fois `ADMIN_BOOTSTRAP_EMAIL="admin@example.com" npm run admin:bootstrap` avec l'accès à la base configurée. Le script refuse toute promotion si un administrateur existe déjà.
 
-Le projet utilise actuellement `prisma db push` pour synchroniser le schéma. Avant une base de production, effectuer une sauvegarde et examiner le diff Prisma. La base de production et les données seed ne sont pas configurées par ce dépôt.
+Le projet utilise Prisma 7.6. La configuration CLI se trouve dans `prisma.config.ts` (chargement de `.env` via `dotenv/config`), le client généré est écrit dans `src/generated/prisma` et la connexion PostgreSQL utilise `@prisma/adapter-pg`. `npm run build` génère le client avant le build Next.js.
+
+Le projet utilise actuellement `prisma db push` pour synchroniser le schéma ; aucun historique de migrations Prisma n'est encore livré. Avant une base de production, il faudra définir une stratégie de migrations contrôlées, effectuer une sauvegarde et examiner les changements de schéma. La base de production et les données seed ne sont pas configurées par ce dépôt.
 
 ## Fonctionnalités présentes dans le dépôt
 
