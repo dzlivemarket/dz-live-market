@@ -33,6 +33,7 @@ export async function POST(request: Request) {
         passwordHash: true,
         preferredLocale: true,
         isActive: true,
+        emailVerifiedAt: true,
       },
     });
 
@@ -42,6 +43,10 @@ export async function POST(request: Request) {
 
     if (!user || !validPassword || !user.isActive) {
       return NextResponse.json({ error: 'INVALID_CREDENTIALS' }, { status: 401 });
+    }
+
+    if (!user.emailVerifiedAt) {
+      return NextResponse.json({ error: 'EMAIL_NOT_VERIFIED' }, { status: 403, headers: { 'Cache-Control': 'no-store' } });
     }
 
     await createSession(user.id);
