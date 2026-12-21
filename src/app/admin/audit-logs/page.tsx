@@ -20,7 +20,7 @@ type AuditResponse = {
 
 const copy = {
   fr: {
-    title: 'Journal d’audit', subtitle: 'Historique des actions administratives et de modération',
+    title: 'Journal d’audit', subtitle: 'Historique des actions administratives, vendeurs et modération',
     back: 'Tableau de bord', refresh: 'Actualiser', entity: 'Type d’entité',
     action: 'Action', all: 'Tout', filter: 'Filtrer', clear: 'Effacer',
     date: 'Date et heure', actor: 'Auteur', role: 'Rôle', target: 'Cible',
@@ -32,7 +32,7 @@ const copy = {
     orders: 'Commandes', categories: 'Catégories', delivery: 'Livraison', chat: 'Signalements du chat',
   },
   ar: {
-    title: 'سجل التدقيق', subtitle: 'سجل العمليات الإدارية والإشرافية',
+    title: 'سجل التدقيق', subtitle: 'سجل العمليات الإدارية وعمليات البائعين والإشراف',
     back: 'لوحة التحكم', refresh: 'تحديث', entity: 'نوع الكيان',
     action: 'العملية', all: 'الكل', filter: 'تصفية', clear: 'مسح',
     date: 'التاريخ والوقت', actor: 'المنفذ', role: 'الصلاحية', target: 'العنصر المستهدف',
