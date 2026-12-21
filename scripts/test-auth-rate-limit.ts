@@ -12,6 +12,7 @@ async function main() {
   const sharedIp = '203.0.113.44';
   const separateIp = '203.0.113.45';
   const ipKey = createHash('sha256').update(`ip:${sharedIp}`).digest('hex');
+  const testKeys = [...keys, ipKey];
 
   try {
     for (let attempt = 1; attempt <= 8; attempt += 1) {
@@ -34,36 +35,44 @@ async function main() {
     process.env.AUTH_RATE_LIMIT_TRUST_PROXY = 'true';
     process.env.AUTH_RATE_LIMIT_IP_HEADER = 'cf-connecting-ip';
     for (let attempt = 1; attempt <= 40; attempt += 1) {
+      const attemptEmail = `ip-test-${suffix}-${attempt}@example.test`;
+      testKeys.push(createHash('sha256').update(`email:${attemptEmail}`).digest('hex'));
       const request = new Request('https://example.test/api/auth/login', {
         headers: { 'cf-connecting-ip': sharedIp },
       });
-      const result = await consumeAuthAttempt(`ip-test-${suffix}-${attempt}@example.test`, request);
+      const result = await consumeAuthAttempt(attemptEmail, request);
       if (result.limited) throw new Error(`Trusted IP was blocked too early at attempt ${attempt}.`);
     }
+    const blockedEmail = `ip-test-final-${suffix}@example.test`;
+    testKeys.push(createHash('sha256').update(`email:${blockedEmail}`).digest('hex'));
     const blockedRequest = new Request('https://example.test/api/auth/login', {
       headers: { 'cf-connecting-ip': sharedIp },
     });
-    const blockedIp = await consumeAuthAttempt(`ip-test-final-${suffix}@example.test`, blockedRequest);
+    const blockedIp = await consumeAuthAttempt(blockedEmail, blockedRequest);
     if (!blockedIp.limited || blockedIp.retryAfterSeconds <= 0) {
       throw new Error('The 41st request from the same trusted IP was not rate-limited.');
     }
 
+    const separateEmail = `ip-test-separate-${suffix}@example.test`;
+    testKeys.push(createHash('sha256').update(`email:${separateEmail}`).digest('hex'));
     const separateRequest = new Request('https://example.test/api/auth/login', {
       headers: { 'cf-connecting-ip': separateIp },
     });
-    const separateAddress = await consumeAuthAttempt(`ip-test-separate-${suffix}@example.test`, separateRequest);
+    const separateAddress = await consumeAuthAttempt(separateEmail, separateRequest);
     if (separateAddress.limited) throw new Error('A different trusted IP was incorrectly rate-limited.');
 
     process.env.AUTH_RATE_LIMIT_TRUST_PROXY = 'false';
+    const untrustedEmail = `ip-test-untrusted-${suffix}@example.test`;
+    testKeys.push(createHash('sha256').update(`email:${untrustedEmail}`).digest('hex'));
     const untrustedHeader = new Request('https://example.test/api/auth/login', {
       headers: { 'cf-connecting-ip': sharedIp },
     });
-    const ignoredHeader = await consumeAuthAttempt(`ip-test-untrusted-${suffix}@example.test`, untrustedHeader);
+    const ignoredHeader = await consumeAuthAttempt(untrustedEmail, untrustedHeader);
     if (ignoredHeader.limited) throw new Error('IP headers must be ignored unless the trusted proxy switch is enabled.');
 
     console.log('Email and trusted-proxy IP authentication rate-limit integration tests passed.');
   } finally {
-    await prisma.authRateLimit.deleteMany({ where: { key: { in: [...keys, ipKey] } } });
+    await prisma.authRateLimit.deleteMany({ where: { key: { in: testKeys } } });
     await prisma.$disconnect();
   }
 }
