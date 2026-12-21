@@ -25,8 +25,10 @@ L'inscription publique crée exclusivement un compte `CUSTOMER`. La promotion in
 - Prisma ORM 7.6 et PostgreSQL.
 - Prisma CLI configuré dans `prisma.config.ts`; le client est généré dans `src/generated/prisma`.
 - Connexion PostgreSQL via `@prisma/adapter-pg`.
-- Authentification par JWT signé avec `jose`, conservé dans un cookie `httpOnly`, `sameSite=lax`, et `secure` en production. Chaque jeton porte un identifiant `jti` associé à une session PostgreSQL ; chaque requête vérifie que la session existe, n'est pas révoquée et n'a pas expiré. La déconnexion révoque la session côté serveur, y compris pour les copies du cookie. Les sessions expirées et anciennes sessions révoquées sont purgées par le worker de maintenance. Les mots de passe sont hachés avec bcrypt.
+- Authentification par JWT signé avec `jose`, conservé dans un cookie `httpOnly`, `sameSite=lax`, et `secure` en production. Chaque jeton porte un identifiant `jti` associé à une session PostgreSQL ; chaque requête vérifie que la session existe, n'est pas révoquée et n'a pas expiré. La déconnexion révoque la session côté serveur, y compris pour les copies du cookie. Les comptes doivent confirmer leur adresse e-mail avant toute authentification ; les liens de confirmation et de réinitialisation sont aléatoires, stockés sous forme de hachage SHA-256 et à usage unique. La réinitialisation du mot de passe révoque toutes les sessions de l'utilisateur. Les mots de passe sont hachés avec bcrypt.
 - Validation des entrées API avec Zod.
+- En-têtes navigateur de base : protection contre le MIME sniffing, l'intégration en iframe, politique de référent et permissions caméra/microphone limitées à l'origine.
+- Les opérations administratives et de modération écrivent un événement dans `AuditLog` au sein de la transaction métier ; l'API `GET /api/admin/audit-logs` est réservée aux administrateurs.
 - Live vidéo et transport temps réel via LiveKit ; les secrets LiveKit restent côté serveur.
 
 ## Règles de commande et de stock
@@ -52,15 +54,13 @@ L'inscription publique crée exclusivement un compte `CUSTOMER`. La promotion in
 
 - Les données de production ne sont pas incluses dans le dépôt.
 - Le schéma est actuellement synchronisé avec `prisma db push`. Aucun historique de migrations Prisma n'est encore livré ; une stratégie de migrations versionnées et une procédure de sauvegarde/restauration sont requises avant production.
-- La configuration de production doit fournir au minimum `DATABASE_URL`, un `SESSION_SECRET` aléatoire d'au moins 32 caractères et un `CRON_SECRET` robuste pour le worker de maintenance. Les variables LiveKit sont requises pour valider le média réel.
+- La configuration de production doit fournir au minimum `DATABASE_URL`, un `SESSION_SECRET` aléatoire d'au moins 32 caractères et un `CRON_SECRET` robuste pour le worker de maintenance. Le courrier transactionnel exige `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` et `NEXT_PUBLIC_APP_URL`. Les variables LiveKit sont requises pour valider le média réel.
 - Ne jamais committer les secrets, jetons, mots de passe ou fichiers `.env`.
 
 ## Travaux requis avant ouverture publique
 
-- Ajouter la vérification d'adresse e-mail et la récupération/réinitialisation du mot de passe.
 - Étendre la limitation de débit distribuée aux adresses IP et aux autres routes sensibles. Login et inscription appliquent déjà une limite persistante par adresse e-mail hachée (8 tentatives par fenêtre de 15 minutes, stockage PostgreSQL avec purge des enregistrements anciens) ; le chat conserve une limite indépendante par utilisateur et direct. La limite par e-mail ne remplace pas une protection par IP contre les inscriptions automatisées à عناوين مختلفة.
-- Ajouter une journalisation d'audit pour les opérations administratives et les changements sensibles.
-- Intégrer un stockage objet pour les images, avec validation réelle du contenu, des tailles et des types de fichiers ; les images produit sont actuellement référencées par URL.
+- Configurer le bucket Supabase Storage public `product-images` et ses secrets côté serveur ; l'API vendeur accepte les téléversements JPEG/PNG/WebP/GIF jusqu'à 5 Mio et valide la signature du fichier. Les identifiants Supabase ne doivent jamais être exposés au navigateur.
 - Définir et tester les règles de retour, remboursement, livraison et remise en stock.
 - Ajouter des tests unitaires, d'intégration API et end-to-end, puis exécuter des parcours complets sur une base dédiée.
 - Configurer et tester un environnement LiveKit réel, les webhooks, la base de production, les sauvegardes, la supervision et l'hébergement adapté à une activité commerciale.
