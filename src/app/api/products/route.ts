@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   const where = {
     status: 'ACTIVE' as const,
     stock: { gt: 0 },
-    seller: { status: 'APPROVED' as const },
+    seller: { status: 'APPROVED' as const, user: { isActive: true, role: 'SELLER' as const } },
     ...(categoryId ? { categoryId } : {}),
     ...(productId ? { id: productId } : {}),
     ...(q ? { OR: [
