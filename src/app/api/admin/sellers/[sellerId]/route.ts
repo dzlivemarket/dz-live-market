@@ -34,6 +34,32 @@ export async function PATCH(request: Request, context: RouteContext) {
   if (!existing) return NextResponse.json({ error: 'SELLER_NOT_FOUND' }, { status: 404 });
 
   const updated = await prisma.$transaction(async (tx) => {
+    if (parsed.data.status !== 'APPROVED') {
+      const activeStreams = await tx.liveStream.findMany({
+        where: { sellerId, status: 'LIVE' },
+        select: { id: true, providerRoomId: true },
+      });
+      await tx.liveStream.updateMany({
+        where: { sellerId, status: 'LIVE' },
+        data: { status: 'ENDED', endedAt: new Date(), viewerCount: 0 },
+      });
+      for (const stream of activeStreams) {
+        if (!stream.providerRoomId) continue;
+        await tx.liveKitRoomCleanup.upsert({
+          where: { roomName: stream.providerRoomId },
+          create: { roomName: stream.providerRoomId },
+          update: {
+            attempts: 0,
+            nextAttemptAt: new Date(),
+            processingStartedAt: null,
+            processingToken: null,
+            completedAt: null,
+            lastError: null,
+          },
+        });
+      }
+    }
+
     const seller = await tx.seller.update({
       where: { id: sellerId },
       data: { status: parsed.data.status },
