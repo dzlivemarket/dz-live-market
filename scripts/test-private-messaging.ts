@@ -129,6 +129,13 @@ async function main() {
     const sellerPayload = await sellerReply.json() as { conversationId: string };
     assert.equal(sellerPayload.conversationId, startedPayload.conversationId);
 
+    const customerNotifications = await api('/api/notifications', customerCookie);
+    assert.equal(customerNotifications.status, 200);
+    const customerNotificationPayload = await customerNotifications.json() as { notifications: Array<{ type: string; href: string }> };
+    assert.ok(customerNotificationPayload.notifications.some(item =>
+      item.type === 'DIRECT_MESSAGE' && item.href === `/messages?conversationId=${startedPayload.conversationId}`,
+    ), 'Incoming private message must create a notification for the recipient.');
+
     const customerInbox = await api(inboxPath, customerCookie);
     assert.equal(customerInbox.status, 200);
     const customerInboxPayload = await customerInbox.json() as { conversations: Array<{ id: string; unreadCount: number; orderNumber: string }> };
