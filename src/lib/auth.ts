@@ -122,10 +122,11 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
         role: true,
         preferredLocale: true,
         isActive: true,
+        emailVerifiedAt: true,
       },
     });
 
-    if (!user || !user.isActive) return null;
+    if (!user || !user.isActive || !user.emailVerifiedAt) return null;
     return {
       id: user.id,
       email: user.email,
