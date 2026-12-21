@@ -56,7 +56,18 @@ export async function POST(request: Request, context: Context) {
       });
       if (existing?.isPinned) return { kind: 'already_pinned' as const };
 
-      const count = await tx.streamProduct.count({ where: { streamId, isPinned: true } });
+      const count = await tx.streamProduct.count({
+        where: {
+          streamId,
+          isPinned: true,
+          product: {
+            sellerId: seller.id,
+            status: 'ACTIVE',
+            stock: { gt: 0 },
+            seller: { status: 'APPROVED', user: { isActive: true } },
+          },
+        },
+      });
       if (count >= MAX_PINNED_PRODUCTS) return { kind: 'limit' as const };
 
       await tx.streamProduct.upsert({
