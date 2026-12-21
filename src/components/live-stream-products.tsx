@@ -52,7 +52,9 @@ export default function LiveStreamProducts({ streamId, hostMode = false, locale 
         body: JSON.stringify({ productId: selectedId }),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'PIN_FAILED');
+      if (!response.ok) throw new Error(data.error === 'STREAM_PRODUCT_PIN_LIMIT'
+        ? (ar ? 'يمكنك عرض 12 منتجاً كحد أقصى في البث.' : 'Vous pouvez épingler au maximum 12 produits par direct.')
+        : (data.error || 'PIN_FAILED'));
       await loadPinned();
       setSelectedId('');
     } catch (cause) {
@@ -82,11 +84,12 @@ export default function LiveStreamProducts({ streamId, hostMode = false, locale 
   }
 
   const title = (product: Product) => ar ? (product.nameAr || product.nameFr) : product.nameFr;
+  const pinLimitReached = pinned.length >= 12;
   return (
     <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900" dir={ar ? 'rtl' : 'ltr'}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><h2 className="text-xl font-bold">{ar ? 'منتجات البث' : 'Produits du direct'}</h2><p className="mt-1 text-sm text-slate-500">{ar ? 'المنتجات التي يعرضها البائع أثناء البث.' : 'Les produits présentés pendant le direct.'}</p></div>
-        <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900 dark:bg-amber-950 dark:text-amber-200">{pinned.length} {ar ? 'منتج' : 'produit(s)'}</span>
+        <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900 dark:bg-amber-950 dark:text-amber-200">{pinned.length}/12 {ar ? 'منتج' : 'produits'}</span>
       </div>
 
       {hostMode && <div className="flex flex-col gap-2 sm:flex-row">
@@ -94,8 +97,9 @@ export default function LiveStreamProducts({ streamId, hostMode = false, locale 
           <option value="">{ar ? 'اختر منتجاً لإظهاره' : 'Choisir un produit à épingler'}</option>
           {sellerProducts.filter(product => !pinned.some(item => item.id === product.id)).map(product => <option key={product.id} value={product.id}>{title(product)} — {Number(product.priceDzd).toLocaleString(ar ? 'ar-DZ' : 'fr-DZ')} DZD</option>)}
         </select>
-        <button type="button" disabled={!selectedId || busy} onClick={() => void pinProduct()} className="rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 disabled:opacity-50">{ar ? 'إظهار في البث' : 'Épingler au direct'}</button>
+        <button type="button" disabled={!selectedId || busy || pinLimitReached} onClick={() => void pinProduct()} className="rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 disabled:opacity-50">{ar ? 'إظهار في البث' : 'Épingler au direct'}</button>
       </div>}
+      {hostMode && pinLimitReached && <p className="text-xs text-amber-700 dark:text-amber-300">{ar ? 'وصلت إلى الحد الأقصى: 12 منتجاً في البث.' : 'Limite atteinte : 12 produits maximum par direct.'}</p>}
 
       {error && <p role="alert" className="rounded-lg bg-red-100 p-3 text-sm text-red-800 dark:bg-red-950 dark:text-red-200">{error}</p>}
       {pinned.length === 0 ? <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700">{ar ? 'لم يتم عرض أي منتج بعد.' : 'Aucun produit présenté pour le moment.'}</p> :
