@@ -15,7 +15,8 @@
     "admin:bootstrap": "tsx scripts/bootstrap-admin.ts",
     "test:auth-api": "tsx scripts/test-auth-api.ts",
     "test:role-permissions": "tsx scripts/test-role-permissions.ts",
-    "test:order-integrity": "tsx scripts/test-order-integrity.ts"
+    "test:order-integrity": "tsx scripts/test-order-integrity.ts",
+    "test:livekit-maintenance": "tsx scripts/test-livekit-maintenance.ts"
   },
   "dependencies": {
     "@prisma/client": "^7.6.0",
