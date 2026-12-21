@@ -113,6 +113,10 @@ async function main() {
       select: { id: true },
     });
     streamId = stream.id;
+    // Simulate a legacy or corrupted cross-seller pin directly in the database.
+    await prisma.streamProduct.create({
+      data: { streamId: stream.id, productId: otherProduct.id, isPinned: true },
+    });
 
     await waitForServer();
     const cookie = await login(ownerEmail);
@@ -134,7 +138,10 @@ async function main() {
 
     const publicPins = await api(`/api/streams/${streamId}/products`, cookie);
     assert.equal(publicPins.status, 200);
-    assert.equal((await publicPins.json() as { products: unknown[] }).products.length, 12);
+    const publicPinPayload = await publicPins.json() as { products: Array<{ id: string }> };
+    assert.equal(publicPinPayload.products.length, 12);
+    assert.ok(!publicPinPayload.products.some(product => product.id === otherProductId),
+      'Public live product listing must filter even a corrupted cross-seller pin.');
 
     const removed = await api(path, cookie, 'DELETE', { productId: productIds[0] });
     assert.equal(removed.status, 200);
