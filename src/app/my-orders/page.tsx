@@ -20,13 +20,17 @@ export default function MyOrdersPage() {
     loading: 'Chargement…', empty: 'Aucune commande.', seller: 'Vendeur', items: 'Articles',
     subtotal: 'Sous-total', delivery: 'Livraison', total: 'Total', payment: 'Paiement',
     cash: 'Paiement à la livraison', unpaid: 'Non payé', paid: 'Payé', status: 'Statut',
-    error: 'Impossible de charger les commandes.',
+    error: 'Impossible de charger les commandes.', refresh: 'Actualiser', address: 'Adresse de livraison',
+    statuses: { PENDING: 'En attente', CONFIRMED: 'Confirmée', PROCESSING: 'En préparation', SHIPPED: 'Expédiée', DELIVERED: 'Livrée', CANCELLED: 'Annulée', RETURNED: 'Retournée' } as Record<string, string>,
+    paymentStatuses: { UNPAID: 'Non payé', PAID: 'Payé', REFUNDED: 'Remboursé' } as Record<string, string>,
   } : {
     title: 'طلباتي', back: 'السوق', login: 'سجّل الدخول لعرض طلباتك.',
     loading: 'جارٍ التحميل…', empty: 'لا توجد طلبات.', seller: 'البائع', items: 'المنتجات',
     subtotal: 'المجموع الفرعي', delivery: 'التوصيل', total: 'الإجمالي', payment: 'الدفع',
     cash: 'الدفع عند الاستلام', unpaid: 'غير مدفوع', paid: 'مدفوع', status: 'الحالة',
-    error: 'تعذر تحميل الطلبات.',
+    error: 'تعذر تحميل الطلبات.', refresh: 'تحديث', address: 'عنوان التوصيل',
+    statuses: { PENDING: 'قيد الانتظار', CONFIRMED: 'مؤكد', PROCESSING: 'قيد التحضير', SHIPPED: 'تم الشحن', DELIVERED: 'تم التسليم', CANCELLED: 'ملغى', RETURNED: 'مُرجع' } as Record<string, string>,
+    paymentStatuses: { UNPAID: 'غير مدفوع', PAID: 'مدفوع', REFUNDED: 'تم رد المبلغ' } as Record<string, string>,
   };
   useEffect(() => {
     void fetch('/api/orders', { cache: 'no-store' }).then(async response => {
@@ -36,20 +40,34 @@ export default function MyOrdersPage() {
       setOrders(data.orders);
     }).catch(cause => setError(cause instanceof Error && cause.message === 'AUTH' ? t.login : t.error)).finally(() => setLoading(false));
   }, [t.login, t.error]);
+  async function reloadOrders() {
+    setLoading(true); setError('');
+    try {
+      const response = await fetch('/api/orders', { cache: 'no-store' });
+      if (response.status === 401) throw new Error('AUTH');
+      if (!response.ok) throw new Error('LOAD');
+      const data = await response.json() as { orders: Order[] };
+      setOrders(data.orders);
+    } catch (cause) { setError(cause instanceof Error && cause.message === 'AUTH' ? t.login : t.error); }
+    finally { setLoading(false); }
+  }
+  const statusLabel = (status: string) => t.statuses[status] || status;
+  const paymentLabel = (status: string) => t.paymentStatuses[status] || status;
   const money = (value: string | number) => Number(value).toLocaleString(locale === 'fr' ? 'fr-DZ' : 'ar-DZ') + (locale === 'fr' ? ' DA' : ' دج');
   return <main dir={locale === 'fr' ? 'ltr' : 'rtl'} style={{ minHeight: '100vh', background: '#0b0d12', color: '#f6f7fb', padding: '22px 14px 48px', fontFamily: 'Arial,sans-serif' }}>
     <div style={{ maxWidth: 900, margin: '0 auto' }}>
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <div><div style={{ color: '#e7b64b', fontSize: 12, fontWeight: 800 }}>DZ LIVE MARKET</div><h1>{t.title}</h1></div>
-        <div style={{ display: 'flex', gap: 8 }}><button onClick={() => setLocale(locale === 'fr' ? 'ar' : 'fr')} style={button}>{locale === 'fr' ? 'العربية' : 'Français'}</button><a href="/shop" style={{ ...button, textDecoration: 'none' }}>{t.back}</a></div>
+        <div style={{ display: 'flex', gap: 8 }}><button onClick={() => setLocale(locale === 'fr' ? 'ar' : 'fr')} style={button}>{locale === 'fr' ? 'العربية' : 'Français'}</button><button onClick={() => void reloadOrders()} style={button}>{t.refresh}</button><a href="/shop" style={{ ...button, textDecoration: 'none' }}>{t.back}</a></div>
       </header>
       {loading ? <p>{t.loading}</p> : error ? <p role="alert" style={{ background: '#482329', padding: 12, borderRadius: 8 }}>{error} {error === t.login && <a href="/login" style={{ color: '#e7b64b' }}>{locale === 'fr' ? 'Connexion' : 'تسجيل الدخول'}</a>}</p> : orders.length === 0 ? <p>{t.empty}</p> :
         <div style={{ display: 'grid', gap: 14 }}>{orders.map(order => <article key={order.id} style={{ background: '#141821', border: '1px solid #293142', borderRadius: 12, padding: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', borderBottom: '1px solid #293142', paddingBottom: 10 }}>
             <div><strong>{order.orderNumber}</strong><div style={{ color: '#9299a8', fontSize: 12, marginTop: 4 }}>{new Date(order.createdAt).toLocaleString(locale === 'fr' ? 'fr-DZ' : 'ar-DZ')}</div></div>
-            <strong style={{ color: '#e7b64b' }}>{order.status}</strong>
+            <strong style={{ color: '#e7b64b' }}>{statusLabel(order.status)}</strong>
           </div>
-          <p style={{ color: '#aeb5c3', fontSize: 13 }}>{t.seller}: {locale === 'fr' ? order.seller.shopNameFr : order.seller.shopNameAr || order.seller.shopNameFr} · {t.payment}: {t.cash} ({order.paymentStatus === 'PAID' ? t.paid : t.unpaid})</p>
+          <p style={{ color: '#aeb5c3', fontSize: 13 }}>{t.seller}: {locale === 'fr' ? order.seller.shopNameFr : order.seller.shopNameAr || order.seller.shopNameFr} · {t.payment}: {t.cash} ({paymentLabel(order.paymentStatus)})</p>
+          <div style={{ color: '#9299a8', fontSize: 13, margin: '10px 0' }}>{t.address}: {order.shippingNameSnapshot} · {order.shippingPhoneSnapshot}<br />{order.shippingStreetSnapshot} · {order.shippingMunicipalitySnapshot} · {order.shippingWilayaSnapshot}</div>
           <div style={{ display: 'grid', gap: 6 }}>{order.items.map((item, i) => <div key={i} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 13 }}><span>{item.productNameSnapshot} × {item.quantity}</span><span>{money(Number(item.unitPriceDzd) * item.quantity)}</span></div>)}</div>
           <div style={{ borderTop: '1px solid #293142', marginTop: 12, paddingTop: 10, display: 'grid', gap: 5, fontSize: 13 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>{t.subtotal}</span><span>{money(order.subtotalDzd)}</span></div>
