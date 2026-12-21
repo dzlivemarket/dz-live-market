@@ -70,12 +70,12 @@ async function main() {
   assert.ok(wilaya?.municipalities[0], 'Seeded Algerian municipality is required for the seller fixture.');
 
   const customer = await prisma.user.create({
-    data: { email: accounts.customer, fullName: 'CI Customer', passwordHash, role: 'CUSTOMER' },
+    data: { email: accounts.customer, fullName: 'CI Customer', passwordHash, emailVerifiedAt: new Date(), role: 'CUSTOMER' },
     select: { id: true },
   });
   const sellerUser = await prisma.user.create({
     data: {
-      email: accounts.seller, fullName: 'CI Seller', passwordHash, role: 'SELLER',
+      email: accounts.seller, fullName: 'CI Seller', passwordHash, emailVerifiedAt: new Date(), role: 'SELLER',
       seller: {
         create: {
           shopNameFr: 'CI Test Shop',
@@ -89,7 +89,7 @@ async function main() {
   });
   const secondSellerUser = await prisma.user.create({
     data: {
-      email: accounts.secondSeller, fullName: 'CI Second Seller', passwordHash, role: 'SELLER',
+      email: accounts.secondSeller, fullName: 'CI Second Seller', passwordHash, emailVerifiedAt: new Date(), role: 'SELLER',
       seller: {
         create: {
           shopNameFr: 'CI Second Test Shop',
@@ -119,7 +119,7 @@ async function main() {
     }, select: { id: true },
   });
   const admin = await prisma.user.create({
-    data: { email: accounts.admin, fullName: 'CI Admin', passwordHash, role: 'ADMIN' },
+    data: { email: accounts.admin, fullName: 'CI Admin', passwordHash, emailVerifiedAt: new Date(), role: 'ADMIN' },
     select: { id: true },
   });
 
