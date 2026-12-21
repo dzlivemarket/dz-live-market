@@ -29,7 +29,7 @@ export async function PATCH(request: Request, context: RouteContext) {
 
   const seller = await prisma.seller.findUnique({
     where: { userId: user.id },
-    select: { id: true, status: true },
+    select: { id: true, status: true, customerId: true, orderNumber: true },
   });
   if (!seller || seller.status !== 'APPROVED') {
     return NextResponse.json({ error: 'APPROVED_SELLER_REQUIRED' }, { status: 403 });
@@ -67,6 +67,19 @@ export async function PATCH(request: Request, context: RouteContext) {
         select: { id: true, orderNumber: true, status: true, updatedAt: true },
       });
       if (!order) return { error: 'ORDER_NOT_FOUND' as const };
+      await tx.notification.createMany({
+        data: [{
+          userId: current.customerId,
+          type: 'ORDER_STATUS',
+          titleFr: 'Mise à jour de votre commande',
+          titleAr: 'تحديث حالة طلبك',
+          bodyFr: `La commande ${current.orderNumber} : ${order.status}.`,
+          bodyAr: `حالة الطلب ${current.orderNumber}: ${order.status}.`,
+          href: '/my-orders',
+          dedupeKey: `order-status:${order.id}:${order.status}`,
+        }],
+        skipDuplicates: true,
+      });
       await writeAuditEvent(tx, {
         actorId: user.id,
         actorRole: 'SELLER',
