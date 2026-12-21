@@ -15,7 +15,8 @@ type Props = {
 export default function LiveRoomClient({ streamId, hostMode = false, locale = 'fr', moderationMode = false }: Props) {
   const videoRef = useRef<HTMLDivElement>(null);
   const roomRef = useRef<Room | null>(null);
-  const [connection, setConnection] = useState<'connecting' | 'connected' | 'error'>('connecting');
+  const [connection, setConnection] = useState<'connecting' | 'connected' | 'reconnecting' | 'error'>('connecting');
+  const [connectionAttempt, setConnectionAttempt] = useState(0);
   const [error, setError] = useState('');
   const [messages, setMessages] = useState<ChatItem[]>([]);
   const [message, setMessage] = useState('');
@@ -26,6 +27,8 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
   const ar = locale === 'ar';
   const copy = {
     connecting: ar ? 'جارٍ الاتصال بالبث...' : 'Connexion au direct...',
+    reconnecting: ar ? 'انقطع الاتصال مؤقتاً، جارٍ إعادة الاتصال...' : 'Connexion interrompue, reconnexion en cours...',
+    retry: ar ? 'إعادة المحاولة' : 'Réessayer',
     connected: ar ? 'متصل بالبث المباشر' : 'Connecté au direct',
     failed: ar ? 'تعذر الاتصال بالبث. تحقق من إعدادات البث أو أعد المحاولة.' : 'Connexion impossible. Vérifiez la configuration du direct ou réessayez.',
     chat: ar ? 'الدردشة المباشرة' : 'Chat en direct',
@@ -73,6 +76,22 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
         currentRoom.on(RoomEvent.TrackSubscribed, (track) => attachTrack(track));
         currentRoom.on(RoomEvent.TrackUnsubscribed, (track) => {
           track.detach().forEach(element => element.remove());
+        });
+        currentRoom.on(RoomEvent.Reconnecting, () => {
+          if (!active) return;
+          setConnection('reconnecting');
+          setError('');
+        });
+        currentRoom.on(RoomEvent.Reconnected, () => {
+          if (!active) return;
+          setConnection('connected');
+          setError('');
+        });
+        currentRoom.on(RoomEvent.Disconnected, (reason) => {
+          if (!active) return;
+          videoRef.current?.querySelectorAll('video, audio').forEach(element => element.remove());
+          setConnection('error');
+          setError(reason ? String(reason) : 'LIVE_CONNECTION_DISCONNECTED');
         });
         currentRoom.on(RoomEvent.DataReceived, (data, participant) => {
           try {
@@ -122,7 +141,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
       }
       roomRef.current = null;
     };
-  }, [streamId, hostMode]);
+  }, [streamId, hostMode, connectionAttempt]);
 
   useEffect(() => {
     let active = true;
@@ -219,16 +238,25 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
           <div ref={videoRef} className="absolute inset-0 flex items-center justify-center [&_video]:h-full [&_video]:w-full [&_video]:object-contain" />
           {connection !== 'connected' && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950/90 p-6 text-center text-white">
-              <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-              <p>{connection === 'connecting' ? copy.connecting : copy.failed}</p>
+              {connection !== 'error' && <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/30 border-t-white" />}
+              <p>{connection === 'connecting' ? copy.connecting : connection === 'reconnecting' ? copy.reconnecting : copy.failed}</p>
               {error && <p className="text-xs text-slate-400">{error}</p>}
+              {connection === 'error' && (
+                <button type="button" onClick={() => {
+                  setError('');
+                  setConnection('connecting');
+                  setConnectionAttempt(value => value + 1);
+                }} className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950">
+                  {copy.retry}
+                </button>
+              )}
             </div>
           )}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-sm">
             <span className={connection === 'connected' ? 'h-2.5 w-2.5 rounded-full bg-red-500' : 'h-2.5 w-2.5 rounded-full bg-amber-500'} />
-            <span>{connection === 'connected' ? (hostMode ? copy.host : copy.viewer) : copy.connecting}</span>
+            <span>{connection === 'connected' ? (hostMode ? copy.host : copy.viewer) : connection === 'reconnecting' ? copy.reconnecting : copy.connecting}</span>
           </div>
           {hostMode && (
             <div className="flex gap-2">
