@@ -68,3 +68,5 @@ jobs:
         run: npm run typecheck
       - name: Build
         run: npm run build
+      - name: Test authentication API integration
+        run: npm run test:auth-api
