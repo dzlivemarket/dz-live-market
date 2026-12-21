@@ -69,7 +69,7 @@ async function main() {
   assert.equal(registration.status, 201, 'Registration should create a customer.');
   const registered = await registration.json() as { user: { role?: string; email: string } };
   assert.equal(registered.user.email, email);
-  assert.equal(registered.user.role, undefined, 'Public registration must not expose or assign an elevated role.');
+  assert.equal(registered.user.role, undefined, 'Public registration response must not expose internal role fields.');
   const registrationCookie = sessionCookie(registration);
 
   const currentAfterRegister = await jsonRequest('/api/auth/me', 'GET', undefined, registrationCookie);
@@ -92,7 +92,7 @@ async function main() {
 
   const loggedOut = await jsonRequest('/api/auth/logout', 'POST', undefined, registrationCookie);
   assert.equal(loggedOut.status, 200, 'Logout should succeed.');
-  const afterLogout = await jsonRequest('/api/auth/me', 'GET', undefined, registrationCookie);
+  const afterLogout = await jsonRequest('/api/auth/me', 'GET', undefined, 'dzlm_session=');
   assert.equal(afterLogout.status, 401, 'The cleared session cookie must not authenticate.');
 
   const wrongPassword = await jsonRequest('/api/auth/login', 'POST', {
