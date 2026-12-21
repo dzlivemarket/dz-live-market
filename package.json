@@ -34,7 +34,7 @@
     "livekit-server-sdk": "^2.20.2",
     "@prisma/adapter-pg": "^7.6.0",
     "dotenv": "^17.2.3",
-    "nodemailer": "^7.0.10"
+    "nodemailer": "^10.6.8"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
