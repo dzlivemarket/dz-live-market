@@ -116,7 +116,7 @@ async function main() {
     assert.equal((await api(`/api/admin/orders/${cancelOrder}`, adminCookie, 'PATCH', { status: 'CANCELLED' })).status, 200);
     assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: product.id }, select: { stock: true } }).then(row => row.stock), 2);
     assert.equal((await api(`/api/admin/orders/${cancelOrder}`, adminCookie, 'PATCH', { status: 'CANCELLED' })).status, 200);
-    assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: product.id }, select: { stock: true } }).then(row => row.stock), 12);
+    assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: product.id }, select: { stock: true } }).then(row => row.stock), 2);
     assert.equal((await api(`/api/admin/orders/${cancelOrder}`, adminCookie, 'PATCH', { status: 'CONFIRMED' })).status, 409);
 
     // Payment/refund invariants: unpaid cannot be refunded; a paid delivered order can be returned and refunded.
