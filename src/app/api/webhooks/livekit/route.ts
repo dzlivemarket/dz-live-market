@@ -32,16 +32,30 @@ export async function POST(request: Request) {
     await prisma.liveKitWebhookEvent.create({ data: { eventId: event.id, event: event.event } });
   } catch (error) {
     if (!(error instanceof Prisma.PrismaClientKnownRequestError) || error.code !== 'P2002') throw error;
-    const previous = await prisma.liveKitWebhookEvent.findUnique({
-      where: { eventId: event.id },
-      select: { processedAt: true },
-    });
-    if (previous?.processedAt) return NextResponse.json({ received: true, duplicate: true });
+  }
+
+  // Atomically claim an unprocessed event. A stale lease allows recovery after a
+  // crashed worker or a transient provider/API failure without concurrent handling.
+  const now = new Date();
+  const leaseExpiredBefore = new Date(now.getTime() - 5 * 60 * 1000);
+  const claim = await prisma.liveKitWebhookEvent.updateMany({
+    where: {
+      eventId: event.id,
+      processedAt: null,
+      OR: [
+        { processingStartedAt: null },
+        { processingStartedAt: { lt: leaseExpiredBefore } },
+      ],
+    },
+    data: { processingStartedAt: now },
+  });
+  if (claim.count === 0) {
+    return NextResponse.json({ received: true, duplicate: true, processing: true });
   }
 
   const markProcessed = () => prisma.liveKitWebhookEvent.update({
     where: { eventId: event.id },
-    data: { processedAt: new Date() },
+    data: { processedAt: new Date(), processingStartedAt: null },
   });
 
   const roomName = event.room?.name;
