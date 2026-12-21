@@ -10,32 +10,35 @@ const smtpMessages: string[] = [];
 const smtpServer = net.createServer(socket => {
   let buffer = '';
   let inData = false;
-  socket.write('220 localhost ESMTP\\r\\n');
+  let authStep = 0;
+  socket.write('220 localhost ESMTP\r\n');
   socket.on('data', chunk => {
     buffer += chunk.toString('utf8');
     while (true) {
       if (inData) {
-        const end = buffer.indexOf('\\r\\n.\\r\\n');
+        const end = buffer.indexOf('\r\n.\r\n');
         if (end < 0) break;
         smtpMessages.push(buffer.slice(0, end));
         buffer = buffer.slice(end + 5);
         inData = false;
-        socket.write('250 2.0.0 queued\\r\\n');
+        socket.write('250 2.0.0 queued\r\n');
         continue;
       }
-      const end = buffer.indexOf('\\r\\n');
+      const end = buffer.indexOf('\r\n');
       if (end < 0) break;
       const line = buffer.slice(0, end);
       buffer = buffer.slice(end + 2);
       const command = line.toUpperCase();
-      if (command.startsWith('EHLO') || command.startsWith('HELO')) socket.write('250-localhost\\r\\n250-AUTH LOGIN PLAIN\\r\\n250 OK\\r\\n');
-      else if (command.startsWith('AUTH LOGIN')) socket.write('334 VXNlcm5hbWU6\\r\\n');
-      else if (command.startsWith('AUTH PLAIN')) socket.write('235 2.7.0 authenticated\\r\\n');
-      else if (command.startsWith('MAIL FROM') || command.startsWith('RCPT TO')) socket.write('250 2.1.0 OK\\r\\n');
-      else if (command === 'DATA') { inData = true; socket.write('354 End data with <CR><LF>.<CR><LF>\\r\\n'); }
-      else if (command === 'RSET') socket.write('250 2.0.0 reset\\r\\n');
-      else if (command === 'QUIT') { socket.write('221 2.0.0 bye\\r\\n'); socket.end(); }
-      else socket.write('250 2.0.0 OK\\r\\n');
+      if (command.startsWith('EHLO') || command.startsWith('HELO')) socket.write('250-localhost\r\n250-AUTH LOGIN PLAIN\r\n250 OK\r\n');
+      else if (command.startsWith('AUTH LOGIN')) { authStep = 1; socket.write('334 VXNlcm5hbWU6\r\n'); }
+      else if (command.startsWith('AUTH PLAIN')) socket.write('235 2.7.0 authenticated\r\n');
+      else if (authStep === 1) { authStep = 2; socket.write('334 UGFzc3dvcmQ6\r\n'); }
+      else if (authStep === 2) { authStep = 0; socket.write('235 2.7.0 authenticated\r\n'); }
+      else if (command.startsWith('MAIL FROM') || command.startsWith('RCPT TO')) socket.write('250 2.1.0 OK\r\n');
+      else if (command === 'DATA') { inData = true; socket.write('354 End data with <CR><LF>.<CR><LF>\r\n'); }
+      else if (command === 'RSET') socket.write('250 2.0.0 reset\r\n');
+      else if (command === 'QUIT') { socket.write('221 2.0.0 bye\r\n'); socket.end(); }
+      else socket.write('250 2.0.0 OK\r\n');
     }
   });
 });
@@ -49,7 +52,7 @@ const server = spawn(
       NODE_ENV: 'production',
       SESSION_SECRET: process.env.SESSION_SECRET || 'ci-session-secret-at-least-32-characters-long',
       SMTP_HOST: '127.0.0.1',
-      SMTP_PORT: String((smtpServer.address() as net.AddressInfo).port),
+      SMTP_PORT: '3625',
       SMTP_SECURE: 'false',
       SMTP_USER: 'ci-user',
       SMTP_PASSWORD: 'ci-password',
@@ -100,7 +103,7 @@ async function jsonRequest(path: string, method = 'GET', body?: unknown, cookie?
 }
 
 async function main() {
-  await new Promise<void>(resolve => smtpServer.listen(0, '127.0.0.1', resolve));
+  await new Promise<void>(resolve => smtpServer.listen(3625, '127.0.0.1', resolve));
   await waitForServer();
 
   const registration = await jsonRequest('/api/auth/register', 'POST', {
