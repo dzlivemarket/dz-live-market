@@ -127,7 +127,7 @@ export default function MessagesPage() {
           <h2 style={{ fontSize: 16, margin: '4px 0 12px' }}>{t.inbox}</h2>
           {loading ? <p>{t.loading}</p> : conversations.length === 0 ? <p style={{ color: '#aeb5c3', fontSize: 13 }}>{t.empty}</p> :
             <div style={{ display: 'grid', gap: 7 }}>{conversations.map(item => <button key={item.id} onClick={() => setActiveId(item.id)} style={{ textAlign: ar ? 'right' : 'left', border: activeId === item.id ? '1px solid #e7b64b' : '1px solid #30394a', borderRadius: 9, background: activeId === item.id ? '#252c3a' : '#0e121a', color: 'white', padding: 11, cursor: 'pointer' }}>
-              <strong style={{ display: 'block' }}>{item.counterpartName}</strong>
+              <strong style={{ display: 'block' }}>{ar ? item.counterpartNameAr : item.counterpartNameFr}</strong>
               <small style={{ color: '#e7b64b' }}>{t.order} {item.orderNumber}</small>
               <span style={{ display: 'block', color: '#aeb5c3', fontSize: 12, marginTop: 5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.lastMessage?.body || ''}</span>
               {item.unreadCount > 0 && <small style={{ color: '#e7b64b' }}>{item.unreadCount}</small>}
@@ -135,7 +135,7 @@ export default function MessagesPage() {
         </aside>
         <section style={{ minHeight: 430, display: 'flex', flexDirection: 'column', background: '#141821', border: '1px solid #293142', borderRadius: 12, padding: 12 }}>
           {active ? <>
-            <div style={{ borderBottom: '1px solid #30394a', padding: '5px 4px 12px' }}><strong>{active.counterpartName}</strong><div style={{ color: '#aeb5c3', fontSize: 12 }}>{t.order} {active.orderNumber}</div></div>
+            <div style={{ borderBottom: '1px solid #30394a', padding: '5px 4px 12px' }}><strong>{ar ? active.counterpartNameAr : active.counterpartNameFr}</strong><div style={{ color: '#aeb5c3', fontSize: 12 }}>{t.order} {active.orderNumber}</div></div>
             <div aria-live="polite" style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8, padding: '14px 2px', overflowY: 'auto', maxHeight: 470 }}>
               {messages.map(message => <div key={message.id} style={{ alignSelf: message.isMine ? 'flex-end' : 'flex-start', maxWidth: '85%', background: message.isMine ? '#4a3b1b' : '#252c3a', borderRadius: 10, padding: '9px 11px' }}>
                 <div style={{ fontSize: 13, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{message.body}</div>
