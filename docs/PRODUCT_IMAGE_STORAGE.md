@@ -23,6 +23,12 @@ Allowed formats are JPEG, PNG, WebP, and GIF. The server checks file signatures,
 not just the browser-provided MIME type, and enforces a 5 MiB per-image limit and
 eight images per product. SVG and arbitrary files are rejected.
 
+The seller dashboard displays the product images and provides a delete control for each image.
+
+The repository test `npm run test:product-image-storage` exercises PNG upload, generated object deletion,
+rejection of external or non-generated storage paths, and SVG rejection. CI runs this test after the
+order integrity test.
+
 Deletion removes the database image record and then attempts to remove the object
 from Storage. If Storage is temporarily unavailable, the API reports
 `storageDeleted: false`; the database record is still removed, so an orphaned
