@@ -178,6 +178,10 @@ async function main() {
       headers: { Cookie: customerCookie, 'Content-Type': 'application/json', 'Idempotency-Key': `ci-checkout-${suffix}-inactive` },
       body: JSON.stringify({ addressId: address.id, items: [{ productId: otherProduct.id, quantity: 1 }] }),
     });
+    const inactiveSellerListing = await fetch(`${baseUrl}/api/products?productId=${encodeURIComponent(otherProduct.id)}`);
+    assert.equal(inactiveSellerListing.status, 200);
+    assert.equal((await inactiveSellerListing.json() as { products: unknown[] }).products.length, 0,
+      'Inactive seller products must disappear from the public marketplace.');
     assert.equal(inactiveSellerCheckout.status, 409);
     assert.equal((await inactiveSellerCheckout.json() as { error: string }).error, 'PRODUCT_UNAVAILABLE');
     assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: otherProduct.id }, select: { stock: true } }).then(row => row.stock), 8);
