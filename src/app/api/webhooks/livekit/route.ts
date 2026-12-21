@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { Prisma } from '@/generated/prisma/client';
 import { WebhookReceiver } from 'livekit-server-sdk';
@@ -37,6 +38,7 @@ export async function POST(request: Request) {
   // Atomically claim an unprocessed event. A stale lease allows recovery after a
   // crashed worker or a transient provider/API failure without concurrent handling.
   const now = new Date();
+  const processingToken = randomUUID();
   const leaseExpiredBefore = new Date(now.getTime() - 5 * 60 * 1000);
   const claim = await prisma.liveKitWebhookEvent.updateMany({
     where: {
@@ -47,21 +49,24 @@ export async function POST(request: Request) {
         { processingStartedAt: { lt: leaseExpiredBefore } },
       ],
     },
-    data: { processingStartedAt: now },
+    data: { processingStartedAt: now, processingToken },
   });
   if (claim.count === 0) {
     return NextResponse.json({ received: true, duplicate: true, processing: true });
   }
 
-  const markProcessed = () => prisma.liveKitWebhookEvent.update({
-    where: { eventId: event.id },
-    data: { processedAt: new Date(), processingStartedAt: null },
-  });
+  const markProcessed = async () => {
+    const result = await prisma.liveKitWebhookEvent.updateMany({
+      where: { eventId: event.id, processedAt: null, processingToken },
+      data: { processedAt: new Date(), processingStartedAt: null, processingToken: null },
+    });
+    return result.count === 1;
+  };
 
   const roomName = event.room?.name;
   if (!roomName) {
-    await markProcessed();
-    return NextResponse.json({ received: true, ignored: true });
+    const marked = await markProcessed();
+    return NextResponse.json(marked ? { received: true, ignored: true } : { received: true, duplicate: true });
   }
 
   const stream = await prisma.liveStream.findFirst({
@@ -91,6 +96,6 @@ export async function POST(request: Request) {
     }
   }
 
-  await markProcessed();
-  return NextResponse.json({ received: true });
+  const marked = await markProcessed();
+  return NextResponse.json(marked ? { received: true } : { received: true, duplicate: true });
 }
