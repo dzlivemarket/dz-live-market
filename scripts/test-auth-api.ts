@@ -106,6 +106,14 @@ async function main() {
   await new Promise<void>(resolve => smtpServer.listen(3625, '127.0.0.1', resolve));
   await waitForServer();
 
+  const securityHeaders = await jsonRequest('/api/auth/me');
+  assert.equal(securityHeaders.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(securityHeaders.headers.get('x-frame-options'), 'DENY');
+  assert.equal(securityHeaders.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+  assert.equal(securityHeaders.headers.get('permissions-policy'), 'camera=(self), microphone=(self), geolocation=()');
+  assert.match(securityHeaders.headers.get('strict-transport-security') || '', /max-age=31536000/);
+  assert.equal(securityHeaders.headers.get('x-powered-by'), null);
+
   const registration = await jsonRequest('/api/auth/register', 'POST', {
     fullName: 'CI API Test', email, password, preferredLocale: 'fr',
   });
