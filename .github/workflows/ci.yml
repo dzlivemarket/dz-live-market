@@ -72,3 +72,5 @@ jobs:
         run: npm run test:auth-api
       - name: Test role authorization integration
         run: npm run test:role-permissions
+      - name: Test order integrity integration
+        run: npm run test:order-integrity
