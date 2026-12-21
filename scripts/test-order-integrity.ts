@@ -160,6 +160,13 @@ async function main() {
     assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: checkoutProduct.id }, select: { stock: true } }).then(row => row.stock), 3);
     assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: otherProduct.id }, select: { stock: true } }).then(row => row.stock), 8);
 
+    const sellerNotificationsResponse = await api('/api/notifications', sellerCookie);
+    assert.equal(sellerNotificationsResponse.status, 200);
+    const sellerNotifications = await sellerNotificationsResponse.json() as { notifications: Array<{ type: string; href: string; dedupeKey: string }>; unreadCount: number };
+    assert.equal(sellerNotifications.notifications.filter(item => item.type === 'NEW_ORDER' && item.href === '/seller/orders').length, 1,
+      'Seller should receive one persisted notification for the new order.');
+    assert.equal(sellerNotifications.unreadCount, 1);
+
     const replayResponse = await fetch(`${baseUrl}/api/orders`, {
       method: 'POST',
       headers: { Cookie: customerCookie, 'Content-Type': 'application/json', 'Idempotency-Key': checkoutKey },
@@ -204,6 +211,16 @@ async function main() {
 
     // Seller can advance only their own order, and cannot touch another seller's order.
     assert.equal((await api(`/api/seller/orders/${sellerOrder}`, sellerCookie, 'PATCH', { status: 'CONFIRMED' })).status, 200);
+    const customerNotificationsResponse = await api('/api/notifications', customerCookie);
+    assert.equal(customerNotificationsResponse.status, 200);
+    const customerNotifications = await customerNotificationsResponse.json() as { notifications: Array<{ type: string; titleAr: string; href: string; dedupeKey: string }>; unreadCount: number };
+    assert.ok(customerNotifications.notifications.some(item => item.type === 'ORDER_STATUS' && item.href === '/my-orders' && item.dedupeKey.includes(sellerOrder)),
+      'Customer should receive a persisted notification when seller changes order status.');
+    const markedRead = await api('/api/notifications', customerCookie, 'PATCH', { markAll: true });
+    assert.equal(markedRead.status, 200);
+    const afterRead = await api('/api/notifications', customerCookie);
+    assert.equal((await afterRead.json() as { unreadCount: number }).unreadCount, 0,
+      'Customer should be able to mark all their notifications as read.');
     const sellerAuditResponse = await api('/api/admin/audit-logs?entityType=ORDER&action=SELLER_ORDER_STATUS_CHANGED', adminCookie);
     assert.equal(sellerAuditResponse.status, 200);
     const sellerAuditPayload = await sellerAuditResponse.json() as {
@@ -233,7 +250,7 @@ async function main() {
     const finalRefunded = await prisma.order.findUniqueOrThrow({ where: { id: refundableOrder }, select: { status: true, paymentStatus: true } });
     assert.deepEqual(finalRefunded, { status: 'RETURNED', paymentStatus: 'REFUNDED' });
 
-    console.log('Order integration tests passed: multi-seller checkout, duplicate-line aggregation, idempotent replay, stock reservation, seller audit, ownership, transitions, single inventory restoration, and payment/refund invariants.');
+    console.log('Order integration tests passed: multi-seller checkout, persistent seller/customer notifications, read state, duplicate-line aggregation, idempotent replay, stock reservation, seller audit, ownership, transitions, single inventory restoration, and payment/refund invariants.');
   } finally {
     server.kill('SIGTERM');
     if (orderIds.length) await prisma.order.deleteMany({ where: { id: { in: orderIds } } });
