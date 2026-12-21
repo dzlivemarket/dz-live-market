@@ -83,8 +83,8 @@ export default function SellerOrdersPage() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const load = useCallback(async (showLoading = true) => {
+    if (showLoading) setLoading(true);
     setError('');
     try {
       const params = new URLSearchParams({ page: String(page) });
@@ -99,11 +99,15 @@ export default function SellerOrdersPage() {
     } catch {
       setError(t.error);
     } finally {
-      setLoading(false);
+      if (showLoading) setLoading(false);
     }
   }, [page, filter, query, t.error]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    void load();
+    const timer = window.setInterval(() => { void load(false); }, 20000);
+    return () => window.clearInterval(timer);
+  }, [load]);
 
   async function changeStatus(order: Order, status: 'CONFIRMED' | 'PROCESSING' | 'SHIPPED') {
     setBusyId(order.id);
