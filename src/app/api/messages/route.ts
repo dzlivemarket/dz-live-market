@@ -98,6 +98,16 @@ export async function POST(request: Request) {
         conversationId = created.id;
       }
 
+      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${conversationId}), hashtext(${user.id}))`;
+      const recentCount = await tx.directMessage.count({
+        where: {
+          conversationId,
+          senderId: user.id,
+          createdAt: { gte: new Date(Date.now() - 10_000) },
+        },
+      });
+      if (recentCount >= 10) throw new Error('MESSAGE_RATE_LIMITED');
+
       const message = await tx.directMessage.create({
         data: { conversationId, senderId: user.id, body: parsed.data.body },
         select: { id: true, body: true, createdAt: true },
@@ -127,6 +137,9 @@ export async function POST(request: Request) {
       status: 201, headers: { 'Cache-Control': 'private, no-store' },
     });
   } catch (error) {
+    if (error instanceof Error && error.message === 'MESSAGE_RATE_LIMITED') {
+      return NextResponse.json({ error: 'MESSAGE_RATE_LIMITED' }, { status: 429 });
+    }
     if (error instanceof Error && error.message === 'CONVERSATION_PARTICIPANTS_MISMATCH') {
       return NextResponse.json({ error: 'CONVERSATION_UNAVAILABLE' }, { status: 409 });
     }
