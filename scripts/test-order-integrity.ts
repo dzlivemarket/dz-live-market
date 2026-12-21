@@ -140,6 +140,23 @@ async function main() {
     const checkoutPayload = await checkoutResponse.json() as { orders: Array<{ id: string; sellerId?: string }>; count: number };
     assert.equal(checkoutPayload.count, 2, 'Checkout should create one order per seller.');
     orderIds.push(...checkoutPayload.orders.map(order => order.id));
+    const checkoutOrders = await prisma.order.findMany({
+      where: { id: { in: checkoutPayload.orders.map(order => order.id) } },
+      select: { sellerId: true, items: { select: { productId: true, quantity: true } } },
+    });
+    assert.equal(checkoutOrders.length, 2);
+    assert.ok(checkoutOrders.some(order =>
+      order.sellerId === sellerUser.seller!.id &&
+      order.items.length === 1 &&
+      order.items[0].productId === checkoutProduct.id &&
+      order.items[0].quantity === 2
+    ), 'Duplicate lines for one seller product must be aggregated.');
+    assert.ok(checkoutOrders.some(order =>
+      order.sellerId === otherSellerUser.seller!.id &&
+      order.items.length === 1 &&
+      order.items[0].productId === otherProduct.id &&
+      order.items[0].quantity === 2
+    ), 'Products from another seller must be placed in a separate order.');
     assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: checkoutProduct.id }, select: { stock: true } }).then(row => row.stock), 3);
     assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: otherProduct.id }, select: { stock: true } }).then(row => row.stock), 8);
 
