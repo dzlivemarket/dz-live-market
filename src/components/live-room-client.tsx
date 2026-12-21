@@ -273,9 +273,12 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
   }, [streamId]);
 
   const enableSound = useCallback(async () => {
+    const room = roomRef.current;
+    if (!room) return;
     audioEnabledRef.current = true;
     const audioElements = videoRef.current?.querySelectorAll('audio') ?? [];
     try {
+      await room.startAudio();
       await Promise.all(Array.from(audioElements).map(async element => {
         element.muted = false;
         await element.play();
@@ -306,6 +309,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
             if (element instanceof HTMLVideoElement) {
               element.autoplay = true;
               element.playsInline = true;
+              element.muted = true;
               element.className = 'h-full w-full object-contain';
             }
             videoRef.current?.appendChild(element);
