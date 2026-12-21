@@ -9,6 +9,7 @@
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "typecheck": "tsc --noEmit",
+    "test:auth-rate-limit": "tsx scripts/test-auth-rate-limit.ts",
     "db:validate": "prisma validate",
     "db:seed": "prisma db seed",
     "admin:bootstrap": "tsx scripts/bootstrap-admin.ts"
