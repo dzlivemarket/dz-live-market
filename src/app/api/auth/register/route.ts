@@ -22,7 +22,7 @@ export async function POST(request: Request) {
 
     assertAuthConfiguration();
     const { fullName, email, password, preferredLocale } = parsed.data;
-    const rateLimit = await consumeAuthAttempt(email);
+    const rateLimit = await consumeAuthAttempt(email, request);
     if (rateLimit.limited) {
       return NextResponse.json(
         { error: 'TOO_MANY_ATTEMPTS' },
