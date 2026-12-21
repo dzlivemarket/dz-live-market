@@ -25,7 +25,7 @@ L'inscription publique crée exclusivement un compte `CUSTOMER`. La promotion in
 - Prisma ORM 7.6 et PostgreSQL.
 - Prisma CLI configuré dans `prisma.config.ts`; le client est généré dans `src/generated/prisma`.
 - Connexion PostgreSQL via `@prisma/adapter-pg`.
-- Authentification par JWT signé avec `jose`, conservé dans un cookie `httpOnly`, `sameSite=lax`, et `secure` en production. Les mots de passe sont hachés avec bcrypt.
+- Authentification par JWT signé avec `jose`, conservé dans un cookie `httpOnly`, `sameSite=lax`, et `secure` en production. Chaque jeton porte un identifiant `jti` associé à une session PostgreSQL ; chaque requête vérifie que la session existe, n'est pas révoquée et n'a pas expiré. La déconnexion révoque la session côté serveur, y compris pour les copies du cookie. Les sessions expirées et anciennes sessions révoquées sont purgées par le worker de maintenance. Les mots de passe sont hachés avec bcrypt.
 - Validation des entrées API avec Zod.
 - Live vidéo et transport temps réel via LiveKit ; les secrets LiveKit restent côté serveur.
 
