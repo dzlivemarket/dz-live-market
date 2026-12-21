@@ -82,3 +82,5 @@ jobs:
         run: npm run test:livekit-token-permissions
       - name: Test live chat security and moderation
         run: npm run test:live-chat
+      - name: Test live stream product pin limits
+        run: npm run test:live-stream-products
