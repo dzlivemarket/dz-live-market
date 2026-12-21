@@ -17,10 +17,11 @@ async function main() {
 
     const target = await tx.user.findUnique({
       where: { email },
-      select: { id: true, email: true, role: true, isActive: true },
+      select: { id: true, email: true, role: true, isActive: true, emailVerifiedAt: true },
     });
     if (!target) throw new Error('Account not found. Register the account first.');
     if (!target.isActive) throw new Error('The target account is disabled.');
+    if (!target.emailVerifiedAt) throw new Error('Verify the target account email before administrator bootstrap.');
     if (target.role !== 'CUSTOMER') {
       throw new Error('Only an active CUSTOMER account can be promoted by initial bootstrap.');
     }
