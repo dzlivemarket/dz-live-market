@@ -59,6 +59,16 @@ export async function POST(request: Request, context: Context) {
   const result = await prisma.$transaction(async tx => {
     await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${streamId}), hashtext(${user.id}))`;
 
+    const activeStream = await tx.liveStream.findFirst({
+      where: {
+        id: streamId,
+        status: 'LIVE',
+        seller: { status: 'APPROVED', user: { isActive: true } },
+      },
+      select: { id: true },
+    });
+    if (!activeStream) return { ended: true as const };
+
     const since = new Date(Date.now() - 10_000);
     const recentCount = await tx.chatMessage.count({
       where: { streamId, userId: user.id, createdAt: { gte: since } },
@@ -70,8 +80,19 @@ export async function POST(request: Request, context: Context) {
       select: { id: true, body: true, createdAt: true },
     });
     return { limited: false as const, message };
+  }, { isolationLevel: 'Serializable' }).catch(error => {
+    if (error && typeof error === 'object' && 'code' in error && error.code === 'P2034') {
+      return { conflict: true as const };
+    }
+    throw error;
   });
 
+  if ('ended' in result && result.ended) {
+    return NextResponse.json({ error: 'LIVE_STREAM_NOT_FOUND' }, { status: 404 });
+  }
+  if ('conflict' in result && result.conflict) {
+    return NextResponse.json({ error: 'CHAT_SEND_CONFLICT_RETRY' }, { status: 409 });
+  }
   if (result.limited) {
     return NextResponse.json({ error: 'CHAT_RATE_LIMITED' }, { status: 429 });
   }
