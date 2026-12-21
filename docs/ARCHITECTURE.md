@@ -1,12 +1,67 @@
-# Architecture & règles métier
+# Architecture & règles métier — DZ LIVE MARKET
 
-## Marché
-- Pays unique : Algérie (`DZ`).
-- Devise persistée : DZD uniquement. Aucun montant utilisateur ne doit être accepté comme devise arbitraire.
-- Langue initiale : français (`fr`), arabe (`ar`) disponible.
-- Fuseau métier : `Africa/Algiers`.
-- Référentiel territorial : 69 wilayas et communes, à importer depuis un jeu de données administratif vérifié et daté. Ne pas fabriquer les communes manuantes.
+## Périmètre produit
 
-## Rèles
-- `CUSTOMER`: achats, avis, suivi des vendeurs.
-- `SELLER`: boutique, catalogue, stocks, commandes de sa boutique et création de lives aps
+- Marché réservé à l'Algérie (`DZ`).
+- Devise unique : DZD. Les prix et frais sont stockés en montants décimaux, et le serveur recalcule les totaux.
+- Langues : français (`fr`) et arabe (`ar`). La langue initiale est le français.
+- Fuseau horaire métier : `Africa/Algiers`.
+- Référentiel territorial livré : 69 wilayas et 1 541 communes. Les codes territoriaux doivent rester cohérents entre vendeurs, adresses et tarifs de livraison.
+- Un panier peut contenir des articles de plusieurs vendeurs ; le checkout crée une commande distincte par vendeur.
+- Le paiement actuellement modélisé est le paiement à la livraison (`CASH_ON_DELIVERY`). Ce choix technique ne remplace pas la validation des politiques commerciales et logistiques.
+
+## Rôles et autorisations
+
+- `CUSTOMER` : gérer ses adresses, acheter, consulter ses commandes, publier des avis et suivre des vendeurs.
+- `SELLER` : gérer sa boutique, ses produits et ses stocks, créer des directs et traiter uniquement les commandes qui lui appartiennent. Les actions commerciales sont conditionnées à l'approbation du vendeur.
+- `MODERATOR` : examiner les signalements de chat et modérer les messages.
+- `ADMIN` : gérer les utilisateurs, vendeurs, produits, catégories, commandes, paramètres et tarifs de livraison.
+
+L'inscription publique crée exclusivement un compte `CUSTOMER`. La promotion initiale en administrateur se fait via le script CLI protégé `npm run admin:bootstrap`, jamais par une route publique.
+
+## Architecture technique
+
+- Next.js App Router, React 19 et TypeScript.
+- Prisma ORM 7.6 et PostgreSQL.
+- Prisma CLI configuré dans `prisma.config.ts`; le client est généré dans `src/generated/prisma`.
+- Connexion PostgreSQL via `@prisma/adapter-pg`.
+- Authentification par JWT signé avec `jose`, conservé dans un cookie `httpOnly`, `sameSite=lax`, et `secure` en production. Les mots de passe sont hachés avec bcrypt.
+- Validation des entrées API avec Zod.
+- Live vidéo et transport temps réel via LiveKit ; les secrets LiveKit restent côté serveur.
+
+## Règles de commande et de stock
+
+1. Le serveur vérifie l'identité du client, la propriété de l'adresse et l'état actif des vendeurs et produits.
+2. Le serveur relit les prix et stocks depuis PostgreSQL ; les montants envoyés par le navigateur ne sont pas des sources de vérité.
+3. Le serveur calcule les sous-totaux, frais de livraison et totaux en DZD.
+4. Le checkout utilise une transaction PostgreSQL avec isolation sérialisable, réserve le stock et crée une commande par vendeur.
+5. L'en-tête `Idempotency-Key` protège les nouvelles tentatives contre la duplication ; une même clé ne peut pas être réutilisée avec un contenu différent.
+6. Les transitions de statut sont contrôlées côté serveur. Les opérations administratives d'annulation/restauration de stock doivent rester transactionnelles.
+
+## Directs et chat
+
+- Seuls les vendeurs approuvés peuvent créer et gérer leurs directs.
+- Les jetons LiveKit sont générés côté serveur avec une durée limitée ; les droits de publication sont réservés au propriétaire du direct.
+- Les messages sont persistés dans PostgreSQL et l'API applique une limite d'envoi par utilisateur et par direct.
+- Les signalements sont uniques par message et reporter ; la modération permet l'examen, le masquage et la clôture.
+- Le webhook LiveKit doit être configuré sur `/api/webhooks/livekit` avec la signature vérifiée côté serveur.
+
+## Données et déploiement
+
+- Les données de production ne sont pas incluses dans le dépôt.
+- Le schéma est actuellement synchronisé avec `prisma db push`. Aucun historique de migrations Prisma n'est encore livré ; une stratégie de migrations versionnées et une procédure de sauvegarde/restauration sont requises avant production.
+- La configuration de production doit fournir au minimum `DATABASE_URL` et un `SESSION_SECRET` aléatoire d'au moins 32 caractères. Les variables LiveKit sont requises pour valider le média réel.
+- Ne jamais committer les secrets, jetons, mots de passe ou fichiers `.env`.
+
+## Travaux requis avant ouverture publique
+
+- Ajouter la vérification d'adresse e-mail et la récupération/réinitialisation du mot de passe.
+- Mettre en place une limitation de débit générale et distribuée pour l'authentification, les formulaires et les routes sensibles (la limite actuelle du chat est spécifique au chat).
+- Ajouter une journalisation d'audit pour les opérations administratives et les changements sensibles.
+- Intégrer un stockage objet pour les images, avec validation réelle du contenu, des tailles et des types de fichiers ; les images produit sont actuellement référencées par URL.
+- Définir et tester les règles de retour, remboursement, livraison et remise en stock.
+- Ajouter des tests unitaires, d'intégration API et end-to-end, puis exécuter des parcours complets sur une base dédiée.
+- Configurer et tester un environnement LiveKit réel, les webhooks, la base de production, les sauvegardes, la supervision et l'hébergement adapté à une activité commerciale.
+- Effectuer une revue de sécurité et de confidentialité avant toute ouverture au public.
+
+Un build CI réussi confirme la compilation et les contrôles automatisés configurés ; il ne prouve pas à lui seul que les intégrations externes, les opérations métier réelles ou la production sont prêtes.
