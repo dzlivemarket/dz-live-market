@@ -48,18 +48,18 @@ async function main() {
   const location = await prisma.wilaya.findFirst({ select: { code: true, municipalities: { take: 1, select: { code: true } } } });
   assert.ok(location?.municipalities[0], 'Geography seed is required');
   const municipalityCode = location.municipalities[0].code;
-  const customer = await prisma.user.create({ data: { email: emails.customer, fullName: 'CI Order Customer', passwordHash }, select: { id: true } });
+  const customer = await prisma.user.create({ data: { email: emails.customer, fullName: 'CI Order Customer', passwordHash, emailVerifiedAt: new Date() }, select: { id: true } });
   const sellerUser = await prisma.user.create({
-    data: { email: emails.seller, fullName: 'CI Order Seller', passwordHash, role: 'SELLER', seller: { create: {
+    data: { email: emails.seller, fullName: 'CI Order Seller', passwordHash, emailVerifiedAt: new Date(), role: 'SELLER', seller: { create: {
       shopNameFr: 'CI Order Shop', wilayaCode: location.code, municipalityCode, status: 'APPROVED',
     } } }, select: { id: true, seller: { select: { id: true } } },
   });
   const otherSellerUser = await prisma.user.create({
-    data: { email: emails.otherSeller, fullName: 'CI Other Order Seller', passwordHash, role: 'SELLER', seller: { create: {
+    data: { email: emails.otherSeller, fullName: 'CI Other Order Seller', passwordHash, emailVerifiedAt: new Date(), role: 'SELLER', seller: { create: {
       shopNameFr: 'CI Other Order Shop', wilayaCode: location.code, municipalityCode, status: 'APPROVED',
     } } }, select: { id: true, seller: { select: { id: true } } },
   });
-  const admin = await prisma.user.create({ data: { email: emails.admin, fullName: 'CI Order Admin', passwordHash, role: 'ADMIN' }, select: { id: true } });
+  const admin = await prisma.user.create({ data: { email: emails.admin, fullName: 'CI Order Admin', passwordHash, emailVerifiedAt: new Date(), role: 'ADMIN' }, select: { id: true } });
   const address = await prisma.address.create({ data: {
     userId: customer.id, fullName: 'CI Customer', phone: '0550000000', street: 'CI Test Street', municipalityCode,
   }, select: { id: true } });
