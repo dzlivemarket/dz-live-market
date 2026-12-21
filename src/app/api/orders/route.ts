@@ -83,7 +83,7 @@ export async function POST(request: Request) {
         },
         select: {
           id: true, sellerId: true, nameFr: true, priceDzd: true, stock: true,
-          seller: { select: { id: true, status: true } },
+          seller: { select: { id: true, userId: true, status: true } },
         },
       });
       if (products.length !== productIds.length) throw new Error('PRODUCT_UNAVAILABLE');
@@ -138,6 +138,19 @@ export async function POST(request: Request) {
             items: { create: orderItems },
           },
           select: { id: true, orderNumber: true, status: true, subtotalDzd: true, deliveryDzd: true, totalDzd: true },
+        });
+        await tx.notification.createMany({
+          data: [{
+            userId: sellerProducts[0].seller.userId,
+            type: 'NEW_ORDER',
+            titleFr: 'Nouvelle commande reçue',
+            titleAr: 'طلب جديد',
+            bodyFr: `La commande ${order.orderNumber} attend votre confirmation.`,
+            bodyAr: `الطلب ${order.orderNumber} ينتظر تأكيدك.`,
+            href: '/seller/orders',
+            dedupeKey: `new-order:${order.id}`,
+          }],
+          skipDuplicates: true,
         });
         orders.push({
           ...order,
