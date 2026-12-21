@@ -76,7 +76,13 @@ export async function POST(request: Request, context: Context) {
 
   // Serialize sends from the same user in the same stream so concurrent requests
   // cannot all pass the count check before any of them inserts a message.
-  const result = await prisma.$transaction(async tx => {
+  type ChatSendResult =
+    | { kind: 'ended' }
+    | { kind: 'limited' }
+    | { kind: 'created'; message: { id: string; body: string; createdAt: Date } }
+    | { kind: 'conflict' };
+
+  const result: ChatSendResult = await prisma.$transaction(async tx => {
     await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${streamId}), hashtext(${user.id}))`;
 
     const activeStream = await tx.liveStream.findFirst({
@@ -87,34 +93,38 @@ export async function POST(request: Request, context: Context) {
       },
       select: { id: true },
     });
-    if (!activeStream) return { ended: true as const };
+    if (!activeStream) return { kind: 'ended' as const };
 
     const since = new Date(Date.now() - 10_000);
     const recentCount = await tx.chatMessage.count({
       where: { streamId, userId: user.id, createdAt: { gte: since } },
     });
-    if (recentCount >= 6) return { limited: true as const };
+    if (recentCount >= 6) return { kind: 'limited' as const };
 
     const message = await tx.chatMessage.create({
       data: { streamId, userId: user.id, body: parsed.data.body },
       select: { id: true, body: true, createdAt: true },
     });
-    return { limited: false as const, message };
+    return { kind: 'created' as const, message };
   }, { isolationLevel: 'Serializable' }).catch(error => {
     if (error && typeof error === 'object' && 'code' in error && error.code === 'P2034') {
-      return { conflict: true as const };
+      return { kind: 'conflict' as const };
     }
     throw error;
   });
 
-  if ('ended' in result && result.ended) {
+  if (result.kind === 'ended') {
     return NextResponse.json({ error: 'LIVE_STREAM_NOT_FOUND' }, { status: 404 });
   }
-  if ('conflict' in result && result.conflict) {
+  if (result.kind === 'conflict') {
     return NextResponse.json({ error: 'CHAT_SEND_CONFLICT_RETRY' }, { status: 409 });
   }
-  if (result.limited) {
+  if (result.kind === 'limited') {
     return NextResponse.json({ error: 'CHAT_RATE_LIMITED' }, { status: 429 });
+  }
+
+  if (result.kind !== 'created') {
+    return NextResponse.json({ error: 'CHAT_SEND_FAILED' }, { status: 500 });
   }
 
   const responseMessage = {
