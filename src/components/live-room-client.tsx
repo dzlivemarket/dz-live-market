@@ -15,6 +15,7 @@ type Props = {
 export default function LiveRoomClient({ streamId, hostMode = false, locale = 'fr', moderationMode = false }: Props) {
   const videoRef = useRef<HTMLDivElement>(null);
   const roomRef = useRef<Room | null>(null);
+  const audioEnabledRef = useRef(false);
   const [connection, setConnection] = useState<'connecting' | 'connected' | 'reconnecting' | 'error'>('connecting');
   const [connectionAttempt, setConnectionAttempt] = useState(0);
   const [error, setError] = useState('');
@@ -44,6 +45,9 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
     cameraPermission: ar ? 'لم نتمكن من تشغيل الكاميرا. تحقق من الإذن أو اتصال الجهاز.' : 'Caméra inaccessible. Vérifiez les autorisations ou la connexion du périphérique.',
     microphonePermission: ar ? 'لم نتمكن من تشغيل الميكروفون. تحقق من الإذن أو اتصال الجهاز.' : 'Microphone inaccessible. Vérifiez les autorisations ou la connexion du périphérique.',
     deviceUnavailable: ar ? 'الجهاز غير متاح حالياً. تحقق من توصيله وعدم استخدامه من تطبيق آخر.' : 'Périphérique indisponible. Vérifiez sa connexion et qu’aucune autre application ne l’utilise.',
+    enableSound: ar ? 'تشغيل صوت البث' : 'Activer le son',
+    soundEnabled: ar ? 'الصوت مفعّل' : 'Son activé',
+    soundError: ar ? 'تعذر تشغيل الصوت. اضغط مرة أخرى للسماح بتشغيله.' : 'Impossible de démarrer le son. Appuyez à nouveau pour autoriser la lecture.',
   };
 
   useEffect(() => {
@@ -70,9 +74,13 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
           if (element instanceof HTMLVideoElement) {
             element.autoplay = true;
             element.playsInline = true;
+            element.muted = hostMode;
             element.className = 'h-full w-full object-contain';
           } else {
             element.autoplay = true;
+            if (element instanceof HTMLAudioElement) {
+              element.muted = !audioEnabledRef.current;
+            }
           }
           videoRef.current?.appendChild(element);
         };
@@ -209,7 +217,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
   const sendMessage = useCallback(async () => {
     const room = roomRef.current;
     const text = message.trim();
-    if (!room || !text || sending) return;
+    if (!room || connection !== 'connected' || !text || sending) return;
     setSending(true);
     try {
       const response = await fetch(`/api/streams/${encodeURIComponent(streamId)}/messages`, {
@@ -233,7 +241,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
     } finally {
       setSending(false);
     }
-  }, [message, sending, streamId]);
+  }, [message, sending, streamId, connection]);
 
   const reportMessage = useCallback(async (messageId: string) => {
     try {
@@ -263,6 +271,22 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
     }
   }, [streamId]);
 
+  const enableSound = useCallback(async () => {
+    audioEnabledRef.current = true;
+    const audioElements = videoRef.current?.querySelectorAll('audio') ?? [];
+    try {
+      await Promise.all(Array.from(audioElements).map(async element => {
+        element.muted = false;
+        await element.play();
+      }));
+      setError('');
+    } catch {
+      audioEnabledRef.current = false;
+      audioElements.forEach(element => { element.muted = true; });
+      setError(copy.soundError);
+    }
+  }, [copy.soundError]);
+
   const toggleCamera = useCallback(async () => {
     const room = roomRef.current;
     if (!room || !hostMode || connection !== 'connected') return;
@@ -274,6 +298,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
       if (next) {
         room.localParticipant.videoTrackPublications.forEach(publication => {
           if (publication.track) {
+            publication.track.detach().forEach(existing => existing.remove());
             const element = publication.track.attach();
             if (element instanceof HTMLVideoElement) {
               element.autoplay = true;
@@ -343,6 +368,11 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
             <span className={connection === 'connected' ? 'h-2.5 w-2.5 rounded-full bg-red-500' : 'h-2.5 w-2.5 rounded-full bg-amber-500'} />
             <span>{connection === 'connected' ? (hostMode ? copy.host : copy.viewer) : connection === 'reconnecting' ? copy.reconnecting : copy.connecting}</span>
           </div>
+          {!hostMode && (
+            <button type="button" onClick={() => void enableSound()} className="rounded-lg border px-3 py-2 text-sm">
+              {copy.enableSound}
+            </button>
+          )}
           {hostMode && (
             <div className="flex gap-2">
               <button type="button" disabled={connection !== 'connected'} onClick={() => void toggleCamera()} className="rounded-lg border px-3 py-2 text-sm disabled:opacity-50">
