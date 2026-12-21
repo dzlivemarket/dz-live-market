@@ -17,7 +17,8 @@
     "test:role-permissions": "tsx scripts/test-role-permissions.ts",
     "test:order-integrity": "tsx scripts/test-order-integrity.ts",
     "test:livekit-maintenance": "tsx scripts/test-livekit-maintenance.ts",
-    "test:product-image-storage": "tsx scripts/test-product-image-storage.ts"
+    "test:product-image-storage": "tsx scripts/test-product-image-storage.ts",
+    "test:livekit-token-permissions": "tsx scripts/test-livekit-token-permissions.ts"
   },
   "dependencies": {
     "@prisma/client": "^7.6.0",
