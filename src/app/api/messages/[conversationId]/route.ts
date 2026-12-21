@@ -19,6 +19,7 @@ async function getParticipant(conversationId: string, userId: string) {
     select: {
       id: true,
       customerId: true,
+      order: { select: { orderNumber: true } },
       seller: { select: { userId: true, status: true, user: { select: { isActive: true } } } },
     },
   });
@@ -84,6 +85,22 @@ export async function POST(request: Request, context: Context) {
     await tx.directConversation.update({
       where: { id: conversationId },
       data: { lastMessageAt: message.createdAt },
+    });
+    const recipientId = participant.customerId === user.id
+      ? participant.seller.userId
+      : participant.customerId;
+    await tx.notification.createMany({
+      data: [{
+        userId: recipientId,
+        type: 'DIRECT_MESSAGE',
+        titleFr: 'Nouveau message privé',
+        titleAr: 'رسالة خاصة جديدة',
+        bodyFr: `Nouveau message concernant la commande ${participant.order.orderNumber}.`,
+        bodyAr: `لديك رسالة جديدة بخصوص الطلب ${participant.order.orderNumber}.`,
+        href: `/messages?conversationId=${conversationId}`,
+        dedupeKey: `direct-message:${message.id}`,
+      }],
+      skipDuplicates: true,
     });
     return { kind: 'created' as const, message };
   }, { isolationLevel: 'Serializable' }).catch(error => {
