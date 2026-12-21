@@ -52,5 +52,5 @@ export async function GET() {
         priceDzd: item.product.priceDzd.toString(),
       })),
     })),
-  }, { headers: { 'Cache-Control': 'public, s-maxage=10, stale-while-revalidate=30' } });
+  }, { headers: { 'Cache-Control': 'no-store, max-age=0', 'Pragma': 'no-cache' } });
 }
