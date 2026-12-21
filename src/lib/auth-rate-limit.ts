@@ -31,7 +31,7 @@ export async function consumeAuthAttempt(email: string) {
         "blockedUntil" = CASE
           WHEN "AuthRateLimit"."windowStartedAt" <= ${windowStart} THEN NULL
           WHEN "AuthRateLimit"."blockedUntil" > ${now} THEN "AuthRateLimit"."blockedUntil"
-          WHEN "AuthRateLimit"."requestCount" + 1 >= ${MAX_ATTEMPTS} THEN "AuthRateLimit"."windowStartedAt" + INTERVAL '15 minutes'
+          WHEN "AuthRateLimit"."requestCount" + 1 > ${MAX_ATTEMPTS} THEN "AuthRateLimit"."windowStartedAt" + INTERVAL '15 minutes'
           ELSE "AuthRateLimit"."blockedUntil"
         END,
         "updatedAt" = ${now}
