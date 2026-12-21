@@ -118,7 +118,15 @@ export async function POST(request: Request) {
         data: { viewerCount },
       });
     } catch {
-      return NextResponse.json({ error: 'PRESENCE_SYNC_RETRY' }, { status: 503 });
+      // Release only our own lease so the provider's next delivery can retry promptly.
+      await prisma.liveKitWebhookEvent.updateMany({
+        where: { eventId: event.id, processedAt: null, processingToken },
+        data: { processingStartedAt: null, processingToken: null },
+      });
+      return NextResponse.json({ error: 'PRESENCE_SYNC_RETRY' }, {
+        status: 503,
+        headers: { 'Retry-After': '10', 'Cache-Control': 'no-store' },
+      });
     }
   }
 
