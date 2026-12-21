@@ -3,6 +3,7 @@ import { hash } from 'bcryptjs';
 import { prisma } from '@/lib/prisma';
 import { assertAuthConfiguration, createSession } from '@/lib/auth';
 import { registerSchema } from '@/lib/auth-validation';
+import { consumeAuthAttempt } from '@/lib/auth-rate-limit';
 
 export const runtime = 'nodejs';
 
@@ -19,6 +20,13 @@ export async function POST(request: Request) {
 
     assertAuthConfiguration();
     const { fullName, email, password, preferredLocale } = parsed.data;
+    const rateLimit = await consumeAuthAttempt(email);
+    if (rateLimit.limited) {
+      return NextResponse.json(
+        { error: 'TOO_MANY_ATTEMPTS' },
+        { status: 429, headers: { 'Retry-After': String(rateLimit.retryAfterSeconds), 'Cache-Control': 'no-store' } },
+      );
+    }
     const existing = await prisma.user.findUnique({ where: { email }, select: { id: true } });
     if (existing) {
       return NextResponse.json({ error: 'ACCOUNT_ALREADY_EXISTS' }, { status: 409 });
