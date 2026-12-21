@@ -16,7 +16,8 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
   const videoRef = useRef<HTMLDivElement>(null);
   const roomRef = useRef<Room | null>(null);
   const audioEnabledRef = useRef(false);
-  const [connection, setConnection] = useState<'connecting' | 'connected' | 'reconnecting' | 'error'>('connecting');
+  const streamEndedRef = useRef(false);
+  const [connection, setConnection] = useState<'connecting' | 'connected' | 'reconnecting' | 'error' | 'ended'>('connecting');
   const [connectionAttempt, setConnectionAttempt] = useState(0);
   const [error, setError] = useState('');
   const [messages, setMessages] = useState<ChatItem[]>([]);
@@ -49,6 +50,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
     enableSound: ar ? 'تشغيل صوت البث' : 'Activer le son',
     soundEnabled: ar ? 'الصوت مفعّل' : 'Son activé',
     soundError: ar ? 'تعذر تشغيل الصوت. اضغط مرة أخرى للسماح بتشغيله.' : 'Impossible de démarrer le son. Appuyez à nouveau pour autoriser la lecture.',
+    ended: ar ? 'انتهى هذا البث المباشر.' : 'Ce direct est terminé.',
   };
 
   useEffect(() => {
@@ -56,6 +58,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
     let currentRoom: Room | null = null;
 
     async function connect() {
+      streamEndedRef.current = false;
       try {
         const response = await fetch(`/api/streams/${encodeURIComponent(streamId)}/token`, {
           method: 'POST',
@@ -116,9 +119,14 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
             });
           });
           videoRef.current?.querySelectorAll('video, audio').forEach(element => element.remove());
-          setConnection('error');
           setCameraOn(false);
           setMicOn(false);
+          if (streamEndedRef.current) {
+            setConnection('ended');
+            setError('');
+            return;
+          }
+          setConnection('error');
           setError(reason ? String(reason) : 'LIVE_CONNECTION_DISCONNECTED');
         });
         currentRoom.on(RoomEvent.DataReceived, (data, participant) => {
@@ -201,6 +209,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
   }, [streamId, hostMode, connectionAttempt]);
 
   useEffect(() => {
+    if (connection === 'ended') return;
     let active = true;
     const loadHistory = async () => {
       try {
@@ -213,7 +222,40 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
     void loadHistory();
     const interval = window.setInterval(() => { void loadHistory(); }, 7000);
     return () => { active = false; window.clearInterval(interval); };
-  }, [streamId]);
+  }, [streamId, connection]);
+
+  useEffect(() => {
+    if (connection === 'ended') return;
+    let active = true;
+    const checkStreamStatus = async () => {
+      try {
+        const response = await fetch(`/api/streams/${encodeURIComponent(streamId)}/status`, {
+          cache: 'no-store',
+          credentials: 'same-origin',
+        });
+        if (response.status === 404) {
+          if (!active) return;
+          streamEndedRef.current = true;
+          setConnection('ended');
+          setError('');
+          await roomRef.current?.disconnect();
+          return;
+        }
+        if (!response.ok) return;
+        const payload = await response.json();
+        if (!active || payload.status === 'LIVE') return;
+        streamEndedRef.current = true;
+        setConnection('ended');
+        setError('');
+        await roomRef.current?.disconnect();
+      } catch {
+        // A temporary status-check failure must not interrupt a healthy live session.
+      }
+    };
+    void checkStreamStatus();
+    const interval = window.setInterval(() => { void checkStreamStatus(); }, 5000);
+    return () => { active = false; window.clearInterval(interval); };
+  }, [streamId, connection]);
 
   const sendMessage = useCallback(async () => {
     const room = roomRef.current;
@@ -355,8 +397,8 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
           <div ref={videoRef} className="absolute inset-0 flex items-center justify-center [&_video]:h-full [&_video]:w-full [&_video]:object-contain" />
           {connection !== 'connected' && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950/90 p-6 text-center text-white">
-              {connection !== 'error' && <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/30 border-t-white" />}
-              <p>{connection === 'connecting' ? copy.connecting : connection === 'reconnecting' ? copy.reconnecting : copy.failed}</p>
+              {connection !== 'error' && connection !== 'ended' && <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/30 border-t-white" />}
+              <p>{connection === 'connecting' ? copy.connecting : connection === 'reconnecting' ? copy.reconnecting : connection === 'ended' ? copy.ended : copy.failed}</p>
               {error && <p className="text-xs text-slate-400">{error}</p>}
               {connection === 'error' && (
                 <button type="button" onClick={() => {
@@ -373,7 +415,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-sm">
             <span className={connection === 'connected' ? 'h-2.5 w-2.5 rounded-full bg-red-500' : 'h-2.5 w-2.5 rounded-full bg-amber-500'} />
-            <span>{connection === 'connected' ? (hostMode ? copy.host : copy.viewer) : connection === 'reconnecting' ? copy.reconnecting : copy.connecting}</span>
+            <span>{connection === 'connected' ? (hostMode ? copy.host : copy.viewer) : connection === 'reconnecting' ? copy.reconnecting : connection === 'ended' ? copy.ended : copy.connecting}</span>
           </div>
           {!hostMode && (
             <button type="button" onClick={() => void enableSound()} className="rounded-lg border px-3 py-2 text-sm">
