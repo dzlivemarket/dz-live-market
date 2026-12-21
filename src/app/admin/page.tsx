@@ -110,6 +110,7 @@ export default function AdminDashboardPage() {
             <a href="/admin/orders" style={{ ...buttonStyle, textDecoration: 'none' }}>{locale === 'fr' ? 'Commandes' : 'الطلبات'}</a>
             <a href="/admin/delivery" style={{ ...buttonStyle, textDecoration: 'none' }}>{locale === 'fr' ? 'Livraison' : 'التوصيل'}</a>
             <a href="/admin/chat-reports" style={{ ...buttonStyle, textDecoration: 'none' }}>{locale === 'fr' ? 'Modération du chat' : 'مراقبة الدردشة'}</a>
+            <a href="/admin/audit-logs" style={{ ...buttonStyle, textDecoration: 'none' }}>{locale === 'fr' ? 'Journal d’audit' : 'سجل التدقيق'}</a>
             <a href="/" style={{ ...buttonStyle, textDecoration: 'none' }}>{t.market}</a>
           </div>
         </header>
