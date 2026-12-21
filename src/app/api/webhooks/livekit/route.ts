@@ -52,7 +52,21 @@ export async function POST(request: Request) {
     data: { processingStartedAt: now, processingToken },
   });
   if (claim.count === 0) {
-    return NextResponse.json({ received: true, duplicate: true, processing: true });
+    const receipt = await prisma.liveKitWebhookEvent.findUnique({
+      where: { eventId: event.id },
+      select: { processedAt: true },
+    });
+    if (receipt?.processedAt) {
+      return NextResponse.json({ received: true, duplicate: true }, {
+        headers: { 'Cache-Control': 'no-store' },
+      });
+    }
+    // A 5xx response asks LiveKit to retry. Returning 2xx here could permanently
+    // lose an event if the worker holding the lease crashed before processing it.
+    return NextResponse.json({ error: 'WEBHOOK_PROCESSING_RETRY' }, {
+      status: 503,
+      headers: { 'Retry-After': '30', 'Cache-Control': 'no-store' },
+    });
   }
 
   const markProcessed = async () => {
@@ -66,7 +80,13 @@ export async function POST(request: Request) {
   const roomName = event.room?.name;
   if (!roomName) {
     const marked = await markProcessed();
-    return NextResponse.json(marked ? { received: true, ignored: true } : { received: true, duplicate: true });
+    if (!marked) {
+      return NextResponse.json({ error: 'WEBHOOK_PROCESSING_RETRY' }, {
+        status: 503,
+        headers: { 'Retry-After': '30', 'Cache-Control': 'no-store' },
+      });
+    }
+    return NextResponse.json({ received: true, ignored: true });
   }
 
   const stream = await prisma.liveStream.findFirst({
@@ -74,7 +94,13 @@ export async function POST(request: Request) {
     select: { id: true },
   });
   if (!stream) {
-    await markProcessed();
+    const marked = await markProcessed();
+    if (!marked) {
+      return NextResponse.json({ error: 'WEBHOOK_PROCESSING_RETRY' }, {
+        status: 503,
+        headers: { 'Retry-After': '30', 'Cache-Control': 'no-store' },
+      });
+    }
     return NextResponse.json({ received: true, ignored: true });
   }
 
@@ -97,5 +123,11 @@ export async function POST(request: Request) {
   }
 
   const marked = await markProcessed();
-  return NextResponse.json(marked ? { received: true } : { received: true, duplicate: true });
+  if (!marked) {
+    return NextResponse.json({ error: 'WEBHOOK_PROCESSING_RETRY' }, {
+      status: 503,
+      headers: { 'Retry-After': '30', 'Cache-Control': 'no-store' },
+    });
+  }
+  return NextResponse.json({ received: true });
 }
