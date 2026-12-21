@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { writeAuditEvent } from '@/lib/audit-log';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -46,7 +47,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'PARENT_NOT_FOUND' }, { status: 400 });
   }
   try {
-    const category = await prisma.category.create({ data: { ...data, parentId: data.parentId || null } });
+    const category = await prisma.$transaction(async tx => {
+      const created = await tx.category.create({ data: { ...data, parentId: data.parentId || null } });
+      await writeAuditEvent(tx, { actorId: user.id, actorRole: 'ADMIN', action: 'CATEGORY_CREATED', entityType: 'CATEGORY', entityId: created.id, metadata: { slug: created.slug } });
+      return created;
+    });
     return NextResponse.json({ category }, { status: 201 });
   } catch (error) {
     if (error && typeof error === 'object' && 'code' in error && error.code === 'P2002') {
