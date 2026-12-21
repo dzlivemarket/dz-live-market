@@ -23,11 +23,10 @@ async function main() {
     const pngBytes = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 0]);
     const png = new File([pngBytes], 'product.png', { type: 'image/png' });
     const stored = await uploadProductImage('product-ci-123', png);
-    assert.match(stored.url, new RegExp(
-      '^' + storageUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
-      '/storage/v1/object/public/' + bucket +
-      '/products/product-ci-123/[0-9a-f-]{36}\\.png$',
+    assert.ok(stored.url.startsWith(
+      `${storageUrl}/storage/v1/object/public/${bucket}/products/product-ci-123/`,
     ));
+    assert.match(stored.url, /[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\.png$/);
     assert.equal(requests.length, 1);
     assert.equal(requests[0].method, 'POST');
     assert.match(requests[0].url, /\/storage\/v1\/object\/product-images\/products\/product-ci-123\//);
