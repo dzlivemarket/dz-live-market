@@ -106,6 +106,20 @@ export async function POST(request: Request) {
         where: { id: conversationId },
         data: { lastMessageAt: message.createdAt },
       });
+      const recipientId = isCustomer ? order.seller.userId : order.customerId;
+      await tx.notification.createMany({
+        data: [{
+          userId: recipientId,
+          type: 'DIRECT_MESSAGE',
+          titleFr: 'Nouveau message privé',
+          titleAr: 'رسالة خاصة جديدة',
+          bodyFr: `Nouveau message concernant la commande ${order.id}.`,
+          bodyAr: `لديك رسالة جديدة بخصوص الطلب ${order.id}.`,
+          href: `/messages?conversationId=${conversationId}`,
+          dedupeKey: `direct-message:${message.id}`,
+        }],
+        skipDuplicates: true,
+      });
       return { id: conversationId, message };
     }, { isolationLevel: 'Serializable' });
 
