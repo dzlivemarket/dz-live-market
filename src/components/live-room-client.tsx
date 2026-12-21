@@ -18,6 +18,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
   const audioEnabledRef = useRef(false);
   const streamEndedRef = useRef(false);
   const historyCursorRef = useRef<{ id: string; createdAt: string } | null>(null);
+  const historyLoadingRef = useRef(false);
   const [connection, setConnection] = useState<'connecting' | 'connected' | 'reconnecting' | 'error' | 'ended'>('connecting');
   const [connectionAttempt, setConnectionAttempt] = useState(0);
   const [error, setError] = useState('');
@@ -213,7 +214,10 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
     if (connection === 'ended') return;
     let active = true;
     historyCursorRef.current = null;
+    historyLoadingRef.current = false;
     const loadHistory = async () => {
+      if (historyLoadingRef.current) return;
+      historyLoadingRef.current = true;
       try {
         const cursor = historyCursorRef.current;
         const query = cursor
@@ -236,6 +240,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
             .slice(-100);
         });
       } catch { /* Keep the live connection usable during temporary history failures. */ }
+      finally { historyLoadingRef.current = false; }
     };
     void loadHistory();
     const interval = window.setInterval(() => { void loadHistory(); }, 7000);
