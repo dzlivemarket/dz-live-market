@@ -36,7 +36,7 @@ export async function createLiveKitParticipantToken(input: {
     room: input.roomName,
     canPublish: input.canPublish,
     canSubscribe: true,
-    canPublishData: true,
+    canPublishData: input.canPublish,
   });
   return token.toJwt();
 }
