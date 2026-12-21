@@ -22,7 +22,7 @@ export default function SellerDashboardPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [imageUrls, setImageUrls] = useState<Record<string, string>>({});
+  const [imageFiles, setImageFiles] = useState<Record<string, File | null>>({});
   const [form, setForm] = useState({ categoryId: '', nameFr: '', nameAr: '', descriptionFr: '', priceDzd: '', stock: '1' });
 
   const load = useCallback(async () => {
@@ -72,10 +72,26 @@ export default function SellerDashboardPage() {
   }
 
   async function addImage(productId: string) {
-    const url = imageUrls[productId]?.trim();
-    if (!url) return;
-    await productAction(`/api/seller/products/${productId}/images`, 'POST', { url });
-    setImageUrls(v => ({ ...v, [productId]: '' }));
+    const file = imageFiles[productId];
+    if (!file) return;
+    setBusy(true); setError(''); setNotice('');
+    try {
+      const data = new FormData();
+      data.set('file', file);
+      const response = await fetch(`/api/seller/products/${productId}/images`, {
+        method: 'POST',
+        body: data,
+      });
+      const result = await response.json() as ApiError;
+      if (!response.ok) throw new Error(result.error || 'Échec du téléversement.');
+      setImageFiles(v => ({ ...v, [productId]: null }));
+      setNotice('Image téléversée avec succès.');
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Erreur de téléversement.');
+    } finally {
+      setBusy(false);
+    }
   }
 
   const allCategories = categories.flatMap(c => [c, ...c.children]);
@@ -113,9 +129,18 @@ export default function SellerDashboardPage() {
               <div style={{ padding: 16 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}><strong>{p.nameFr}</strong><small style={{ color: p.status === 'ACTIVE' ? '#6ee7ad' : '#e7b64b' }}>{p.status}</small></div>
                 <p style={{ color: '#e7b64b', margin: '8px 0' }}>{Number(p.priceDzd).toLocaleString('fr-DZ')} DA · Stock : {p.stock}</p>
-                <div style={{ display: 'flex', gap: 7, marginTop: 12 }}>
-                  <input aria-label="URL de l’image" placeholder="https://… URL image" style={{ ...field, marginTop: 0, minWidth: 0 }} value={imageUrls[p.id] || ''} onChange={e => setImageUrls(v => ({ ...v, [p.id]: e.target.value }))} />
-                  <button disabled={busy} onClick={() => void addImage(p.id)} style={{ ...button, background: '#30394b', color: 'white' }}>Ajouter</button>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
+                  <input
+                    aria-label="Choisir une image du produit"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    style={{ ...field, marginTop: 0, minWidth: 0 }}
+                    onChange={e => setImageFiles(v => ({ ...v, [p.id]: e.target.files?.[0] || null }))}
+                  />
+                  <button disabled={busy || !imageFiles[p.id] || p.images.length >= 8} onClick={() => void addImage(p.id)} style={{ ...button, background: '#30394b', color: 'white' }}>
+                    {busy ? 'Téléversement…' : 'Téléverser l’image'}
+                  </button>
+                  <small style={{ color: '#9299a8' }}>JPEG, PNG, WebP ou GIF · 5 Mo maximum · 8 images par produit</small>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
                   {p.status !== 'ACTIVE' ? <button disabled={busy} onClick={() => void productAction(`/api/seller/products/${p.id}/status`, 'PATCH', { status: 'ACTIVE' })} style={{ ...button, background: '#e7b64b', color: '#171717' }}>Publier</button> : <button disabled={busy} onClick={() => void productAction(`/api/seller/products/${p.id}/status`, 'PATCH', { status: 'HIDDEN' })} style={{ ...button, background: '#30394b', color: 'white' }}>Masquer</button>}
