@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { writeAuditEvent } from '@/lib/audit-log';
+import { broadcastChatMessageHidden } from '@/lib/live-chat-events';
 
 export const runtime = 'nodejs';
 type Context = { params: Promise<{ reportId: string }> };
@@ -23,7 +24,7 @@ export async function PATCH(request: Request, context: Context) {
   const { reportId } = await context.params;
   const report = await prisma.chatMessageReport.findUnique({
     where: { id: reportId },
-    select: { id: true, messageId: true },
+    select: { id: true, messageId: true, message: { select: { streamId: true } } },
   });
   if (!report) return NextResponse.json({ error: 'REPORT_NOT_FOUND' }, { status: 404 });
 
@@ -44,5 +45,8 @@ export async function PATCH(request: Request, context: Context) {
       metadata: { status: parsed.data.status, hideMessage: parsed.data.hideMessage },
     });
   });
+  if (parsed.data.hideMessage) {
+    await broadcastChatMessageHidden(report.message.streamId, report.messageId);
+  }
   return NextResponse.json({ success: true });
 }
