@@ -52,29 +52,35 @@ export async function createSession(userId: string) {
 export async function destroySession() {
   const cookieStore = await cookies();
   const token = cookieStore.get(COOKIE_NAME)?.value;
-  if (token) {
-    try {
-      const { payload } = await jwtVerify(token, getSecret(), {
-        algorithms: ['HS256'],
-      });
-      if (typeof payload.jti === 'string') {
+  try {
+    if (token) {
+      let jti: string | undefined;
+      try {
+        const { payload } = await jwtVerify(token, getSecret(), {
+          algorithms: ['HS256'],
+        });
+        if (typeof payload.jti === 'string') jti = payload.jti;
+      } catch {
+        // Invalid or expired tokens need no server-side revocation.
+      }
+
+      if (jti) {
         await prisma.userSession.updateMany({
-          where: { jti: payload.jti, revokedAt: null },
+          where: { jti, revokedAt: null },
           data: { revokedAt: new Date() },
         });
       }
-    } catch {
-      // Always clear the browser cookie, even when the token is invalid or its session is unavailable.
     }
+  } finally {
+    // Clear the browser cookie even if the database is temporarily unavailable.
+    cookieStore.set(COOKIE_NAME, '', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 0,
+    });
   }
-
-  cookieStore.set(COOKIE_NAME, '', {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/',
-    maxAge: 0,
-  });
 }
 
 export async function getCurrentUser(): Promise<AuthUser | null> {
