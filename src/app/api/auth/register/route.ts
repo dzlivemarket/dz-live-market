@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 import { hash } from 'bcryptjs';
 import { prisma } from '@/lib/prisma';
-import { assertAuthConfiguration, createSession } from '@/lib/auth';
+import { assertAuthConfiguration } from '@/lib/auth';
 import { registerSchema } from '@/lib/auth-validation';
 import { consumeAuthAttempt } from '@/lib/auth-rate-limit';
+import { issueAuthToken } from '@/lib/auth-tokens';
+import { sendAuthEmail } from '@/lib/auth-email';
 
 export const runtime = 'nodejs';
 
@@ -44,8 +46,17 @@ export async function POST(request: Request) {
       select: { id: true, email: true, fullName: true, preferredLocale: true },
     });
 
-    await createSession(user.id);
-    return NextResponse.json({ user }, { status: 201 });
+    const verificationToken = await issueAuthToken(user.id, 'EMAIL_VERIFICATION');
+    try {
+      await sendAuthEmail({ to: user.email, token: verificationToken, kind: 'verification', locale: user.preferredLocale });
+    } catch {
+      return NextResponse.json(
+        { error: 'EMAIL_DELIVERY_UNAVAILABLE', message: 'Account created. Request a new verification email after email delivery is configured.' },
+        { status: 503, headers: { 'Cache-Control': 'no-store' } },
+      );
+    }
+
+    return NextResponse.json({ user, verificationRequired: true }, { status: 201, headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
     if (error instanceof Error && error.message.includes('Unique constraint')) {
       return NextResponse.json({ error: 'ACCOUNT_ALREADY_EXISTS' }, { status: 409 });
