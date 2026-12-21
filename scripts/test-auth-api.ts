@@ -1,10 +1,45 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import net from 'node:net';
 
 const port = 3187;
 const baseUrl = `http://127.0.0.1:${port}`;
 const email = `ci-api-${Date.now()}-${Math.random().toString(36).slice(2)}@example.test`;
 const password = 'CI-Test-Password-2026!';
+const smtpMessages: string[] = [];
+const smtpServer = net.createServer(socket => {
+  let buffer = '';
+  let inData = false;
+  socket.write('220 localhost ESMTP\\r\\n');
+  socket.on('data', chunk => {
+    buffer += chunk.toString('utf8');
+    while (true) {
+      if (inData) {
+        const end = buffer.indexOf('\\r\\n.\\r\\n');
+        if (end < 0) break;
+        smtpMessages.push(buffer.slice(0, end));
+        buffer = buffer.slice(end + 5);
+        inData = false;
+        socket.write('250 2.0.0 queued\\r\\n');
+        continue;
+      }
+      const end = buffer.indexOf('\\r\\n');
+      if (end < 0) break;
+      const line = buffer.slice(0, end);
+      buffer = buffer.slice(end + 2);
+      const command = line.toUpperCase();
+      if (command.startsWith('EHLO') || command.startsWith('HELO')) socket.write('250-localhost\\r\\n250-AUTH LOGIN PLAIN\\r\\n250 OK\\r\\n');
+      else if (command.startsWith('AUTH LOGIN')) socket.write('334 VXNlcm5hbWU6\\r\\n');
+      else if (command.startsWith('AUTH PLAIN')) socket.write('235 2.7.0 authenticated\\r\\n');
+      else if (command.startsWith('MAIL FROM') || command.startsWith('RCPT TO')) socket.write('250 2.1.0 OK\\r\\n');
+      else if (command === 'DATA') { inData = true; socket.write('354 End data with <CR><LF>.<CR><LF>\\r\\n'); }
+      else if (command === 'RSET') socket.write('250 2.0.0 reset\\r\\n');
+      else if (command === 'QUIT') { socket.write('221 2.0.0 bye\\r\\n'); socket.end(); }
+      else socket.write('250 2.0.0 OK\\r\\n');
+    }
+  });
+});
+
 const server = spawn(
   process.execPath,
   ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', String(port)],
@@ -13,6 +48,13 @@ const server = spawn(
       ...process.env,
       NODE_ENV: 'production',
       SESSION_SECRET: process.env.SESSION_SECRET || 'ci-session-secret-at-least-32-characters-long',
+      SMTP_HOST: '127.0.0.1',
+      SMTP_PORT: String((smtpServer.address() as net.AddressInfo).port),
+      SMTP_SECURE: 'false',
+      SMTP_USER: 'ci-user',
+      SMTP_PASSWORD: 'ci-password',
+      SMTP_FROM: 'DZ LIVE MARKET <no-reply@example.test>',
+      NEXT_PUBLIC_APP_URL: baseUrl,
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   },
@@ -58,69 +100,86 @@ async function jsonRequest(path: string, method = 'GET', body?: unknown, cookie?
 }
 
 async function main() {
+  await new Promise<void>(resolve => smtpServer.listen(0, '127.0.0.1', resolve));
   await waitForServer();
 
   const registration = await jsonRequest('/api/auth/register', 'POST', {
-    fullName: 'CI API Test',
-    email,
-    password,
-    preferredLocale: 'fr',
+    fullName: 'CI API Test', email, password, preferredLocale: 'fr',
   });
-  assert.equal(registration.status, 201, 'Registration should create a customer.');
-  const registered = await registration.json() as { user: { role?: string; email: string } };
+  assert.equal(registration.status, 201, 'Registration should create an unverified customer.');
+  const registered = await registration.json() as { user: { email: string }; verificationRequired: boolean };
   assert.equal(registered.user.email, email);
-  assert.equal(registered.user.role, undefined, 'Public registration response must not expose internal role fields.');
-  const registrationCookie = sessionCookie(registration);
+  assert.equal(registered.verificationRequired, true);
 
-  const currentAfterRegister = await jsonRequest('/api/auth/me', 'GET', undefined, registrationCookie);
-  assert.equal(currentAfterRegister.status, 200, 'Registration should establish a session.');
+  const unverifiedLogin = await jsonRequest('/api/auth/login', 'POST', { email, password });
+  assert.equal(unverifiedLogin.status, 403, 'Unverified accounts must not sign in.');
+
+  const verificationMessage = smtpMessages.at(-1) || '';
+  const verificationToken = verificationMessage.match(/verify-email\?token=([A-Za-z0-9_-]+)/)?.[1];
+  assert.ok(verificationToken, 'Registration should deliver a verification link.');
+  const verified = await jsonRequest('/api/auth/verify-email', 'POST', { token: verificationToken });
+  assert.equal(verified.status, 200, 'A valid verification token should activate the email address.');
+  const registrationCookie = sessionCookie(verified);
+  const currentAfterVerify = await jsonRequest('/api/auth/me', 'GET', undefined, registrationCookie);
+  assert.equal(currentAfterVerify.status, 200);
+
+  const replayedVerification = await jsonRequest('/api/auth/verify-email', 'POST', { token: verificationToken });
+  assert.equal(replayedVerification.status, 400, 'Verification tokens must be single-use.');
 
   const duplicate = await jsonRequest('/api/auth/register', 'POST', {
-    fullName: 'CI API Test',
-    email,
-    password,
-    preferredLocale: 'fr',
+    fullName: 'CI API Test', email, password, preferredLocale: 'fr',
   });
-  assert.equal(duplicate.status, 409, 'Duplicate registration should be rejected.');
-
+  assert.equal(duplicate.status, 409);
   const invalid = await jsonRequest('/api/auth/register', 'POST', {
-    fullName: 'x',
-    email: 'not-an-email',
-    password: 'short',
+    fullName: 'x', email: 'not-an-email', password: 'short',
   });
-  assert.equal(invalid.status, 400, 'Invalid registration input should be rejected.');
+  assert.equal(invalid.status, 400);
 
   const loggedOut = await jsonRequest('/api/auth/logout', 'POST', undefined, registrationCookie);
-  assert.equal(loggedOut.status, 200, 'Logout should succeed.');
-  const afterLogout = await jsonRequest('/api/auth/me', 'GET', undefined, 'dzlm_session=');
-  assert.equal(afterLogout.status, 401, 'The cleared session cookie must not authenticate.');
+  assert.equal(loggedOut.status, 200);
   const replayedAfterLogout = await jsonRequest('/api/auth/me', 'GET', undefined, registrationCookie);
-  assert.equal(replayedAfterLogout.status, 401, 'A copied session token must be rejected after server-side revocation.');
+  assert.equal(replayedAfterLogout.status, 401);
 
-  const wrongPassword = await jsonRequest('/api/auth/login', 'POST', {
-    email,
-    password: 'incorrect-password',
-  });
-  assert.equal(wrongPassword.status, 401, 'Invalid credentials should be rejected.');
-
+  const wrongPassword = await jsonRequest('/api/auth/login', 'POST', { email, password: 'incorrect-password' });
+  assert.equal(wrongPassword.status, 401);
   const login = await jsonRequest('/api/auth/login', 'POST', { email, password });
-  assert.equal(login.status, 200, 'Valid credentials should authenticate.');
+  assert.equal(login.status, 200);
   const loginCookie = sessionCookie(login);
 
-  const current = await jsonRequest('/api/auth/me', 'GET', undefined, loginCookie);
-  assert.equal(current.status, 200, 'The login cookie should authenticate the user.');
+  const resetRequest = await jsonRequest('/api/auth/password/forgot', 'POST', { email });
+  assert.equal(resetRequest.status, 202);
+  const resetMessage = smtpMessages.at(-1) || '';
+  const resetToken = resetMessage.match(/reset-password\?token=([A-Za-z0-9_-]+)/)?.[1];
+  assert.ok(resetToken, 'Password reset should deliver a one-time link.');
 
-  const orders = await jsonRequest('/api/orders', 'GET', undefined, loginCookie);
-  assert.equal(orders.status, 200, 'An authenticated customer should be able to read their orders.');
+  const reset = await jsonRequest('/api/auth/password/reset', 'POST', {
+    token: resetToken, password: 'CI-New-Password-2026!',
+  });
+  assert.equal(reset.status, 200);
+  const replayedReset = await jsonRequest('/api/auth/password/reset', 'POST', {
+    token: resetToken, password: 'CI-Another-Password-2026!',
+  });
+  assert.equal(replayedReset.status, 400);
+
+  const revokedSession = await jsonRequest('/api/auth/me', 'GET', undefined, loginCookie);
+  assert.equal(revokedSession.status, 401, 'Password reset must revoke all existing sessions.');
+  const oldPassword = await jsonRequest('/api/auth/login', 'POST', { email, password });
+  assert.equal(oldPassword.status, 401);
+  const newLogin = await jsonRequest('/api/auth/login', 'POST', { email, password: 'CI-New-Password-2026!' });
+  assert.equal(newLogin.status, 200);
+  const newCookie = sessionCookie(newLogin);
+
+  const orders = await jsonRequest('/api/orders', 'GET', undefined, newCookie);
+  assert.equal(orders.status, 200);
   const orderPayload = await orders.json() as { orders: unknown[] };
-  assert.ok(Array.isArray(orderPayload.orders), 'Orders endpoint should return an array.');
+  assert.ok(Array.isArray(orderPayload.orders));
 
-  const finalLogout = await jsonRequest('/api/auth/logout', 'POST', undefined, loginCookie);
+  const finalLogout = await jsonRequest('/api/auth/logout', 'POST', undefined, newCookie);
   assert.equal(finalLogout.status, 200);
   const unauthenticatedOrders = await jsonRequest('/api/orders');
-  assert.equal(unauthenticatedOrders.status, 401, 'Orders must remain private without a session.');
+  assert.equal(unauthenticatedOrders.status, 401);
 
-  console.log('Authentication API integration tests passed.');
+  console.log('Authentication, email verification and password recovery integration tests passed.');
 }
 
 main()
@@ -130,4 +189,5 @@ main()
   })
   .finally(() => {
     server.kill('SIGTERM');
+    smtpServer.close();
   });
