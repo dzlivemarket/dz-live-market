@@ -124,7 +124,7 @@ export async function POST(request: Request) {
           titleFr: 'Nouveau message privé',
           titleAr: 'رسالة خاصة جديدة',
           bodyFr: `Nouveau message concernant la commande ${order.orderNumber}.`,
-          bodyAr: `لديك رسالة جديدة بخصوص الطلب ${order.id}.`,
+          bodyAr: `لديك رسالة جديدة بخصوص الطلب ${order.orderNumber}.`,
           href: `/messages?conversationId=${conversationId}`,
           dedupeKey: `direct-message:${message.id}`,
         }],
