@@ -80,6 +80,7 @@ model User {
   chatReports     ChatMessageReport[]
   sessions        UserSession[]
   authTokens      UserAuthToken[]
+  auditLogs       AuditLog[]
   @@index([role, isActive])
 }
 
@@ -398,4 +399,20 @@ model UserAuthToken {
   createdAt DateTime         @default(now())
   @@index([userId, purpose, usedAt])
   @@index([expiresAt])
+}
+
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorRole  String   @db.VarChar(20)
+  action     String   @db.VarChar(80)
+  entityType String   @db.VarChar(50)
+  entityId   String?  @db.VarChar(128)
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId, createdAt])
+  @@index([createdAt])
 }
