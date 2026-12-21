@@ -217,7 +217,7 @@ async function main() {
     const finalRefunded = await prisma.order.findUniqueOrThrow({ where: { id: refundableOrder }, select: { status: true, paymentStatus: true } });
     assert.deepEqual(finalRefunded, { status: 'RETURNED', paymentStatus: 'REFUNDED' });
 
-    console.log('Order integration tests passed: seller ownership, legal transitions, single inventory restoration, and payment/refund invariants.');
+    console.log('Order integration tests passed: multi-seller checkout, duplicate-line aggregation, idempotent replay, stock reservation, seller audit, ownership, transitions, single inventory restoration, and payment/refund invariants.');
   } finally {
     server.kill('SIGTERM');
     if (orderIds.length) await prisma.order.deleteMany({ where: { id: { in: orderIds } } });
