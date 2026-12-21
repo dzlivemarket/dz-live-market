@@ -171,6 +171,18 @@ async function main() {
     assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: checkoutProduct.id }, select: { stock: true } }).then(row => row.stock), 3);
     assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: otherProduct.id }, select: { stock: true } }).then(row => row.stock), 8);
 
+    // A seller account disabled after product publication must not accept new orders.
+    await prisma.user.update({ where: { id: otherSellerUser.id }, data: { isActive: false } });
+    const inactiveSellerCheckout = await fetch(`${baseUrl}/api/orders`, {
+      method: 'POST',
+      headers: { Cookie: customerCookie, 'Content-Type': 'application/json', 'Idempotency-Key': `ci-checkout-${suffix}-inactive` },
+      body: JSON.stringify({ addressId: address.id, items: [{ productId: otherProduct.id, quantity: 1 }] }),
+    });
+    assert.equal(inactiveSellerCheckout.status, 409);
+    assert.equal((await inactiveSellerCheckout.json() as { error: string }).error, 'PRODUCT_UNAVAILABLE');
+    assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: otherProduct.id }, select: { stock: true } }).then(row => row.stock), 8);
+    await prisma.user.update({ where: { id: otherSellerUser.id }, data: { isActive: true } });
+
     const reusedKeyResponse = await fetch(`${baseUrl}/api/orders`, {
       method: 'POST',
       headers: { Cookie: customerCookie, 'Content-Type': 'application/json', 'Idempotency-Key': checkoutKey },
