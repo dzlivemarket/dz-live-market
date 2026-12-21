@@ -71,7 +71,7 @@ export async function uploadProductImage(productId: string, file: File) {
         'Cache-Control': '31536000',
         'x-upsert': 'false',
       },
-      body: bytes,
+      body: bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer,
       cache: 'no-store',
     },
   );
