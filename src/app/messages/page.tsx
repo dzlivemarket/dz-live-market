@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 type Conversation = {
   id: string; orderId: string; orderNumber: string; orderStatus: string;
-  counterpartName: string; lastMessage: { body: string; createdAt: string; isMine: boolean } | null;
+  counterpartNameFr: string; counterpartNameAr: string; lastMessage: { body: string; createdAt: string; isMine: boolean } | null;
   unreadCount: number; lastMessageAt: string;
 };
 type Message = { id: string; body: string; senderId?: string; senderName?: string; isMine: boolean; createdAt: string; readAt?: string | null };
@@ -122,7 +122,7 @@ export default function MessagesPage() {
           <button disabled={sending || !initialDraft.trim()} style={{ ...button, background: '#e7b64b', color: '#171717' }}>{sending ? t.sending : t.start}</button>
         </form>
       </section>}
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(230px, 0.8fr) minmax(0, 1.6fr)', gap: 14 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,320px),1fr))', gap: 14 }}>
         <aside style={{ background: '#141821', border: '1px solid #293142', borderRadius: 12, padding: 12 }}>
           <h2 style={{ fontSize: 16, margin: '4px 0 12px' }}>{t.inbox}</h2>
           {loading ? <p>{t.loading}</p> : conversations.length === 0 ? <p style={{ color: '#aeb5c3', fontSize: 13 }}>{t.empty}</p> :
