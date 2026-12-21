@@ -134,6 +134,10 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
         currentRoom.on(RoomEvent.DataReceived, (data, participant) => {
           try {
             const parsed = JSON.parse(new TextDecoder().decode(data));
+            if (parsed?.type === 'chat_hidden' && typeof parsed.id === 'string') {
+              setMessages(previous => previous.filter(existing => existing.id !== parsed.id));
+              return;
+            }
             if (parsed?.type !== 'chat' || typeof parsed.text !== 'string') return;
             const text = parsed.text.trim().slice(0, 500);
             if (!text) return;
