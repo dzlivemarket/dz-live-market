@@ -96,9 +96,8 @@ export async function POST(request: Request, context: RouteContext) {
     const stored = await uploadProductImage(productId, file);
     try {
       const image = await prisma.$transaction(async tx => {
-        // Serialize uploads per product so concurrent requests cannot exceed the
-        // eight-image cap or assign duplicate sort positions.
-        await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${productId}))`;
+        // Serializable isolation protects the count-and-insert invariant when
+        // two uploads for the same product arrive at the same time.
         const imageCount = await tx.productImage.count({ where: { productId } });
         if (imageCount >= 8) throw new Error('IMAGE_LIMIT_REACHED');
         return tx.productImage.create({
@@ -110,7 +109,7 @@ export async function POST(request: Request, context: RouteContext) {
             sortOrder: imageCount,
           },
         });
-      });
+      }, { isolationLevel: 'Serializable' });
       return NextResponse.json({ image }, { status: 201 });
     } catch (error) {
       // Avoid leaving an unreferenced object when the database insert fails.
