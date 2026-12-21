@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '@/generated/prisma/client';
 import { WebhookReceiver } from 'livekit-server-sdk';
 import { getLiveKitConfig, createLiveKitRoomService } from '@/lib/livekit';
 import { prisma } from '@/lib/prisma';
