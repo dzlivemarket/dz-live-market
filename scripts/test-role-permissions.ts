@@ -149,6 +149,7 @@ async function main() {
     assert.equal((await request('/api/orders', customerCookie)).status, 200);
     assert.equal((await request('/api/admin/overview', customerCookie)).status, 403);
     assert.equal((await request('/api/admin/users', customerCookie)).status, 403);
+    assert.equal((await request('/api/admin/audit-logs', customerCookie)).status, 403);
     assert.equal((await request('/api/seller/orders', customerCookie)).status, 403);
     assert.equal((await request('/api/seller/products', customerCookie)).status, 403);
 
@@ -162,10 +163,12 @@ async function main() {
     assert.equal((await request(`/api/seller/products/${otherDraft.id}`, secondSellerCookie, 'DELETE')).status, 200);
     assert.equal((await request('/api/admin/overview', sellerCookie)).status, 403);
     assert.equal((await request('/api/admin/users', sellerCookie)).status, 403);
+    assert.equal((await request('/api/admin/audit-logs', sellerCookie)).status, 403);
 
     // Administrator: administration access, but not seller-owned workspace access.
     assert.equal((await request('/api/admin/overview', adminCookie)).status, 200);
     assert.equal((await request('/api/admin/users', adminCookie)).status, 200);
+    assert.equal((await request('/api/admin/audit-logs', adminCookie)).status, 200);
     assert.equal((await request('/api/seller/orders', adminCookie)).status, 403);
 
     // A non-admin cannot change another account's activation state.
@@ -177,6 +180,14 @@ async function main() {
       (await request(`/api/admin/users/${customer.id}`, sellerCookie, 'PATCH', { isActive: false })).status,
       403,
     );
+
+    const deactivated = await request(`/api/admin/users/${customer.id}`, adminCookie, 'PATCH', { isActive: false });
+    assert.equal(deactivated.status, 200, 'Administrator should be able to deactivate a customer.');
+    assert.equal((await request('/api/auth/me', customerCookie)).status, 401, 'Deactivation should revoke the user's active sessions.');
+    const auditResponse = await request('/api/admin/audit-logs?entityType=USER', adminCookie);
+    assert.equal(auditResponse.status, 200, 'Administrator should be able to inspect audit events.');
+    const auditPayload = await auditResponse.json() as { events: Array<{ actorId: string; action: string; entityId: string }> };
+    assert.ok(auditPayload.events.some(event => event.actorId === admin.id && event.action === 'USER_DEACTIVATED' && event.entityId === customer.id), 'User deactivation must be recorded in the audit log.');
 
     console.log('Role and seller resource-ownership integration tests passed (CUSTOMER, SELLER, ADMIN, cross-seller product isolation).');
   } finally {
