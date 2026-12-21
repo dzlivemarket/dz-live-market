@@ -48,6 +48,11 @@ enum PaymentStatus {
   PAID
   REFUNDED
 }
+enum AuthTokenPurpose {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+}
+
 enum Locale {
   fr
   ar
@@ -62,6 +67,7 @@ model User {
   role            UserRole @default(CUSTOMER)
   preferredLocale Locale  @default(fr)
   isActive        Boolean  @default(true)
+  emailVerifiedAt DateTime?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
   seller          Seller?
@@ -73,6 +79,7 @@ model User {
   messages        ChatMessage[]
   chatReports     ChatMessageReport[]
   sessions        UserSession[]
+  authTokens      UserAuthToken[]
   @@index([role, isActive])
 }
 
@@ -376,5 +383,19 @@ model UserSession {
   revokedAt DateTime?
   createdAt DateTime  @default(now())
   @@index([userId, revokedAt, expiresAt])
+  @@index([expiresAt])
+}
+
+
+model UserAuthToken {
+  id        String           @id @default(cuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String           @unique @db.VarChar(64)
+  purpose   AuthTokenPurpose
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime         @default(now())
+  @@index([userId, purpose, usedAt])
   @@index([expiresAt])
 }
