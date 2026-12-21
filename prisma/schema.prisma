@@ -348,3 +348,18 @@ model AuthRateLimit {
   updatedAt       DateTime @updatedAt
   @@index([updatedAt])
 }
+
+
+model LiveKitRoomCleanup {
+  id                  String   @id @default(cuid())
+  roomName            String   @unique
+  attempts            Int      @default(0)
+  nextAttemptAt       DateTime @default(now())
+  processingStartedAt DateTime?
+  processingToken     String?  @unique
+  completedAt         DateTime?
+  lastError           String?  @db.VarChar(500)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  @@index([completedAt, nextAttemptAt, processingStartedAt])
+}
