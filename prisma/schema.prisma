@@ -334,7 +334,9 @@ model LiveKitWebhookEvent {
   event      String
   receivedAt DateTime @default(now())
   processedAt DateTime?
+  processingStartedAt DateTime?
   @@index([receivedAt])
+  @@index([processedAt, processingStartedAt])
 }
 
 
