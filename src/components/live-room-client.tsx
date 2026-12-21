@@ -23,6 +23,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
   const [message, setMessage] = useState('');
   const [cameraOn, setCameraOn] = useState(false);
   const [micOn, setMicOn] = useState(false);
+  const [audioEnabled, setAudioEnabled] = useState(false);
   const [sending, setSending] = useState(false);
 
   const ar = locale === 'ar';
@@ -279,9 +280,11 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
         element.muted = false;
         await element.play();
       }));
+      setAudioEnabled(true);
       setError('');
     } catch {
       audioEnabledRef.current = false;
+      setAudioEnabled(false);
       audioElements.forEach(element => { element.muted = true; });
       setError(copy.soundError);
     }
@@ -370,7 +373,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
           </div>
           {!hostMode && (
             <button type="button" onClick={() => void enableSound()} className="rounded-lg border px-3 py-2 text-sm">
-              {copy.enableSound}
+              {audioEnabled ? copy.soundEnabled : copy.enableSound}
             </button>
           )}
           {hostMode && (
