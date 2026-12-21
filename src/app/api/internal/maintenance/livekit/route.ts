@@ -20,12 +20,33 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'UNAUTHORIZED' }, { status: 401, headers: { 'Cache-Control': 'no-store' } });
   }
 
+  const now = new Date();
+  const retentionCutoff = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+
+  // Database-only maintenance must continue even when the optional live provider is offline.
+  const [webhookEventsDeleted, expiredSessionsDeleted] = await Promise.all([
+    prisma.liveKitWebhookEvent.deleteMany({
+      where: { processedAt: { lt: retentionCutoff } },
+    }),
+    prisma.userSession.deleteMany({
+      where: {
+        OR: [
+          { expiresAt: { lt: now } },
+          { revokedAt: { lt: retentionCutoff } },
+        ],
+      },
+    }),
+  ]);
+
   const config = getLiveKitConfig();
   if (!config) {
-    return NextResponse.json({ error: 'LIVE_STREAM_PROVIDER_NOT_CONFIGURED' }, { status: 503 });
+    return NextResponse.json({
+      error: 'LIVE_STREAM_PROVIDER_NOT_CONFIGURED',
+      webhookEventsDeleted: webhookEventsDeleted.count,
+      expiredSessionsDeleted: expiredSessionsDeleted.count,
+    }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
   }
 
-  const now = new Date();
   const staleLease = new Date(now.getTime() - 10 * 60 * 1000);
   const candidates = await prisma.liveKitRoomCleanup.findMany({
     where: {
@@ -77,21 +98,6 @@ export async function POST(request: Request) {
       deferred++;
     }
   }
-
-  // Retain processed webhook receipts for 30 days for diagnostics and deduplication.
-  const retentionCutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-  const webhookEventsDeleted = await prisma.liveKitWebhookEvent.deleteMany({
-    where: { processedAt: { lt: retentionCutoff } },
-  });
-
-  const expiredSessionsDeleted = await prisma.userSession.deleteMany({
-    where: {
-      OR: [
-        { expiresAt: { lt: now } },
-        { revokedAt: { lt: retentionCutoff } },
-      ],
-    },
-  });
 
   return NextResponse.json({
     success: true,
