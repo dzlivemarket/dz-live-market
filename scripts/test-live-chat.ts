@@ -113,6 +113,14 @@ async function main() {
     streamId = stream.id;
 
     await waitForServer();
+    const initialStatus = await api(`/api/streams/${streamId}/status`, await login(emails.viewer));
+    assert.equal(initialStatus.status, 200);
+    assert.equal((await initialStatus.json() as { status: string }).status, 'LIVE');
+    const publicLiveList = await fetch(`${baseUrl}/api/streams`, { cache: 'no-store' });
+    assert.equal(publicLiveList.status, 200);
+    const publicLivePayload = await publicLiveList.json() as { streams: Array<{ id: string }> };
+    assert.ok(publicLivePayload.streams.some(item => item.id === streamId), 'Active approved seller stream must appear in the live directory.');
+
     const [ownerCookie, viewerCookie, secondViewerCookie, moderatorCookie] = await Promise.all([
       login(emails.owner), login(emails.viewer), login(emails.secondViewer), login(emails.moderator),
     ]);
@@ -201,8 +209,15 @@ async function main() {
     assert.equal(afterEnd.status, 404);
     const historyAfterEnd = await api(messagePath, viewerCookie);
     assert.equal(historyAfterEnd.status, 404);
+    const endedStatus = await api(`/api/streams/${streamId}/status`, viewerCookie);
+    assert.equal(endedStatus.status, 200);
+    assert.equal((await endedStatus.json() as { status: string }).status, 'ENDED');
+    const publicListAfterEnd = await fetch(`${baseUrl}/api/streams`, { cache: 'no-store' });
+    assert.equal(publicListAfterEnd.status, 200);
+    const endedPublicPayload = await publicListAfterEnd.json() as { streams: Array<{ id: string }> };
+    assert.ok(!endedPublicPayload.streams.some(item => item.id === streamId), 'Ended stream must disappear from the public live directory.');
 
-    console.log('Live chat integration tests passed: authentication, spoof rejection, per-user rate limit, concurrent sends, DB fallback, reports, moderation and ended streams.');
+    console.log('Live chat and stream lifecycle integration tests passed: authentication, spoof rejection, per-user rate limit, concurrent sends, DB fallback, reports, moderation, status and public listing after stream end.');
   } finally {
     if (streamId) await prisma.liveStream.deleteMany({ where: { id: streamId } });
     const ids = [ownerId, viewerId, secondViewerId, moderatorId].filter((id): id is string => Boolean(id));
