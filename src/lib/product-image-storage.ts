@@ -49,7 +49,7 @@ function objectPathFromPublicUrl(imageUrl: string, config = getStorageConfig()) 
       parts.length !== 3 ||
       parts[0] !== 'products' ||
       !/^[a-zA-Z0-9_-]{1,128}$/.test(parts[1]) ||
-      !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\.(?:jpg|png|webp|gif)$/.test(parts[2])
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}[.](?:jpg|png|webp|gif)$/.test(parts[2])
     ) return null;
     return parts.join('/');
   } catch {
