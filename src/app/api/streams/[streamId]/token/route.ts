@@ -20,7 +20,11 @@ export async function POST(_request: Request, context: RouteContext) {
 
   const { streamId } = await context.params;
   const stream = await prisma.liveStream.findFirst({
-    where: { id: streamId, status: 'LIVE' },
+    where: {
+      id: streamId,
+      status: 'LIVE',
+      seller: { status: 'APPROVED', user: { isActive: true } },
+    },
     select: { id: true, providerRoomId: true, sellerId: true },
   });
   if (!stream || !stream.providerRoomId) {
