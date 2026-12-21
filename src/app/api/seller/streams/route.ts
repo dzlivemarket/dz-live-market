@@ -67,6 +67,12 @@ export async function POST(request: Request) {
   let stream;
   try {
     stream = await prisma.$transaction(async tx => {
+      const eligibleSeller = await tx.seller.findFirst({
+        where: { id: seller.id, status: 'APPROVED', user: { isActive: true, role: 'SELLER' } },
+        select: { id: true },
+      });
+      if (!eligibleSeller) throw new Error('APPROVED_SELLER_REQUIRED');
+
       const active = await tx.liveStream.count({
         where: { sellerId: seller.id, status: 'LIVE' },
       });
@@ -85,6 +91,9 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof Error && error.message === 'SELLER_ALREADY_LIVE') {
       return NextResponse.json({ error: 'SELLER_ALREADY_LIVE' }, { status: 409 });
+    }
+    if (error instanceof Error && error.message === 'APPROVED_SELLER_REQUIRED') {
+      return NextResponse.json({ error: 'APPROVED_SELLER_REQUIRED' }, { status: 403 });
     }
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2034') {
       return NextResponse.json({ error: 'STREAM_START_CONFLICT_RETRY' }, { status: 409 });
