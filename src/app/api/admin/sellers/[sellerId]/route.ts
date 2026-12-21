@@ -52,6 +52,11 @@ export async function PATCH(request: Request, context: RouteContext) {
       });
     }
 
+    await writeAuditEvent(tx, {
+      actorId: user.id, actorRole: 'ADMIN', action: 'SELLER_STATUS_CHANGED',
+      entityType: 'SELLER', entityId: sellerId,
+      metadata: { previousStatus: existing.status, newStatus: parsed.data.status },
+    });
     return seller;
   });
 
