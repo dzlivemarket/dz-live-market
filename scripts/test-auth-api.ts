@@ -94,6 +94,8 @@ async function main() {
   assert.equal(loggedOut.status, 200, 'Logout should succeed.');
   const afterLogout = await jsonRequest('/api/auth/me', 'GET', undefined, 'dzlm_session=');
   assert.equal(afterLogout.status, 401, 'The cleared session cookie must not authenticate.');
+  const replayedAfterLogout = await jsonRequest('/api/auth/me', 'GET', undefined, registrationCookie);
+  assert.equal(replayedAfterLogout.status, 401, 'A copied session token must be rejected after server-side revocation.');
 
   const wrongPassword = await jsonRequest('/api/auth/login', 'POST', {
     email,
