@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { DataPacket_Kind } from 'livekit-server-sdk';
+import { createLiveKitRoomService, getLiveKitConfig } from '@/lib/livekit';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -50,7 +52,7 @@ export async function POST(request: Request, context: Context) {
   const { streamId } = await context.params;
   const stream = await prisma.liveStream.findFirst({
     where: { id: streamId, status: 'LIVE', seller: { status: 'APPROVED', user: { isActive: true } } },
-    select: { id: true },
+    select: { id: true, providerRoomId: true },
   });
   if (!stream) return NextResponse.json({ error: 'LIVE_STREAM_NOT_FOUND' }, { status: 404 });
 
@@ -97,13 +99,37 @@ export async function POST(request: Request, context: Context) {
     return NextResponse.json({ error: 'CHAT_RATE_LIMITED' }, { status: 429 });
   }
 
+  const responseMessage = {
+    id: result.message.id,
+    text: result.message.body,
+    sender: user.fullName.slice(0, 60),
+    isMine: true,
+    createdAt: result.message.createdAt.toISOString(),
+  };
+
+  // The database is the source of truth. LiveKit server-side broadcast makes
+  // messages from viewers realtime without granting viewers canPublishData.
+  // If LiveKit is temporarily unavailable, the persisted message remains
+  // available through the history endpoint as a fallback.
+  const liveKitConfig = getLiveKitConfig();
+  if (liveKitConfig && stream.providerRoomId) {
+    try {
+      const packet = new TextEncoder().encode(JSON.stringify({
+        type: 'chat',
+        ...responseMessage,
+      }));
+      await createLiveKitRoomService(liveKitConfig).sendData(
+        stream.providerRoomId,
+        packet,
+        DataPacket_Kind.RELIABLE,
+        { topic: 'chat' },
+      );
+    } catch {
+      // Do not fail a message that has already been committed to PostgreSQL.
+    }
+  }
+
   return NextResponse.json({
-    message: {
-      id: result.message.id,
-      text: result.message.body,
-      sender: user.fullName.slice(0, 60),
-      isMine: true,
-      createdAt: result.message.createdAt.toISOString(),
-    },
+    message: responseMessage,
   }, { status: 201, headers: { 'Cache-Control': 'private, no-store' } });
 }
