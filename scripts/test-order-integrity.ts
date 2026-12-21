@@ -109,6 +109,19 @@ async function main() {
 
     // Seller can advance only their own order, and cannot touch another seller's order.
     assert.equal((await api(`/api/seller/orders/${sellerOrder}`, sellerCookie, 'PATCH', { status: 'CONFIRMED' })).status, 200);
+    const sellerAuditResponse = await api('/api/admin/audit-logs?entityType=ORDER&action=SELLER_ORDER_STATUS_CHANGED', adminCookie);
+    assert.equal(sellerAuditResponse.status, 200);
+    const sellerAuditPayload = await sellerAuditResponse.json() as {
+      events: Array<{ actorId: string; actorRole: string; action: string; entityId: string; metadata: Record<string, unknown> | null }>;
+    };
+    assert.ok(sellerAuditPayload.events.some(event =>
+      event.actorId === sellerUser.id &&
+      event.actorRole === 'SELLER' &&
+      event.action === 'SELLER_ORDER_STATUS_CHANGED' &&
+      event.entityId === sellerOrder &&
+      event.metadata?.previousStatus === 'PENDING' &&
+      event.metadata?.newStatus === 'CONFIRMED'
+    ), 'Seller order status changes must be recorded in the audit log.');
     assert.equal((await api(`/api/seller/orders/${otherSellerOrder}`, sellerCookie, 'PATCH', { status: 'CONFIRMED' })).status, 404);
     assert.equal((await api(`/api/seller/orders/${sellerOrder}`, sellerCookie, 'PATCH', { status: 'SHIPPED' })).status, 409);
 
