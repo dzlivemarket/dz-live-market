@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import NotificationCenter from '@/components/notification-center';
 
 type Order = {
   id: string; orderNumber: string; status: string; paymentStatus: string;
@@ -70,7 +71,7 @@ export default function MyOrdersPage() {
     <div style={{ maxWidth: 900, margin: '0 auto' }}>
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <div><div style={{ color: '#e7b64b', fontSize: 12, fontWeight: 800 }}>DZ LIVE MARKET</div><h1>{t.title}</h1></div>
-        <div style={{ display: 'flex', gap: 8 }}><button onClick={() => setLocale(locale === 'fr' ? 'ar' : 'fr')} style={button}>{locale === 'fr' ? 'العربية' : 'Français'}</button><button onClick={() => void reloadOrders()} style={button}>{t.refresh}</button><a href="/shop" style={{ ...button, textDecoration: 'none' }}>{t.back}</a></div>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}><NotificationCenter locale={locale} /><button onClick={() => setLocale(locale === 'fr' ? 'ar' : 'fr')} style={button}>{locale === 'fr' ? 'العربية' : 'Français'}</button><button onClick={() => void reloadOrders()} style={button}>{t.refresh}</button><a href="/shop" style={{ ...button, textDecoration: 'none' }}>{t.back}</a></div>
       </header>
       {loading ? <p>{t.loading}</p> : error ? <p role="alert" style={{ background: '#482329', padding: 12, borderRadius: 8 }}>{error} {error === t.login && <a href="/login" style={{ color: '#e7b64b' }}>{locale === 'fr' ? 'Connexion' : 'تسجيل الدخول'}</a>}</p> : orders.length === 0 ? <p>{t.empty}</p> :
         <div style={{ display: 'grid', gap: 14 }}>{orders.map(order => <article key={order.id} style={{ background: '#141821', border: '1px solid #293142', borderRadius: 12, padding: 16 }}>
