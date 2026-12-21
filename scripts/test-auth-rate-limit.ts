@@ -12,7 +12,8 @@ async function main() {
   const sharedIp = '203.0.113.44';
   const separateIp = '203.0.113.45';
   const ipKey = createHash('sha256').update(`ip:${sharedIp}`).digest('hex');
-  const testKeys = [...keys, ipKey];
+  const separateIpKey = createHash('sha256').update(`ip:${separateIp}`).digest('hex');
+  const testKeys = [...keys, ipKey, separateIpKey];
 
   try {
     for (let attempt = 1; attempt <= 8; attempt += 1) {
