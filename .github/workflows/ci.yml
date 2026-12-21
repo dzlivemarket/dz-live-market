@@ -80,3 +80,5 @@ jobs:
         run: npm run test:livekit-maintenance
       - name: Test LiveKit participant token permissions
         run: npm run test:livekit-token-permissions
+      - name: Test live chat security and moderation
+        run: npm run test:live-chat
