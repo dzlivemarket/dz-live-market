@@ -11,7 +11,7 @@ const schema = z.object({ email: z.string().trim().email().max(254).transform(v 
 export async function POST(request: Request) {
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: 'INVALID_INPUT' }, { status: 400 });
-  const limit = await consumeAuthAttempt(parsed.data.email);
+  const limit = await consumeAuthAttempt(parsed.data.email, request);
   if (limit.limited) return NextResponse.json({ error: 'TOO_MANY_ATTEMPTS' }, { status: 429, headers: { 'Retry-After': String(limit.retryAfterSeconds), 'Cache-Control': 'no-store' } });
 
   try {
