@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
 import { prisma } from '../src/lib/prisma';
 import { consumeAuthAttempt } from '../src/lib/auth-rate-limit';
@@ -70,6 +71,22 @@ async function main() {
     });
     const ignoredHeader = await consumeAuthAttempt(untrustedEmail, untrustedHeader);
     if (ignoredHeader.limited) throw new Error('IP headers must be ignored unless the trusted proxy switch is enabled.');
+
+    process.env.AUTH_RATE_LIMIT_TRUST_PROXY = 'true';
+    const missingTrustedHeader = new Request('https://example.test/api/auth/login');
+    await assert.rejects(
+      () => consumeAuthAttempt(`ip-test-missing-${suffix}@example.test`, missingTrustedHeader),
+      /TRUSTED_CLIENT_IP_UNAVAILABLE/,
+      'Enabled IP limiting must fail closed if the trusted proxy header is missing.',
+    );
+    const invalidTrustedHeader = new Request('https://example.test/api/auth/login', {
+      headers: { 'cf-connecting-ip': 'attacker-value, 203.0.113.44' },
+    });
+    await assert.rejects(
+      () => consumeAuthAttempt(`ip-test-invalid-${suffix}@example.test`, invalidTrustedHeader),
+      /TRUSTED_CLIENT_IP_UNAVAILABLE/,
+      'Forwarded IP chains must not be accepted as a single trusted client address.',
+    );
 
     console.log('Email and trusted-proxy IP authentication rate-limit integration tests passed.');
   } finally {
