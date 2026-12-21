@@ -205,7 +205,7 @@ export default function SellerOrdersPage() {
                   <span>{t.delivery}: {money(order.deliveryDzd)}</span>
                   <strong style={{ color: '#e7b64b' }}>{t.total}: {money(order.totalDzd)}</strong>
                 </div>
-                {action && <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 14 }}>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 14 }}><a href={'/messages?orderId=' + encodeURIComponent(order.id)} style={{ color: '#e7b64b', textDecoration: 'none', fontWeight: 700 }}>{locale === 'fr' ? 'Écrire au client' : 'مراسلة الزبون'}</a></div>\n                {action && <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 14 }}>
                   <button disabled={busyId === order.id} onClick={() => void changeStatus(order, action.status)} style={{ ...button, background: '#e7b64b', color: '#171717', opacity: busyId === order.id ? 0.65 : 1 }}>
                     {busyId === order.id ? t.saving : action.label}
                   </button>
