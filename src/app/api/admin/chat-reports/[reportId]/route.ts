@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { writeAuditEvent } from '@/lib/audit-log';
 
 export const runtime = 'nodejs';
 type Context = { params: Promise<{ reportId: string }> };
@@ -37,6 +38,11 @@ export async function PATCH(request: Request, context: Context) {
         data: { isHidden: true },
       });
     }
+    await writeAuditEvent(tx, {
+      actorId: user.id, actorRole: user.role as 'ADMIN' | 'MODERATOR',
+      action: 'CHAT_REPORT_REVIEWED', entityType: 'CHAT_REPORT', entityId: reportId,
+      metadata: { status: parsed.data.status, hideMessage: parsed.data.hideMessage },
+    });
   });
   return NextResponse.json({ success: true });
 }
