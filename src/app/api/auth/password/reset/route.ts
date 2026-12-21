@@ -11,9 +11,14 @@ export async function POST(request: Request) {
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: 'INVALID_INPUT' }, { status: 400 });
   const now = new Date();
-  const passwordHash = await hash(parsed.data.password, 12);
   const tokenHash = hashAuthToken(parsed.data.token);
+  const candidate = await prisma.userAuthToken.findFirst({
+    where: { tokenHash, purpose: 'PASSWORD_RESET', usedAt: null, expiresAt: { gt: now } },
+    select: { id: true },
+  });
+  if (!candidate) return NextResponse.json({ error: 'INVALID_OR_EXPIRED_TOKEN' }, { status: 400, headers: { 'Cache-Control': 'no-store' } });
 
+  const passwordHash = await hash(parsed.data.password, 12);
   const changed = await prisma.$transaction(async (tx) => {
     const record = await tx.userAuthToken.findFirst({
       where: { tokenHash, purpose: 'PASSWORD_RESET', usedAt: null, expiresAt: { gt: now } },
@@ -37,6 +42,6 @@ export async function POST(request: Request) {
     return true;
   }, { isolationLevel: 'Serializable' }).catch(() => false);
 
-  if (!changed) return NextResponse.json({ error: 'INVALID_OR_EXPIRED_TOKEN' }, { status: 400 });
-  return NextResponse.json({ success: true });
+  if (!changed) return NextResponse.json({ error: 'INVALID_OR_EXPIRED_TOKEN' }, { status: 400, headers: { 'Cache-Control': 'no-store' } });
+  return NextResponse.json({ success: true }, { headers: { 'Cache-Control': 'no-store' } });
 }
