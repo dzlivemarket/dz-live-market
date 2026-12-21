@@ -11,6 +11,7 @@ const accounts = {
   customer: `ci-customer-${suffix}@example.test`,
   seller: `ci-seller-${suffix}@example.test`,
   admin: `ci-admin-${suffix}@example.test`,
+  secondSeller: `ci-second-seller-${suffix}@example.test`,
 };
 const server = spawn(
   process.execPath,
@@ -86,6 +87,34 @@ async function main() {
     },
     select: { id: true },
   });
+  const secondSellerUser = await prisma.user.create({
+    data: {
+      email: accounts.secondSeller, fullName: 'CI Second Seller', passwordHash, role: 'SELLER',
+      seller: {
+        create: {
+          shopNameFr: 'CI Second Test Shop',
+          wilayaCode: wilaya.code,
+          municipalityCode: wilaya.municipalities[0].code,
+          status: 'APPROVED',
+        },
+      },
+    },
+    select: { id: true, seller: { select: { id: true } } },
+  });
+  const category = await prisma.category.findFirst({ select: { id: true } });
+  assert.ok(category, 'Seeded product category is required for ownership fixtures.');
+  const ownDraft = await prisma.product.create({
+    data: {
+      sellerId: (await prisma.seller.findUniqueOrThrow({ where: { userId: sellerUser.id }, select: { id: true } })).id,
+      categoryId: category.id, nameFr: 'CI Seller Draft', priceDzd: 100, stock: 5, status: 'DRAFT',
+    }, select: { id: true },
+  });
+  const otherDraft = await prisma.product.create({
+    data: {
+      sellerId: secondSellerUser.seller!.id,
+      categoryId: category.id, nameFr: 'CI Other Seller Draft', priceDzd: 200, stock: 7, status: 'DRAFT',
+    }, select: { id: true },
+  });
   const admin = await prisma.user.create({
     data: { email: accounts.admin, fullName: 'CI Admin', passwordHash, role: 'ADMIN' },
     select: { id: true },
@@ -94,8 +123,8 @@ async function main() {
   try {
     await waitForServer();
 
-    const [customerLogin, sellerLogin, adminLogin] = await Promise.all(
-      [accounts.customer, accounts.seller, accounts.admin].map(email =>
+    const [customerLogin, sellerLogin, adminLogin, secondSellerLogin] = await Promise.all(
+      [accounts.customer, accounts.seller, accounts.admin, accounts.secondSeller].map(email =>
         fetch(`${baseUrl}/api/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -106,10 +135,12 @@ async function main() {
     assert.equal(customerLogin.status, 200);
     assert.equal(sellerLogin.status, 200);
     assert.equal(adminLogin.status, 200);
+    assert.equal(secondSellerLogin.status, 200);
 
     const customerCookie = sessionCookie(customerLogin);
     const sellerCookie = sessionCookie(sellerLogin);
     const adminCookie = sessionCookie(adminLogin);
+    const secondSellerCookie = sessionCookie(secondSellerLogin);
 
     // Customer: own customer area only; no seller or administration access.
     assert.equal((await request('/api/orders', customerCookie)).status, 200);
@@ -121,6 +152,11 @@ async function main() {
     // Approved seller: seller workspace only; no platform administration access.
     assert.equal((await request('/api/seller/orders', sellerCookie)).status, 200);
     assert.equal((await request('/api/seller/products', sellerCookie)).status, 200);
+    assert.equal((await request(`/api/seller/products/${ownDraft.id}`, sellerCookie, 'PATCH', { nameFr: 'CI Updated Own Draft' })).status, 200);
+    assert.equal((await request(`/api/seller/products/${otherDraft.id}`, sellerCookie, 'PATCH', { nameFr: 'CI Unauthorized Edit' })).status, 404);
+    assert.equal((await request(`/api/seller/products/${otherDraft.id}`, sellerCookie, 'DELETE')).status, 404);
+    assert.equal((await request(`/api/seller/products/${ownDraft.id}`, sellerCookie, 'DELETE')).status, 200);
+    assert.equal((await request(`/api/seller/products/${otherDraft.id}`, secondSellerCookie, 'DELETE')).status, 200);
     assert.equal((await request('/api/admin/overview', sellerCookie)).status, 403);
     assert.equal((await request('/api/admin/users', sellerCookie)).status, 403);
 
@@ -139,7 +175,7 @@ async function main() {
       403,
     );
 
-    console.log('Role authorization integration tests passed (CUSTOMER, SELLER, ADMIN).');
+    console.log('Role and seller resource-ownership integration tests passed (CUSTOMER, SELLER, ADMIN, cross-seller product isolation).');
   } finally {
     server.kill('SIGTERM');
     await prisma.user.deleteMany({ where: { email: { in: Object.values(accounts) } } });
