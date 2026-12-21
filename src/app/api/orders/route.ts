@@ -76,7 +76,11 @@ export async function POST(request: Request) {
 
       const productIds = [...quantities.keys()];
       const products = await tx.product.findMany({
-        where: { id: { in: productIds }, status: 'ACTIVE', seller: { status: 'APPROVED' } },
+        where: {
+          id: { in: productIds },
+          status: 'ACTIVE',
+          seller: { status: 'APPROVED', user: { isActive: true, role: 'SELLER' } },
+        },
         select: {
           id: true, sellerId: true, nameFr: true, priceDzd: true, stock: true,
           seller: { select: { id: true, status: true } },
