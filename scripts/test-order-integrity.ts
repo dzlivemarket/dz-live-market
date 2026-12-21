@@ -68,7 +68,7 @@ async function main() {
   }, select: { id: true } });
   const product = await prisma.product.create({ data: {
     sellerId: sellerUser.seller!.id, categoryId: category.id, nameFr: 'CI Order Product',
-    priceDzd: 100, stock: 10, status: 'ACTIVE',
+    priceDzd: 100, stock: 8, status: 'ACTIVE',
   }, select: { id: true } });
   const otherProduct = await prisma.product.create({ data: {
     sellerId: otherSellerUser.seller!.id, categoryId: category.id, nameFr: 'CI Other Order Product',
@@ -95,6 +95,10 @@ async function main() {
     const unpaidDeliveredOrder = await makeOrder('DELIVERED', sellerUser.seller!.id, product.id);
     const refundableOrder = await makeOrder('DELIVERED', sellerUser.seller!.id, product.id, 'PAID');
 
+    // Four fixture orders reserve two units each. Model the post-checkout stock
+    // before exercising the cancellation restoration path.
+    await prisma.product.update({ where: { id: product.id }, data: { stock: 0 } });
+
     await waitForServer();
     const logins = await Promise.all([emails.customer, emails.seller, emails.otherSeller, emails.admin].map(email =>
       fetch(`${baseUrl}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) }),
@@ -110,7 +114,7 @@ async function main() {
 
     // Cancellation restores inventory exactly once, including on an idempotent repeat.
     assert.equal((await api(`/api/admin/orders/${cancelOrder}`, adminCookie, 'PATCH', { status: 'CANCELLED' })).status, 200);
-    assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: product.id }, select: { stock: true } }).then(row => row.stock), 12);
+    assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: product.id }, select: { stock: true } }).then(row => row.stock), 2);
     assert.equal((await api(`/api/admin/orders/${cancelOrder}`, adminCookie, 'PATCH', { status: 'CANCELLED' })).status, 200);
     assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: product.id }, select: { stock: true } }).then(row => row.stock), 12);
     assert.equal((await api(`/api/admin/orders/${cancelOrder}`, adminCookie, 'PATCH', { status: 'CONFIRMED' })).status, 409);
