@@ -16,7 +16,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'INVALID_INPUT' }, { status: 400 });
     }
 
-    const rateLimit = await consumeAuthAttempt(parsed.data.email);
+    const rateLimit = await consumeAuthAttempt(parsed.data.email, request);
     if (rateLimit.limited) {
       return NextResponse.json(
         { error: 'TOO_MANY_ATTEMPTS' },
