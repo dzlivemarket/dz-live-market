@@ -74,6 +74,18 @@ async function main() {
     sellerId: otherSellerUser.seller!.id, categoryId: category.id, nameFr: 'CI Other Order Product',
     priceDzd: 200, stock: 10, status: 'ACTIVE',
   }, select: { id: true } });
+  const checkoutProduct = await prisma.product.create({ data: {
+    sellerId: sellerUser.seller!.id, categoryId: category.id, nameFr: 'CI Checkout Product',
+    priceDzd: 150, stock: 5, status: 'ACTIVE',
+  }, select: { id: true } });
+  const previousDeliveryRate = await prisma.deliveryRate.findUnique({
+    where: { municipalityCode }, select: { feeDzd: true, minDays: true, maxDays: true, isActive: true },
+  });
+  await prisma.deliveryRate.upsert({
+    where: { municipalityCode },
+    create: { municipalityCode, feeDzd: 250, minDays: 1, maxDays: 3, isActive: true },
+    update: { feeDzd: 250, minDays: 1, maxDays: 3, isActive: true },
+  });
 
   const orderIds: string[] = [];
   async function makeOrder(status: 'PENDING' | 'DELIVERED', sellerId: string, productId: string, paymentStatus: 'UNPAID' | 'PAID' = 'UNPAID') {
@@ -104,8 +116,58 @@ async function main() {
       fetch(`${baseUrl}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) }),
     ));
     for (const response of logins) assert.equal(response.status, 200);
+    const customerCookie = cookie(logins[0]);
     const sellerCookie = cookie(logins[1]);
     const adminCookie = cookie(logins[3]);
+
+    // Checkout groups products by seller, aggregates duplicate product lines,
+    // reserves stock atomically, and replays identical idempotency keys safely.
+    const checkoutKey = `ci-checkout-${suffix}-0001`;
+    const checkoutBody = {
+      addressId: address.id,
+      items: [
+        { productId: checkoutProduct.id, quantity: 1 },
+        { productId: checkoutProduct.id, quantity: 1 },
+        { productId: otherProduct.id, quantity: 2 },
+      ],
+    };
+    const checkoutResponse = await fetch(`${baseUrl}/api/orders`, {
+      method: 'POST',
+      headers: { Cookie: customerCookie, 'Content-Type': 'application/json', 'Idempotency-Key': checkoutKey },
+      body: JSON.stringify(checkoutBody),
+    });
+    assert.equal(checkoutResponse.status, 201);
+    const checkoutPayload = await checkoutResponse.json() as { orders: Array<{ id: string; sellerId?: string }>; count: number };
+    assert.equal(checkoutPayload.count, 2, 'Checkout should create one order per seller.');
+    orderIds.push(...checkoutPayload.orders.map(order => order.id));
+    assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: checkoutProduct.id }, select: { stock: true } }).then(row => row.stock), 3);
+    assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: otherProduct.id }, select: { stock: true } }).then(row => row.stock), 8);
+
+    const replayResponse = await fetch(`${baseUrl}/api/orders`, {
+      method: 'POST',
+      headers: { Cookie: customerCookie, 'Content-Type': 'application/json', 'Idempotency-Key': checkoutKey },
+      body: JSON.stringify(checkoutBody),
+    });
+    assert.equal(replayResponse.status, 200);
+    assert.equal(replayResponse.headers.get('idempotency-replayed'), 'true');
+    assert.equal((await replayResponse.json() as { count: number }).count, 2);
+    assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: checkoutProduct.id }, select: { stock: true } }).then(row => row.stock), 3);
+    assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: otherProduct.id }, select: { stock: true } }).then(row => row.stock), 8);
+
+    const reusedKeyResponse = await fetch(`${baseUrl}/api/orders`, {
+      method: 'POST',
+      headers: { Cookie: customerCookie, 'Content-Type': 'application/json', 'Idempotency-Key': checkoutKey },
+      body: JSON.stringify({ ...checkoutBody, notes: 'Different request body' }),
+    });
+    assert.equal(reusedKeyResponse.status, 409, 'An idempotency key must not be reused with a different request hash.');
+
+    const insufficientResponse = await fetch(`${baseUrl}/api/orders`, {
+      method: 'POST',
+      headers: { Cookie: customerCookie, 'Content-Type': 'application/json', 'Idempotency-Key': `ci-checkout-${suffix}-0002` },
+      body: JSON.stringify({ addressId: address.id, items: [{ productId: checkoutProduct.id, quantity: 4 }] }),
+    });
+    assert.equal(insufficientResponse.status, 409);
+    assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: checkoutProduct.id }, select: { stock: true } }).then(row => row.stock), 3);
 
     // Seller can advance only their own order, and cannot touch another seller's order.
     assert.equal((await api(`/api/seller/orders/${sellerOrder}`, sellerCookie, 'PATCH', { status: 'CONFIRMED' })).status, 200);
@@ -142,7 +204,15 @@ async function main() {
   } finally {
     server.kill('SIGTERM');
     if (orderIds.length) await prisma.order.deleteMany({ where: { id: { in: orderIds } } });
-    await prisma.product.deleteMany({ where: { id: { in: [product.id, otherProduct.id] } } });
+    await prisma.product.deleteMany({ where: { id: { in: [product.id, otherProduct.id, checkoutProduct.id] } } });
+    if (previousDeliveryRate) {
+      await prisma.deliveryRate.update({
+        where: { municipalityCode },
+        data: previousDeliveryRate,
+      });
+    } else {
+      await prisma.deliveryRate.deleteMany({ where: { municipalityCode } });
+    }
     await prisma.category.deleteMany({ where: { id: category.id } });
     await prisma.user.deleteMany({ where: { id: { in: [customer.id, sellerUser.id, otherSellerUser.id, admin.id] } } });
     await prisma.$disconnect();
