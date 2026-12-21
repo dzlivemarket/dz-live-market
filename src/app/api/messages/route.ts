@@ -67,7 +67,7 @@ export async function POST(request: Request) {
   const order = await prisma.order.findUnique({
     where: { id: parsed.data.orderId },
     select: {
-      id: true, customerId: true, sellerId: true,
+      id: true, orderNumber: true, customerId: true, sellerId: true,
       seller: { select: { userId: true, status: true, user: { select: { isActive: true } } } },
     },
   });
@@ -113,7 +113,7 @@ export async function POST(request: Request) {
           type: 'DIRECT_MESSAGE',
           titleFr: 'Nouveau message privé',
           titleAr: 'رسالة خاصة جديدة',
-          bodyFr: `Nouveau message concernant la commande ${order.id}.`,
+          bodyFr: `Nouveau message concernant la commande ${order.orderNumber}.`,
           bodyAr: `لديك رسالة جديدة بخصوص الطلب ${order.id}.`,
           href: `/messages?conversationId=${conversationId}`,
           dedupeKey: `direct-message:${message.id}`,
