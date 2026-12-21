@@ -62,6 +62,7 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
         roomRef.current = currentRoom;
 
         const attachTrack = (track: Track) => {
+          track.detach().forEach(existing => existing.remove());
           const element = track.attach();
           if (element instanceof HTMLVideoElement) {
             element.autoplay = true;
@@ -84,11 +85,24 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
         });
         currentRoom.on(RoomEvent.Reconnected, () => {
           if (!active) return;
+          if (hostMode) {
+            currentRoom?.localParticipant.videoTrackPublications.forEach(publication => {
+              if (publication.track) attachTrack(publication.track);
+            });
+          }
           setConnection('connected');
           setError('');
         });
         currentRoom.on(RoomEvent.Disconnected, (reason) => {
           if (!active) return;
+          currentRoom?.localParticipant.trackPublications.forEach(publication => {
+            publication.track?.detach().forEach(element => element.remove());
+          });
+          currentRoom?.remoteParticipants.forEach(participant => {
+            participant.trackPublications.forEach(publication => {
+              publication.track?.detach().forEach(element => element.remove());
+            });
+          });
           videoRef.current?.querySelectorAll('video, audio').forEach(element => element.remove());
           setConnection('error');
           setError(reason ? String(reason) : 'LIVE_CONNECTION_DISCONNECTED');
