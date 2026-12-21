@@ -3,6 +3,7 @@ import { compare } from 'bcryptjs';
 import { prisma } from '@/lib/prisma';
 import { assertAuthConfiguration, createSession } from '@/lib/auth';
 import { loginSchema } from '@/lib/auth-validation';
+import { consumeAuthAttempt } from '@/lib/auth-rate-limit';
 
 export const runtime = 'nodejs';
 
@@ -13,6 +14,14 @@ export async function POST(request: Request) {
     const parsed = loginSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json({ error: 'INVALID_INPUT' }, { status: 400 });
+    }
+
+    const rateLimit = await consumeAuthAttempt(parsed.data.email);
+    if (rateLimit.limited) {
+      return NextResponse.json(
+        { error: 'TOO_MANY_ATTEMPTS' },
+        { status: 429, headers: { 'Retry-After': String(rateLimit.retryAfterSeconds), 'Cache-Control': 'no-store' } },
+      );
     }
 
     const user = await prisma.user.findUnique({
