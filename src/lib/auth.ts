@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { cookies } from 'next/headers';
 import { SignJWT, jwtVerify } from 'jose';
 import { prisma } from '@/lib/prisma';
@@ -24,12 +25,19 @@ export type AuthUser = {
 };
 
 export async function createSession(userId: string) {
+  const jti = randomUUID();
+  const expiresAt = new Date(Date.now() + SESSION_TTL_SECONDS * 1000);
   const token = await new SignJWT({ purpose: 'user-session' })
     .setProtectedHeader({ alg: 'HS256' })
     .setSubject(userId)
+    .setJti(jti)
     .setIssuedAt()
     .setExpirationTime(`${SESSION_TTL_SECONDS}s`)
     .sign(getSecret());
+
+  await prisma.userSession.create({
+    data: { jti, userId, expiresAt },
+  });
 
   const cookieStore = await cookies();
   cookieStore.set(COOKIE_NAME, token, {
@@ -43,6 +51,23 @@ export async function createSession(userId: string) {
 
 export async function destroySession() {
   const cookieStore = await cookies();
+  const token = cookieStore.get(COOKIE_NAME)?.value;
+  if (token) {
+    try {
+      const { payload } = await jwtVerify(token, getSecret(), {
+        algorithms: ['HS256'],
+      });
+      if (typeof payload.jti === 'string') {
+        await prisma.userSession.updateMany({
+          where: { jti: payload.jti, revokedAt: null },
+          data: { revokedAt: new Date() },
+        });
+      }
+    } catch {
+      // Always clear the browser cookie, even when the token is invalid or its session is unavailable.
+    }
+  }
+
   cookieStore.set(COOKIE_NAME, '', {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
@@ -61,7 +86,24 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
     const { payload } = await jwtVerify(token, getSecret(), {
       algorithms: ['HS256'],
     });
-    if (payload.purpose !== 'user-session' || typeof payload.sub !== 'string') {
+    if (
+      payload.purpose !== 'user-session' ||
+      typeof payload.sub !== 'string' ||
+      typeof payload.jti !== 'string'
+    ) {
+      return null;
+    }
+
+    const session = await prisma.userSession.findUnique({
+      where: { jti: payload.jti },
+      select: { userId: true, expiresAt: true, revokedAt: true },
+    });
+    if (
+      !session ||
+      session.userId !== payload.sub ||
+      session.revokedAt !== null ||
+      session.expiresAt.getTime() <= Date.now()
+    ) {
       return null;
     }
 
