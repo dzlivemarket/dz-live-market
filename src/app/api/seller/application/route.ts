@@ -50,16 +50,41 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'APPLICATION_ALREADY_EXISTS', status: existing.status }, { status: 409 });
   }
 
-  const application = existing
-    ? await prisma.seller.update({
-        where: { id: existing.id },
-        data: { ...data, status: 'PENDING' },
-        select: { id: true, shopNameFr: true, status: true, wilayaCode: true, municipalityCode: true },
-      })
-    : await prisma.seller.create({
-        data: { ...data, userId: user.id, status: 'PENDING' },
-        select: { id: true, shopNameFr: true, status: true, wilayaCode: true, municipalityCode: true },
+  const application = await prisma.$transaction(async tx => {
+    const saved = existing
+      ? await tx.seller.update({
+          where: { id: existing.id },
+          data: { ...data, status: 'PENDING' },
+          select: { id: true, shopNameFr: true, status: true, wilayaCode: true, municipalityCode: true },
+        })
+      : await tx.seller.create({
+          data: { ...data, userId: user.id, status: 'PENDING' },
+          select: { id: true, shopNameFr: true, status: true, wilayaCode: true, municipalityCode: true },
+        });
+
+    const admins = await tx.user.findMany({
+      where: { role: 'ADMIN', isActive: true },
+      select: { id: true },
+    });
+    if (admins.length) {
+      const submittedAt = Date.now();
+      await tx.notification.createMany({
+        data: admins.map(admin => ({
+          userId: admin.id,
+          type: 'SELLER_APPLICATION',
+          titleFr: 'Nouvelle demande vendeur',
+          titleAr: 'طلب انضمام بائع جديد',
+          bodyFr: `${saved.shopNameFr} a soumis une demande de vendeur.`,
+          bodyAr: `${saved.shopNameFr} أرسل طلباً للانضمام كبائع.`,
+          href: '/admin/sellers',
+          dedupeKey: `seller-application:${saved.id}:${submittedAt}`,
+        })),
+        skipDuplicates: true,
       });
+    }
+
+    return saved;
+  });
 
   return NextResponse.json({ application }, { status: existing ? 200 : 201 });
 }
