@@ -1,56 +1,95 @@
 import { createHash } from 'node:crypto';
+import { isIP } from 'node:net';
 import { prisma } from '@/lib/prisma';
 
 const WINDOW_MS = 15 * 60 * 1000;
-const MAX_ATTEMPTS = 8;
+const EMAIL_MAX_ATTEMPTS = 8;
+const IP_MAX_ATTEMPTS = 40;
+const IP_HEADER_ALLOWLIST = new Set(['cf-connecting-ip', 'x-real-ip']);
 
-export async function consumeAuthAttempt(email: string) {
+type LimitResult = { limited: boolean; retryAfterSeconds: number };
+
+function keyHash(namespace: 'email' | 'ip', value: string) {
+  return createHash('sha256')
+    .update(`${namespace}:${value.trim().toLowerCase()}`)
+    .digest('hex');
+}
+
+/**
+ * IP limiting is deliberately opt-in. Enable it only when the selected header
+ * is overwritten by a trusted ingress proxy and the origin cannot be reached
+ * directly by untrusted clients.
+ */
+function trustedClientIp(request?: Request): string | null {
+  if (!request || process.env.AUTH_RATE_LIMIT_TRUST_PROXY !== 'true') return null;
+  const header = process.env.AUTH_RATE_LIMIT_IP_HEADER?.trim().toLowerCase();
+  if (!header || !IP_HEADER_ALLOWLIST.has(header)) return null;
+  const value = request.headers.get(header)?.trim();
+  if (!value || value.includes(',') || value.includes(' ')) return null;
+  return isIP(value) ? value.toLowerCase() : null;
+}
+
+async function consumeKeys(keys: Array<{ hash: string; maxAttempts: number }>): Promise<LimitResult[]> {
+  if (keys.length === 0) return [];
   const now = new Date();
   const windowStart = new Date(now.getTime() - WINDOW_MS);
-  const key = createHash('sha256')
-    .update(email.trim().toLowerCase())
-    .digest('hex');
 
-  const result = await prisma.$transaction(async (tx) => {
-    const rows = await tx.$queryRaw<Array<{
-      requestCount: number;
-      blockedUntil: Date | null;
-    }>>`
-      INSERT INTO "AuthRateLimit"
-        ("key", "windowStartedAt", "requestCount", "blockedUntil", "updatedAt")
-      VALUES (${key}, ${now}, 1, NULL, ${now})
-      ON CONFLICT ("key") DO UPDATE SET
-        "windowStartedAt" = CASE
-          WHEN "AuthRateLimit"."windowStartedAt" <= ${windowStart} THEN ${now}
-          ELSE "AuthRateLimit"."windowStartedAt"
-        END,
-        "requestCount" = CASE
-          WHEN "AuthRateLimit"."windowStartedAt" <= ${windowStart} THEN 1
-          ELSE "AuthRateLimit"."requestCount" + 1
-        END,
-        "blockedUntil" = CASE
-          WHEN "AuthRateLimit"."windowStartedAt" <= ${windowStart} THEN NULL
-          WHEN "AuthRateLimit"."blockedUntil" > ${now} THEN "AuthRateLimit"."blockedUntil"
-          WHEN "AuthRateLimit"."requestCount" + 1 > ${MAX_ATTEMPTS} THEN "AuthRateLimit"."windowStartedAt" + INTERVAL '15 minutes'
-          ELSE "AuthRateLimit"."blockedUntil"
-        END,
-        "updatedAt" = ${now}
-      RETURNING "requestCount", "blockedUntil"
-    `;
+  const results = await prisma.$transaction(async tx => {
+    const output: LimitResult[] = [];
+    for (const item of keys) {
+      const rows = await tx.$queryRaw<Array<{ requestCount: number; blockedUntil: Date | null }>>`
+        INSERT INTO "AuthRateLimit"
+          ("key", "windowStartedAt", "requestCount", "blockedUntil", "updatedAt")
+        VALUES (${item.hash}, ${now}, 1, NULL, ${now})
+        ON CONFLICT ("key") DO UPDATE SET
+          "windowStartedAt" = CASE
+            WHEN "AuthRateLimit"."windowStartedAt" <= ${windowStart} THEN ${now}
+            ELSE "AuthRateLimit"."windowStartedAt"
+          END,
+          "requestCount" = CASE
+            WHEN "AuthRateLimit"."windowStartedAt" <= ${windowStart} THEN 1
+            ELSE "AuthRateLimit"."requestCount" + 1
+          END,
+          "blockedUntil" = CASE
+            WHEN "AuthRateLimit"."windowStartedAt" <= ${windowStart} THEN NULL
+            WHEN "AuthRateLimit"."blockedUntil" > ${now} THEN "AuthRateLimit"."blockedUntil"
+            WHEN "AuthRateLimit"."requestCount" + 1 > ${item.maxAttempts}
+              THEN "AuthRateLimit"."windowStartedAt" + INTERVAL '15 minutes'
+            ELSE "AuthRateLimit"."blockedUntil"
+          END,
+          "updatedAt" = ${now}
+        RETURNING "requestCount", "blockedUntil"
+      `;
+      const blockedUntil = rows[0]?.blockedUntil;
+      const retryAfterSeconds = blockedUntil && blockedUntil > now
+        ? Math.max(1, Math.ceil((blockedUntil.getTime() - now.getTime()) / 1000))
+        : 0;
+      output.push({ limited: retryAfterSeconds > 0, retryAfterSeconds });
+    }
 
     await tx.authRateLimit.deleteMany({
       where: { updatedAt: { lt: new Date(now.getTime() - 24 * 60 * 60 * 1000) } },
     });
-
-    return rows[0];
+    return output;
   });
 
-  const retryAfterSeconds = result.blockedUntil && result.blockedUntil > now
-    ? Math.max(1, Math.ceil((result.blockedUntil.getTime() - now.getTime()) / 1000))
-    : 0;
+  return results;
+}
 
-  return {
-    limited: retryAfterSeconds > 0,
-    retryAfterSeconds,
-  };
+export async function consumeAuthIpAttempt(request: Request): Promise<LimitResult> {
+  const ip = trustedClientIp(request);
+  if (!ip) return { limited: false, retryAfterSeconds: 0 };
+  const [result] = await consumeKeys([{ hash: keyHash('ip', ip), maxAttempts: IP_MAX_ATTEMPTS }]);
+  return result;
+}
+
+export async function consumeAuthAttempt(email: string, request?: Request): Promise<LimitResult> {
+  const keys = [{ hash: keyHash('email', email), maxAttempts: EMAIL_MAX_ATTEMPTS }];
+  const ip = trustedClientIp(request);
+  if (ip) keys.push({ hash: keyHash('ip', ip), maxAttempts: IP_MAX_ATTEMPTS });
+  const results = await consumeKeys(keys);
+  return results.reduce<LimitResult>((combined, result) => ({
+    limited: combined.limited || result.limited,
+    retryAfterSeconds: Math.max(combined.retryAfterSeconds, result.retryAfterSeconds),
+  }), { limited: false, retryAfterSeconds: 0 });
 }
