@@ -70,3 +70,5 @@ jobs:
         run: npm run build
       - name: Test authentication API integration
         run: npm run test:auth-api
+      - name: Test role authorization integration
+        run: npm run test:role-permissions
