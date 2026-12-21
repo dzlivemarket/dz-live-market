@@ -78,3 +78,5 @@ jobs:
         run: npm run test:product-image-storage
       - name: Test LiveKit maintenance integration
         run: npm run test:livekit-maintenance
+      - name: Test LiveKit participant token permissions
+        run: npm run test:livekit-token-permissions
