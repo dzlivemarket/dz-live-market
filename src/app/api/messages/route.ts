@@ -43,9 +43,8 @@ export async function GET() {
       orderId: item.orderId,
       orderNumber: item.order.orderNumber,
       orderStatus: item.order.status,
-      counterpartName: item.customer.id === user.id
-        ? (item.seller.shopNameAr || item.seller.shopNameFr)
-        : item.customer.fullName,
+      counterpartNameFr: item.customer.id === user.id ? item.seller.shopNameFr : item.customer.fullName,
+      counterpartNameAr: item.customer.id === user.id ? (item.seller.shopNameAr || item.seller.shopNameFr) : item.customer.fullName,
       lastMessage: item.messages[0] ? {
         body: item.messages[0].body,
         createdAt: item.messages[0].createdAt,
