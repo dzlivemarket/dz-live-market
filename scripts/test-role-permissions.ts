@@ -183,7 +183,7 @@ async function main() {
 
     const deactivated = await request(`/api/admin/users/${customer.id}`, adminCookie, 'PATCH', { isActive: false });
     assert.equal(deactivated.status, 200, 'Administrator should be able to deactivate a customer.');
-    assert.equal((await request('/api/auth/me', customerCookie)).status, 401, 'Deactivation should revoke the user's active sessions.');
+    assert.equal((await request('/api/auth/me', customerCookie)).status, 401, "Deactivation should revoke the user's active sessions.");
     const auditResponse = await request('/api/admin/audit-logs?entityType=USER', adminCookie);
     assert.equal(auditResponse.status, 200, 'Administrator should be able to inspect audit events.');
     const auditPayload = await auditResponse.json() as { events: Array<{ actorId: string; action: string; entityId: string }> };
