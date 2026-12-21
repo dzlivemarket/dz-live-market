@@ -71,7 +71,6 @@ async function main() {
   let secondViewerId: string | undefined;
   let moderatorId: string | undefined;
   let sellerId: string | undefined;
-  let categoryId: string | undefined;
   let streamId: string | undefined;
 
   try {
@@ -112,7 +111,6 @@ async function main() {
       select: { id: true },
     });
     streamId = stream.id;
-    categoryId = undefined;
 
     await waitForServer();
     const [ownerCookie, viewerCookie, secondViewerCookie, moderatorCookie] = await Promise.all([
