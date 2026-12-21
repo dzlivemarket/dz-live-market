@@ -20,8 +20,8 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
   const [error, setError] = useState('');
   const [messages, setMessages] = useState<ChatItem[]>([]);
   const [message, setMessage] = useState('');
-  const [cameraOn, setCameraOn] = useState(hostMode);
-  const [micOn, setMicOn] = useState(hostMode);
+  const [cameraOn, setCameraOn] = useState(false);
+  const [micOn, setMicOn] = useState(false);
   const [sending, setSending] = useState(false);
 
   const ar = locale === 'ar';
@@ -41,6 +41,9 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
     report: ar ? 'تبليغ' : 'Signaler',
     hide: ar ? 'إخفاء' : 'Masquer',
     reported: ar ? 'تم إرسال التبليغ.' : 'Signalement envoyé.',
+    cameraPermission: ar ? 'لم نتمكن من تشغيل الكاميرا. تحقق من الإذن أو اتصال الجهاز.' : 'Caméra inaccessible. Vérifiez les autorisations ou la connexion du périphérique.',
+    microphonePermission: ar ? 'لم نتمكن من تشغيل الميكروفون. تحقق من الإذن أو اتصال الجهاز.' : 'Microphone inaccessible. Vérifiez les autorisations ou la connexion du périphérique.',
+    deviceUnavailable: ar ? 'الجهاز غير متاح حالياً. تحقق من توصيله وعدم استخدامه من تطبيق آخر.' : 'Périphérique indisponible. Vérifiez sa connexion et qu’aucune autre application ne l’utilise.',
   };
 
   useEffect(() => {
@@ -105,6 +108,8 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
           });
           videoRef.current?.querySelectorAll('video, audio').forEach(element => element.remove());
           setConnection('error');
+          setCameraOn(false);
+          setMicOn(false);
           setError(reason ? String(reason) : 'LIVE_CONNECTION_DISCONNECTED');
         });
         currentRoom.on(RoomEvent.DataReceived, (data, participant) => {
@@ -131,14 +136,43 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
           return;
         }
 
-        if (hostMode) {
-          await currentRoom.localParticipant.setCameraEnabled(true);
-          await currentRoom.localParticipant.setMicrophoneEnabled(true);
-          currentRoom.localParticipant.videoTrackPublications.forEach(publication => {
-            if (publication.track) attachTrack(publication.track);
-          });
-        }
         setConnection('connected');
+        setError('');
+
+        if (hostMode) {
+          try {
+            await currentRoom.localParticipant.setCameraEnabled(true);
+            if (!active) return;
+            setCameraOn(true);
+            currentRoom.localParticipant.videoTrackPublications.forEach(publication => {
+              if (publication.track) attachTrack(publication.track);
+            });
+          } catch (cause) {
+            if (!active) return;
+            setCameraOn(false);
+            const name = cause instanceof Error ? cause.name : '';
+            setError(name === 'NotAllowedError' || name === 'PermissionDeniedError'
+              ? copy.cameraPermission
+              : name === 'NotFoundError' || name === 'DevicesNotFoundError' || name === 'NotReadableError'
+                ? copy.deviceUnavailable
+                : copy.cameraPermission);
+          }
+
+          try {
+            await currentRoom.localParticipant.setMicrophoneEnabled(true);
+            if (!active) return;
+            setMicOn(true);
+          } catch (cause) {
+            if (!active) return;
+            setMicOn(false);
+            const name = cause instanceof Error ? cause.name : '';
+            setError(name === 'NotAllowedError' || name === 'PermissionDeniedError'
+              ? copy.microphonePermission
+              : name === 'NotFoundError' || name === 'DevicesNotFoundError' || name === 'NotReadableError'
+                ? copy.deviceUnavailable
+                : copy.microphonePermission);
+          }
+        }
       } catch (cause) {
         if (!active) return;
         setError(cause instanceof Error ? cause.message : 'CONNECTION_FAILED');
@@ -231,19 +265,56 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
 
   const toggleCamera = useCallback(async () => {
     const room = roomRef.current;
-    if (!room || !hostMode) return;
+    if (!room || !hostMode || connection !== 'connected') return;
     const next = !cameraOn;
-    await room.localParticipant.setCameraEnabled(next);
-    setCameraOn(next);
-  }, [cameraOn, hostMode]);
+    try {
+      await room.localParticipant.setCameraEnabled(next);
+      setCameraOn(next);
+      setError('');
+      if (next) {
+        room.localParticipant.videoTrackPublications.forEach(publication => {
+          if (publication.track) {
+            const element = publication.track.attach();
+            if (element instanceof HTMLVideoElement) {
+              element.autoplay = true;
+              element.playsInline = true;
+              element.className = 'h-full w-full object-contain';
+            }
+            videoRef.current?.appendChild(element);
+          }
+        });
+      } else {
+        room.localParticipant.videoTrackPublications.forEach(publication => {
+          publication.track?.detach().forEach(element => element.remove());
+        });
+      }
+    } catch (cause) {
+      const name = cause instanceof Error ? cause.name : '';
+      setError(name === 'NotAllowedError' || name === 'PermissionDeniedError'
+        ? copy.cameraPermission
+        : name === 'NotFoundError' || name === 'DevicesNotFoundError' || name === 'NotReadableError'
+          ? copy.deviceUnavailable
+          : copy.cameraPermission);
+    }
+  }, [cameraOn, hostMode, connection, copy.cameraPermission, copy.deviceUnavailable]);
 
   const toggleMic = useCallback(async () => {
     const room = roomRef.current;
-    if (!room || !hostMode) return;
+    if (!room || !hostMode || connection !== 'connected') return;
     const next = !micOn;
-    await room.localParticipant.setMicrophoneEnabled(next);
-    setMicOn(next);
-  }, [micOn, hostMode]);
+    try {
+      await room.localParticipant.setMicrophoneEnabled(next);
+      setMicOn(next);
+      setError('');
+    } catch (cause) {
+      const name = cause instanceof Error ? cause.name : '';
+      setError(name === 'NotAllowedError' || name === 'PermissionDeniedError'
+        ? copy.microphonePermission
+        : name === 'NotFoundError' || name === 'DevicesNotFoundError' || name === 'NotReadableError'
+          ? copy.deviceUnavailable
+          : copy.microphonePermission);
+    }
+  }, [micOn, hostMode, connection, copy.microphonePermission, copy.deviceUnavailable]);
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_340px]" dir={ar ? 'rtl' : 'ltr'}>
@@ -274,10 +345,10 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
           </div>
           {hostMode && (
             <div className="flex gap-2">
-              <button type="button" onClick={() => void toggleCamera()} className="rounded-lg border px-3 py-2 text-sm">
+              <button type="button" disabled={connection !== 'connected'} onClick={() => void toggleCamera()} className="rounded-lg border px-3 py-2 text-sm disabled:opacity-50">
                 {copy.camera}: {cameraOn ? 'ON' : 'OFF'}
               </button>
-              <button type="button" onClick={() => void toggleMic()} className="rounded-lg border px-3 py-2 text-sm">
+              <button type="button" disabled={connection !== 'connected'} onClick={() => void toggleMic()} className="rounded-lg border px-3 py-2 text-sm disabled:opacity-50">
                 {copy.microphone}: {micOn ? 'ON' : 'OFF'}
               </button>
             </div>
