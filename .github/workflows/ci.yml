@@ -62,6 +62,8 @@ jobs:
         run: npx prisma generate
       - name: Seed Algerian geography and verify counts
         run: npm run db:seed
+      - name: Test persistent authentication rate limit
+        run: npm run test:auth-rate-limit
       - name: Type check
         run: npm run typecheck
       - name: Build
