@@ -101,8 +101,11 @@ async function main() {
     },
     select: { id: true, seller: { select: { id: true } } },
   });
-  const category = await prisma.category.findFirst({ select: { id: true } });
-  assert.ok(category, 'Seeded product category is required for ownership fixtures.');
+  const testCategorySlug = `ci-role-test-${suffix}`;
+  const category = await prisma.category.create({
+    data: { slug: testCategorySlug, nameFr: 'CI Test Category', nameAr: 'فئة اختبار' },
+    select: { id: true },
+  });
   const ownDraft = await prisma.product.create({
     data: {
       sellerId: (await prisma.seller.findUniqueOrThrow({ where: { userId: sellerUser.id }, select: { id: true } })).id,
@@ -179,6 +182,7 @@ async function main() {
   } finally {
     server.kill('SIGTERM');
     await prisma.user.deleteMany({ where: { email: { in: Object.values(accounts) } } });
+    await prisma.category.deleteMany({ where: { slug: testCategorySlug } });
     await prisma.$disconnect();
   }
 }
@@ -188,5 +192,6 @@ main().catch(error => {
   process.exitCode = 1;
   server.kill('SIGTERM');
   void prisma.user.deleteMany({ where: { email: { in: Object.values(accounts) } } })
+    .then(() => prisma.category.deleteMany({ where: { slug: `ci-role-test-${suffix}` } }))
     .finally(() => prisma.$disconnect());
 });
