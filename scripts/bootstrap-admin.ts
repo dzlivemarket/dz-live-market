@@ -1,6 +1,6 @@
-import { Prisma, PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import 'dotenv/config';
+import { Prisma } from '../src/generated/prisma/client';
+import { prisma } from '../src/lib/prisma';
 
 async function main() {
   const email = process.env.ADMIN_BOOTSTRAP_EMAIL?.trim().toLowerCase();
