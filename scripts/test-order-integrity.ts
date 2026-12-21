@@ -1,0 +1,140 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import bcrypt from 'bcryptjs';
+import { prisma } from '../src/lib/prisma';
+
+const port = 3189;
+const baseUrl = `http://127.0.0.1:${port}`;
+const suffix = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const password = 'CI-Order-Test-Password-2026!';
+const emails = {
+  customer: `ci-order-customer-${suffix}@example.test`,
+  seller: `ci-order-seller-${suffix}@example.test`,
+  otherSeller: `ci-order-other-seller-${suffix}@example.test`,
+  admin: `ci-order-admin-${suffix}@example.test`,
+};
+const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', String(port)], {
+  env: { ...process.env, NODE_ENV: 'production', SESSION_SECRET: process.env.SESSION_SECRET || 'ci-session-secret-at-least-32-characters-long' },
+  stdio: ['ignore', 'pipe', 'pipe'],
+});
+let output = '';
+server.stdout.on('data', chunk => { output += chunk.toString(); });
+server.stderr.on('data', chunk => { output += chunk.toString(); });
+
+async function waitForServer() {
+  const deadline = Date.now() + 45_000;
+  while (Date.now() < deadline) {
+    if (server.exitCode !== null) throw new Error(`Next server exited early.\n${output}`);
+    try { if ((await fetch(`${baseUrl}/api/auth/me`)).status === 401) return; } catch {}
+    await new Promise(resolve => setTimeout(resolve, 500));
+  }
+  throw new Error(`Next server did not become ready.\n${output}`);
+}
+function cookie(response: Response) {
+  const value = response.headers.getSetCookie().find(item => item.startsWith('dzlm_session='));
+  assert.ok(value, 'Expected session cookie');
+  return value.split(';', 1)[0];
+}
+async function api(path: string, session: string, method = 'GET', body?: unknown) {
+  return fetch(`${baseUrl}${path}`, {
+    method,
+    headers: { Cookie: session, ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+}
+
+async function main() {
+  const passwordHash = await bcrypt.hash(password, 10);
+  const location = await prisma.wilaya.findFirst({ select: { code: true, municipalities: { take: 1, select: { code: true } } } });
+  assert.ok(location?.municipalities[0], 'Geography seed is required');
+  const municipalityCode = location.municipalities[0].code;
+  const customer = await prisma.user.create({ data: { email: emails.customer, fullName: 'CI Order Customer', passwordHash }, select: { id: true } });
+  const sellerUser = await prisma.user.create({
+    data: { email: emails.seller, fullName: 'CI Order Seller', passwordHash, role: 'SELLER', seller: { create: {
+      shopNameFr: 'CI Order Shop', wilayaCode: location.code, municipalityCode, status: 'APPROVED',
+    } } }, select: { id: true, seller: { select: { id: true } } },
+  });
+  const otherSellerUser = await prisma.user.create({
+    data: { email: emails.otherSeller, fullName: 'CI Other Order Seller', passwordHash, role: 'SELLER', seller: { create: {
+      shopNameFr: 'CI Other Order Shop', wilayaCode: location.code, municipalityCode, status: 'APPROVED',
+    } } }, select: { id: true, seller: { select: { id: true } } },
+  });
+  const admin = await prisma.user.create({ data: { email: emails.admin, fullName: 'CI Order Admin', passwordHash, role: 'ADMIN' }, select: { id: true } });
+  const address = await prisma.address.create({ data: {
+    userId: customer.id, fullName: 'CI Customer', phone: '0550000000', street: 'CI Test Street', municipalityCode,
+  }, select: { id: true } });
+  const category = await prisma.category.create({ data: {
+    slug: `ci-order-${suffix}`, nameFr: 'CI Order Category', nameAr: 'فئة اختبار الطلبات',
+  }, select: { id: true } });
+  const product = await prisma.product.create({ data: {
+    sellerId: sellerUser.seller!.id, categoryId: category.id, nameFr: 'CI Order Product',
+    priceDzd: 100, stock: 10, status: 'ACTIVE',
+  }, select: { id: true } });
+  const otherProduct = await prisma.product.create({ data: {
+    sellerId: otherSellerUser.seller!.id, categoryId: category.id, nameFr: 'CI Other Order Product',
+    priceDzd: 200, stock: 10, status: 'ACTIVE',
+  }, select: { id: true } });
+
+  const orderIds: string[] = [];
+  async function makeOrder(status: 'PENDING' | 'DELIVERED', sellerId: string, productId: string, paymentStatus: 'UNPAID' | 'PAID' = 'UNPAID') {
+    const order = await prisma.order.create({ data: {
+      orderNumber: `CI-${suffix}-${orderIds.length}`, customerId: customer.id, sellerId, addressId: address.id,
+      shippingNameSnapshot: 'CI Customer', shippingPhoneSnapshot: '0550000000', shippingStreetSnapshot: 'CI Test Street',
+      shippingMunicipalitySnapshot: 'CI Municipality', shippingWilayaSnapshot: 'CI Wilaya',
+      status, paymentMethod: 'CASH_ON_DELIVERY', paymentStatus, subtotalDzd: 200, deliveryDzd: 100, totalDzd: 300,
+      items: { create: [{ productId, productNameSnapshot: 'CI Product Snapshot', unitPriceDzd: 100, quantity: 2 }] },
+    }, select: { id: true } });
+    orderIds.push(order.id);
+    return order.id;
+  }
+
+  try {
+    const cancelOrder = await makeOrder('PENDING', sellerUser.seller!.id, product.id);
+    const sellerOrder = await makeOrder('PENDING', sellerUser.seller!.id, product.id);
+    const otherSellerOrder = await makeOrder('PENDING', otherSellerUser.seller!.id, otherProduct.id);
+    const unpaidDeliveredOrder = await makeOrder('DELIVERED', sellerUser.seller!.id, product.id);
+    const refundableOrder = await makeOrder('DELIVERED', sellerUser.seller!.id, product.id, 'PAID');
+
+    await waitForServer();
+    const logins = await Promise.all([emails.customer, emails.seller, emails.otherSeller, emails.admin].map(email =>
+      fetch(`${baseUrl}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) }),
+    ));
+    for (const response of logins) assert.equal(response.status, 200);
+    const sellerCookie = cookie(logins[1]);
+    const adminCookie = cookie(logins[3]);
+
+    // Seller can advance only their own order, and cannot touch another seller's order.
+    assert.equal((await api(`/api/seller/orders/${sellerOrder}`, sellerCookie, 'PATCH', { status: 'CONFIRMED' })).status, 200);
+    assert.equal((await api(`/api/seller/orders/${otherSellerOrder}`, sellerCookie, 'PATCH', { status: 'CONFIRMED' })).status, 404);
+    assert.equal((await api(`/api/seller/orders/${sellerOrder}`, sellerCookie, 'PATCH', { status: 'SHIPPED' })).status, 409);
+
+    // Cancellation restores inventory exactly once, including on an idempotent repeat.
+    assert.equal((await api(`/api/admin/orders/${cancelOrder}`, adminCookie, 'PATCH', { status: 'CANCELLED' })).status, 200);
+    assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: product.id }, select: { stock: true }).then(row => row.stock), 12);
+    assert.equal((await api(`/api/admin/orders/${cancelOrder}`, adminCookie, 'PATCH', { status: 'CANCELLED' })).status, 200);
+    assert.equal(await prisma.product.findUniqueOrThrow({ where: { id: product.id }, select: { stock: true }).then(row => row.stock), 12);
+    assert.equal((await api(`/api/admin/orders/${cancelOrder}`, adminCookie, 'PATCH', { status: 'CONFIRMED' })).status, 409);
+
+    // Payment/refund invariants: unpaid cannot be refunded; a paid delivered order can be returned and refunded.
+    assert.equal((await api(`/api/admin/orders/${unpaidDeliveredOrder}`, adminCookie, 'PATCH', { paymentStatus: 'REFUNDED', status: 'RETURNED' })).status, 400);
+    assert.equal((await api(`/api/admin/orders/${refundableOrder}`, adminCookie, 'PATCH', { status: 'RETURNED', paymentStatus: 'REFUNDED' })).status, 200);
+    const finalRefunded = await prisma.order.findUniqueOrThrow({ where: { id: refundableOrder }, select: { status: true, paymentStatus: true } });
+    assert.deepEqual(finalRefunded, { status: 'RETURNED', paymentStatus: 'REFUNDED' });
+
+    console.log('Order integration tests passed: seller ownership, legal transitions, single inventory restoration, and payment/refund invariants.');
+  } finally {
+    server.kill('SIGTERM');
+    if (orderIds.length) await prisma.order.deleteMany({ where: { id: { in: orderIds } } });
+    await prisma.product.deleteMany({ where: { id: { in: [product.id, otherProduct.id] } } });
+    await prisma.category.deleteMany({ where: { id: category.id } });
+    await prisma.user.deleteMany({ where: { id: { in: [customer.id, sellerUser.id, otherSellerUser.id, admin.id] } } });
+    await prisma.$disconnect();
+  }
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+  server.kill('SIGTERM');
+  void prisma.$disconnect();
+});
