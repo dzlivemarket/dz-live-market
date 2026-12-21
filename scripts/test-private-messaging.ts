@@ -106,7 +106,7 @@ async function main() {
         status: 'PENDING', paymentMethod: 'CASH_ON_DELIVERY', paymentStatus: 'UNPAID',
         subtotalDzd: '1000.00', deliveryDzd: '200.00', totalDzd: '1200.00',
       },
-      select: { id: true },
+      select: { id: true, orderNumber: true },
     });
     orderId = order.id;
 
