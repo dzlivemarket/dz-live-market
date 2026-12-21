@@ -21,7 +21,7 @@ export async function GET() {
 
   const seller = await prisma.seller.findUnique({
     where: { userId: user.id },
-    select: { id: true, status: true, shopNameFr: true, shopNameAr: true },
+    select: { id: true, status: true },
   });
   if (!seller || seller.status !== 'APPROVED') {
     return NextResponse.json({ error: 'APPROVED_SELLER_REQUIRED' }, { status: 403 });
@@ -51,7 +51,7 @@ export async function POST(request: Request) {
 
   const seller = await prisma.seller.findUnique({
     where: { userId: user.id },
-    select: { id: true, status: true },
+    select: { id: true, status: true, shopNameFr: true, shopNameAr: true },
   });
   if (!seller || seller.status !== 'APPROVED') {
     return NextResponse.json({ error: 'APPROVED_SELLER_REQUIRED' }, { status: 403 });
