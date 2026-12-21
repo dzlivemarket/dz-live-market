@@ -56,7 +56,7 @@ L'inscription publique crée exclusivement un compte `CUSTOMER`. La promotion in
 ## Travaux requis avant ouverture publique
 
 - Ajouter la vérification d'adresse e-mail et la récupération/réinitialisation du mot de passe.
-- Mettre en place une limitation de débit générale et distribuée pour l'authentification, les formulaires et les routes sensibles (la limite actuelle du chat est spécifique au chat).
+- Étendre la limitation de débit distribuée aux adresses IP et aux autres routes sensibles. Login et inscription appliquent déjà une limite persistante par adresse e-mail hachée (8 tentatives par fenêtre de 15 minutes, stockage PostgreSQL avec purge des enregistrements anciens) ; le chat conserve une limite indépendante par utilisateur et direct. La limite par e-mail ne remplace pas une protection par IP contre les inscriptions automatisées à عناوين مختلفة.
 - Ajouter une journalisation d'audit pour les opérations administratives et les changements sensibles.
 - Intégrer un stockage objet pour les images, avec validation réelle du contenu, des tailles et des types de fichiers ; les images produit sont actuellement référencées par URL.
 - Définir et tester les règles de retour, remboursement, livraison et remise en stock.
