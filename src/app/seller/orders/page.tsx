@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import NotificationCenter from '@/components/notification-center';
 
 type OrderItem = {
   id: string;
@@ -147,6 +148,7 @@ export default function SellerOrdersPage() {
             <div style={{ color: '#9299a8', fontSize: 14 }}>{t.subtitle}</div>
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            <NotificationCenter locale={locale} />
             <button onClick={() => setLocale(v => v === 'fr' ? 'ar' : 'fr')} style={{ ...button, background: '#252c3a', color: 'white' }}>{locale === 'fr' ? 'العربية' : 'Français'}</button>
             <a href="/seller/dashboard" style={{ color: '#e7b64b', textDecoration: 'none' }}>{t.back}</a>
           </div>
