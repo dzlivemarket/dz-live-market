@@ -4,7 +4,7 @@ type AuditDb = Pick<typeof prisma, 'auditLog'>;
 
 export type AuditEventInput = {
   actorId: string;
-  actorRole: 'ADMIN' | 'MODERATOR';
+  actorRole: 'ADMIN' | 'MODERATOR' | 'SELLER';
   action: string;
   entityType: string;
   entityId?: string | null;
