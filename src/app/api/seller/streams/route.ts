@@ -110,7 +110,15 @@ export async function POST(request: Request) {
       where: { id: stream.id, status: 'SCHEDULED' },
       data: { status: 'CANCELLED', endedAt: new Date() },
     });
-    try { await roomService.deleteRoom(roomName); } catch { /* provider room may not have been created */ }
+    try {
+      await roomService.deleteRoom(roomName);
+    } catch {
+      await prisma.liveKitRoomCleanup.upsert({
+        where: { roomName },
+        create: { roomName, attempts: 1, nextAttemptAt: new Date(Date.now() + 60_000), lastError: 'LIVEKIT_ROOM_DELETE_FAILED' },
+        update: { attempts: { increment: 1 }, nextAttemptAt: new Date(Date.now() + 60_000), completedAt: null, lastError: 'LIVEKIT_ROOM_DELETE_FAILED' },
+      });
+    }
     return NextResponse.json({ error: 'LIVE_STREAM_START_FAILED' }, { status: 502 });
   }
 }
