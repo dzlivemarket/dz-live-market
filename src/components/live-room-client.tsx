@@ -274,11 +274,14 @@ export default function LiveRoomClient({ streamId, hostMode = false, locale = 'f
       setMessages(previous => previous.some(existing => existing.id === item.id) ? previous : [...previous.slice(-99), item]);
       setMessage('');
       const data = new TextEncoder().encode(JSON.stringify({ type: 'chat', id: item.id, sender: item.sender, text: item.text, createdAt: item.createdAt }));
-      try {
-        await room.localParticipant.publishData(data, { reliable: true, topic: 'chat' });
-      } catch {
-        // The message is already persisted; periodic history sync will deliver it.
+      if (hostMode) {
+        try {
+          await room.localParticipant.publishData(data, { reliable: true, topic: 'chat' });
+        } catch {
+          // The message is already persisted; periodic history sync will deliver it.
+        }
       }
+      // Viewers cannot publish LiveKit data; their persisted messages arrive through history sync.
     } catch {
       setError(ar ? 'تعذر إرسال الرسالة.' : 'Impossible d’envoyer le message.');
     } finally {
