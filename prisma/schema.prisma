@@ -336,3 +336,13 @@ model LiveKitWebhookEvent {
   processedAt DateTime?
   @@index([receivedAt])
 }
+
+
+model AuthRateLimit {
+  key             String   @id @db.VarChar(64)
+  windowStartedAt DateTime
+  requestCount    Int      @default(1)
+  blockedUntil    DateTime?
+  updatedAt       DateTime @updatedAt
+  @@index([updatedAt])
+}
