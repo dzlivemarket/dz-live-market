@@ -27,22 +27,55 @@ export async function PATCH(_request: Request, context: RouteContext) {
   });
   if (!stream) return NextResponse.json({ error: 'LIVE_STREAM_NOT_FOUND' }, { status: 404 });
 
-  const changed = await prisma.liveStream.updateMany({
-    where: { id: stream.id, sellerId: seller.id, status: 'LIVE' },
-    data: { status: 'ENDED', endedAt: new Date() },
+  const ended = await prisma.$transaction(async tx => {
+    const changed = await tx.liveStream.updateMany({
+      where: { id: stream.id, sellerId: seller.id, status: 'LIVE' },
+      data: { status: 'ENDED', endedAt: new Date(), viewerCount: 0 },
+    });
+    if (changed.count !== 1) return false;
+
+    if (stream.providerRoomId) {
+      await tx.liveKitRoomCleanup.upsert({
+        where: { roomName: stream.providerRoomId },
+        create: { roomName: stream.providerRoomId },
+        update: {
+          attempts: 0,
+          nextAttemptAt: new Date(),
+          processingStartedAt: null,
+          processingToken: null,
+          completedAt: null,
+          lastError: null,
+        },
+      });
+    }
+    return true;
   });
-  if (changed.count !== 1) {
+
+  if (!ended) {
     return NextResponse.json({ error: 'STREAM_STATE_CHANGED_RELOAD' }, { status: 409 });
   }
 
+  let cleanupQueued = Boolean(stream.providerRoomId);
   const config = getLiveKitConfig();
   if (config && stream.providerRoomId) {
     try {
       await createLiveKitRoomService(config).deleteRoom(stream.providerRoomId);
+      await prisma.liveKitRoomCleanup.updateMany({
+        where: { roomName: stream.providerRoomId, completedAt: null },
+        data: { completedAt: new Date(), processingStartedAt: null, processingToken: null, lastError: null },
+      });
+      cleanupQueued = false;
     } catch {
-      // The stream is already ended in the application; provider cleanup can be retried operationally.
+      await prisma.liveKitRoomCleanup.updateMany({
+        where: { roomName: stream.providerRoomId, completedAt: null },
+        data: {
+          attempts: { increment: 1 },
+          nextAttemptAt: new Date(Date.now() + 60_000),
+          lastError: 'LIVEKIT_ROOM_DELETE_FAILED',
+        },
+      });
     }
   }
 
-  return NextResponse.json({ success: true, status: 'ENDED' });
+  return NextResponse.json({ success: true, status: 'ENDED', cleanupQueued });
 }
