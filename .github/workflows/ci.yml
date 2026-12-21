@@ -74,3 +74,5 @@ jobs:
         run: npm run test:role-permissions
       - name: Test order integrity integration
         run: npm run test:order-integrity
+      - name: Test LiveKit maintenance integration
+        run: npm run test:livekit-maintenance
