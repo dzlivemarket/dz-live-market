@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { writeAuditEvent } from '@/lib/audit-log';
 
 export const runtime = 'nodejs';
 
@@ -68,7 +69,18 @@ export async function PATCH(request: Request, context: Context) {
         where: { id: orderId },
         select: { id: true, orderNumber: true, status: true, paymentMethod: true, paymentStatus: true, subtotalDzd: true, deliveryDzd: true, totalDzd: true, updatedAt: true },
       });
-      return updated ? { order: updated } : { error: 'ORDER_NOT_FOUND' as const };
+      if (!updated) return { error: 'ORDER_NOT_FOUND' as const };
+      await writeAuditEvent(tx, {
+        actorId: admin.id, actorRole: 'ADMIN', action: 'ORDER_UPDATED',
+        entityType: 'ORDER', entityId: orderId,
+        metadata: {
+          previousStatus: current.status,
+          newStatus: updated.status,
+          previousPaymentStatus: current.paymentStatus,
+          newPaymentStatus: updated.paymentStatus,
+        },
+      });
+      return { order: updated };
     });
     if ('error' in result) {
       const status = result.error === 'ORDER_NOT_FOUND' ? 404 : result.error === 'INVALID_STATUS_TRANSITION' || result.error === 'ORDER_CHANGED_RELOAD' ? 409 : 400;
