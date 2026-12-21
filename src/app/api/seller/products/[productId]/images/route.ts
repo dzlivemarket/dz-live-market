@@ -40,9 +40,38 @@ export async function POST(request: Request, context: RouteContext) {
     return NextResponse.json({ error: 'IMAGE_TOO_LARGE', maxBytes: PRODUCT_IMAGE_MAX_BYTES }, { status: 413 });
   }
 
+  // Bound the complete multipart body before parsing it. Checking only File.size
+  // after request.formData() would allow oversized chunked requests to be buffered first.
+  if (!request.body) {
+    return NextResponse.json({ error: 'INVALID_MULTIPART_FORM' }, { status: 400 });
+  }
+
   let form: FormData;
   try {
-    form = await request.formData();
+    const reader = request.body.getReader();
+    const chunks: Uint8Array[] = [];
+    let totalBytes = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > PRODUCT_IMAGE_MAX_BYTES + 64 * 1024) {
+        await reader.cancel();
+        return NextResponse.json(
+          { error: 'IMAGE_TOO_LARGE', maxBytes: PRODUCT_IMAGE_MAX_BYTES },
+          { status: 413 },
+        );
+      }
+      chunks.push(value);
+    }
+
+    const bodyBytes = Buffer.concat(chunks.map((chunk) => Buffer.from(chunk)));
+    const boundedRequest = new Request(request.url, {
+      method: 'POST',
+      headers: request.headers,
+      body: bodyBytes as unknown as BodyInit,
+    });
+    form = await boundedRequest.formData();
   } catch {
     return NextResponse.json({ error: 'INVALID_MULTIPART_FORM' }, { status: 400 });
   }
