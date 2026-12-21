@@ -108,9 +108,18 @@ export async function POST(request: Request) {
       emptyTimeout: 10 * 60,
       maxParticipants: 1000,
     });
-    const updated = await prisma.liveStream.update({
-      where: { id: stream.id },
+    const activated = await prisma.liveStream.updateMany({
+      where: {
+        id: stream.id,
+        status: 'SCHEDULED',
+        seller: { status: 'APPROVED', user: { isActive: true, role: 'SELLER' } },
+      },
       data: { status: 'LIVE', startedAt: new Date() },
+    });
+    if (activated.count !== 1) throw new Error('STREAM_START_NO_LONGER_AUTHORIZED');
+
+    const updated = await prisma.liveStream.findUniqueOrThrow({
+      where: { id: stream.id },
       select: { id: true, titleFr: true, titleAr: true, status: true, startedAt: true },
     });
     return NextResponse.json({ stream: updated }, { status: 201 });
