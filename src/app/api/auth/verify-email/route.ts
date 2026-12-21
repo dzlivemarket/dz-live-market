@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { hashAuthToken } from '@/lib/auth-tokens';
 import { createSession } from '@/lib/auth';
+import { consumeAuthIpAttempt } from '@/lib/auth-rate-limit';
 
 export const runtime = 'nodejs';
 const schema = z.object({ token: z.string().min(20).max(200) }).strict();
@@ -10,6 +11,9 @@ const schema = z.object({ token: z.string().min(20).max(200) }).strict();
 export async function POST(request: Request) {
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: 'INVALID_OR_EXPIRED_TOKEN' }, { status: 400 });
+
+  const ipLimit = await consumeAuthIpAttempt(request);
+  if (ipLimit.limited) return NextResponse.json({ error: 'TOO_MANY_ATTEMPTS' }, { status: 429, headers: { 'Retry-After': String(ipLimit.retryAfterSeconds), 'Cache-Control': 'no-store' } });
 
   const now = new Date();
   const tokenHash = hashAuthToken(parsed.data.token);
