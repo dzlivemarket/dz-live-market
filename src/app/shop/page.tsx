@@ -191,7 +191,7 @@ export default function ShopPage() {
         headers: { 'Content-Type': 'application/json', 'Idempotency-Key': pending.key },
         body: JSON.stringify({ addressId: pending.addressId, items: cart }),
       });
-      const orderData = await orderResponse.json() as { orders?: unknown[]; error?: string };
+      const orderData = await orderResponse.json() as { orders?: Array<{ orderNumber?: string }>; error?: string };
       if (!orderResponse.ok) {
         const error = orderData.error || '';
         if (error === 'INSUFFICIENT_STOCK' || error === 'PRODUCT_UNAVAILABLE') throw new Error(t.insufficient);
@@ -204,7 +204,8 @@ export default function ShopPage() {
       }
       localStorage.removeItem(storageKey);
       setCart([]);
-      setMessage(t.success + ' ' + (orderData.orders?.length || 0));
+      const orderNumbers = (orderData.orders || []).map(order => order.orderNumber).filter((value): value is string => Boolean(value));
+      setMessage(t.success + ' ' + orderNumbers.length + (orderNumbers.length ? ' · ' + orderNumbers.join(' · ') : ''));
       await loadProducts();
     } catch (error) { setMessage(error instanceof Error ? error.message : t.failed); }
     finally { setBusy(false); }
