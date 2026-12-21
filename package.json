@@ -13,7 +13,8 @@
     "db:validate": "prisma validate",
     "db:seed": "prisma db seed",
     "admin:bootstrap": "tsx scripts/bootstrap-admin.ts",
-    "test:auth-api": "tsx scripts/test-auth-api.ts"
+    "test:auth-api": "tsx scripts/test-auth-api.ts",
+    "test:role-permissions": "tsx scripts/test-role-permissions.ts"
   },
   "dependencies": {
     "@prisma/client": "^7.6.0",
