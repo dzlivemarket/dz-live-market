@@ -105,17 +105,41 @@ export async function POST(request: Request) {
   }
 
   if (event.event === 'room_finished') {
-    await prisma.liveStream.updateMany({
-      where: { id: stream.id, status: 'LIVE' },
-      data: { status: 'ENDED', endedAt: new Date(), viewerCount: 0 },
+    await prisma.$transaction(async (tx) => {
+      // Serialize room-finished and presence updates for this stream.
+      await tx.$queryRaw`SELECT "id" FROM "LiveStream" WHERE "id" = ${stream.id} FOR UPDATE`;
+      await tx.liveStream.updateMany({
+        where: { id: stream.id, status: 'LIVE' },
+        data: { status: 'ENDED', endedAt: new Date(), viewerCount: 0 },
+      });
+    }, {
+      maxWait: 5000,
+      timeout: 20000,
+      isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted,
     });
   } else if (event.event === 'participant_joined' || event.event === 'participant_left') {
     try {
-      const participants = await createLiveKitRoomService(config).listParticipants(roomName);
-      const viewerCount = participants.filter(participant => participant.name !== 'Host').length;
-      await prisma.liveStream.updateMany({
-        where: { id: stream.id, status: 'LIVE' },
-        data: { viewerCount },
+      await prisma.$transaction(async (tx) => {
+        // Hold the stream row lock while reading LiveKit's authoritative presence
+        // snapshot. Concurrent webhook deliveries therefore cannot overwrite a
+        // newer snapshot with an older one.
+        await tx.$queryRaw`SELECT "id" FROM "LiveStream" WHERE "id" = ${stream.id} FOR UPDATE`;
+        const currentStream = await tx.liveStream.findUnique({
+          where: { id: stream.id },
+          select: { status: true },
+        });
+        if (!currentStream || currentStream.status !== 'LIVE') return;
+
+        const participants = await createLiveKitRoomService(config).listParticipants(roomName);
+        const viewerCount = participants.filter(participant => participant.name !== 'Host').length;
+        await tx.liveStream.update({
+          where: { id: stream.id },
+          data: { viewerCount },
+        });
+      }, {
+        maxWait: 5000,
+        timeout: 20000,
+        isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted,
       });
     } catch {
       // Release only our own lease so the provider's next delivery can retry promptly.
