@@ -15,7 +15,7 @@ export default function RegisterPage() {
     try {
       const response = await fetch('/api/auth/register', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fullName, email, password, preferredLocale: 'ar' }),
+        body: JSON.stringify({ fullName, email, password, preferredLocale: 'fr' }),
       });
       const data = await response.json() as { error?: string; verificationRequired?: boolean };
       if (!response.ok) {
