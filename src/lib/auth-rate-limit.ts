@@ -23,10 +23,14 @@ function keyHash(namespace: 'email' | 'ip', value: string) {
 function trustedClientIp(request?: Request): string | null {
   if (!request || process.env.AUTH_RATE_LIMIT_TRUST_PROXY !== 'true') return null;
   const header = process.env.AUTH_RATE_LIMIT_IP_HEADER?.trim().toLowerCase();
-  if (!header || !IP_HEADER_ALLOWLIST.has(header)) return null;
+  if (!header || !IP_HEADER_ALLOWLIST.has(header)) {
+    throw new Error('AUTH_RATE_LIMIT_IP_HEADER_INVALID');
+  }
   const value = request.headers.get(header)?.trim();
-  if (!value || value.includes(',') || value.includes(' ')) return null;
-  return isIP(value) ? value.toLowerCase() : null;
+  if (!value || value.includes(',') || value.includes(' ') || !isIP(value)) {
+    throw new Error('TRUSTED_CLIENT_IP_UNAVAILABLE');
+  }
+  return value.toLowerCase();
 }
 
 async function consumeKeys(keys: Array<{ hash: string; maxAttempts: number }>): Promise<LimitResult[]> {
