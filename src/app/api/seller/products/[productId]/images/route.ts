@@ -95,21 +95,31 @@ export async function POST(request: Request, context: RouteContext) {
   try {
     const stored = await uploadProductImage(productId, file);
     try {
-      const image = await prisma.productImage.create({
-        data: {
-          productId,
-          url: stored.url,
-          altFr: metadata.data.altFr,
-          altAr: metadata.data.altAr,
-          sortOrder: product._count.images,
-        },
+      const image = await prisma.$transaction(async tx => {
+        // Serialize uploads per product so concurrent requests cannot exceed the
+        // eight-image cap or assign duplicate sort positions.
+        await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${productId}))`;
+        const imageCount = await tx.productImage.count({ where: { productId } });
+        if (imageCount >= 8) throw new Error('IMAGE_LIMIT_REACHED');
+        return tx.productImage.create({
+          data: {
+            productId,
+            url: stored.url,
+            altFr: metadata.data.altFr,
+            altAr: metadata.data.altAr,
+            sortOrder: imageCount,
+          },
+        });
       });
       return NextResponse.json({ image }, { status: 201 });
-    } catch {
+    } catch (error) {
       // Avoid leaving an unreferenced object when the database insert fails.
       // The storage helper deliberately hides provider internals from the API response.
       const { deleteProductImageObject } = await import('@/lib/product-image-storage');
       await deleteProductImageObject(stored.url).catch(() => false);
+      if (error instanceof Error && error.message === 'IMAGE_LIMIT_REACHED') {
+        return NextResponse.json({ error: 'IMAGE_LIMIT_REACHED', limit: 8 }, { status: 409 });
+      }
       throw new Error('IMAGE_RECORD_CREATE_FAILED');
     }
   } catch (error) {
