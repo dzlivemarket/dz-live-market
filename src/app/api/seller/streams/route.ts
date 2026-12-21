@@ -21,7 +21,7 @@ export async function GET() {
 
   const seller = await prisma.seller.findUnique({
     where: { userId: user.id },
-    select: { id: true, status: true },
+    select: { id: true, status: true, shopNameFr: true, shopNameAr: true },
   });
   if (!seller || seller.status !== 'APPROVED') {
     return NextResponse.json({ error: 'APPROVED_SELLER_REQUIRED' }, { status: 403 });
@@ -108,19 +108,42 @@ export async function POST(request: Request) {
       emptyTimeout: 10 * 60,
       maxParticipants: 1000,
     });
-    const activated = await prisma.liveStream.updateMany({
-      where: {
-        id: stream.id,
-        status: 'SCHEDULED',
-        seller: { status: 'APPROVED', user: { isActive: true, role: 'SELLER' } },
-      },
-      data: { status: 'LIVE', startedAt: new Date() },
-    });
-    if (activated.count !== 1) throw new Error('STREAM_START_NO_LONGER_AUTHORIZED');
+    const updated = await prisma.$transaction(async tx => {
+      const startedAt = new Date();
+      const activated = await tx.liveStream.updateMany({
+        where: {
+          id: stream.id,
+          status: 'SCHEDULED',
+          seller: { status: 'APPROVED', user: { isActive: true, role: 'SELLER' } },
+        },
+        data: { status: 'LIVE', startedAt },
+      });
+      if (activated.count !== 1) throw new Error('STREAM_START_NO_LONGER_AUTHORIZED');
 
-    const updated = await prisma.liveStream.findUniqueOrThrow({
-      where: { id: stream.id },
-      select: { id: true, titleFr: true, titleAr: true, status: true, startedAt: true },
+      const followers = await tx.follow.findMany({
+        where: { sellerId: seller.id, userId: { not: user.id }, user: { isActive: true } },
+        select: { userId: true },
+      });
+      if (followers.length) {
+        await tx.notification.createMany({
+          data: followers.map(follower => ({
+            userId: follower.userId,
+            type: 'FOLLOWED_SELLER_LIVE',
+            titleFr: 'Un vendeur que vous suivez est en direct',
+            titleAr: 'متجر تتابعه بدأ بثاً مباشراً',
+            bodyFr: `${seller.shopNameFr} est maintenant en direct : ${parsed.data.titleFr}`,
+            bodyAr: `${seller.shopNameAr || seller.shopNameFr} يبث الآن: ${parsed.data.titleAr || parsed.data.titleFr}`,
+            href: `/live/${stream.id}`,
+            dedupeKey: `live-stream:${stream.id}`,
+          })),
+          skipDuplicates: true,
+        });
+      }
+
+      return tx.liveStream.findUniqueOrThrow({
+        where: { id: stream.id },
+        select: { id: true, titleFr: true, titleAr: true, status: true, startedAt: true },
+      });
     });
     return NextResponse.json({ stream: updated }, { status: 201 });
   } catch {
