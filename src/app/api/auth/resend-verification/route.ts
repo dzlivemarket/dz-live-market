@@ -22,6 +22,8 @@ export async function POST(request: Request) {
     }
     return NextResponse.json({ success: true, message: 'If the account needs verification, an email has been sent.' }, { status: 202, headers: { 'Cache-Control': 'no-store' } });
   } catch {
-    return NextResponse.json({ error: 'EMAIL_DELIVERY_UNAVAILABLE' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+    // Keep the response identical for known and unknown addresses.
+    console.error('AUTH_EMAIL_DELIVERY_FAILED');
+    return NextResponse.json({ success: true, message: 'If the account is eligible, instructions will be sent when email delivery is available.' }, { status: 202, headers: { 'Cache-Control': 'no-store' } });
   }
 }
