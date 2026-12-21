@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { writeAuditEvent } from '@/lib/audit-log';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -66,6 +67,8 @@ export async function GET(request: Request) {
 export async function PUT(request: Request) {
   const denied = await authorize();
   if (denied) return denied;
+  const actor = await getCurrentUser();
+  if (!actor) return NextResponse.json({ error: 'UNAUTHENTICATED' }, { status: 401 });
   const body: unknown = await request.json().catch(() => null);
   const parsed = rateSchema.safeParse(body);
   if (!parsed.success) {
@@ -76,22 +79,41 @@ export async function PUT(request: Request) {
     where: { code: data.municipalityCode }, select: { code: true },
   });
   if (!municipality) return NextResponse.json({ error: 'MUNICIPALITY_NOT_FOUND' }, { status: 404 });
-  const rate = await prisma.deliveryRate.upsert({
-    where: { municipalityCode: data.municipalityCode },
-    create: {
-      municipalityCode: data.municipalityCode,
-      feeDzd: data.feeDzd,
-      minDays: data.minDays,
-      maxDays: data.maxDays,
-      isActive: data.isActive,
-    },
-    update: {
-      feeDzd: data.feeDzd,
-      minDays: data.minDays,
-      maxDays: data.maxDays,
-      isActive: data.isActive,
-    },
-    select: { id: true, municipalityCode: true, feeDzd: true, minDays: true, maxDays: true, isActive: true, updatedAt: true },
+  const rate = await prisma.$transaction(async tx => {
+    const previous = await tx.deliveryRate.findUnique({ where: { municipalityCode: data.municipalityCode }, select: { feeDzd: true, minDays: true, maxDays: true, isActive: true } });
+    const updated = await tx.deliveryRate.upsert({
+      where: { municipalityCode: data.municipalityCode },
+      create: {
+        municipalityCode: data.municipalityCode,
+        feeDzd: data.feeDzd,
+        minDays: data.minDays,
+        maxDays: data.maxDays,
+        isActive: data.isActive,
+      },
+      update: {
+        feeDzd: data.feeDzd,
+        minDays: data.minDays,
+        maxDays: data.maxDays,
+        isActive: data.isActive,
+      },
+      select: { id: true, municipalityCode: true, feeDzd: true, minDays: true, maxDays: true, isActive: true, updatedAt: true },
+    });
+    await writeAuditEvent(tx, {
+      actorId: actor.id, actorRole: 'ADMIN',
+      action: previous ? 'DELIVERY_RATE_UPDATED' : 'DELIVERY_RATE_CREATED',
+      entityType: 'DELIVERY_RATE', entityId: data.municipalityCode,
+      metadata: {
+        previousFeeDzd: previous?.feeDzd.toString() ?? null,
+        newFeeDzd: updated.feeDzd.toString(),
+        previousMinDays: previous?.minDays ?? null,
+        newMinDays: updated.minDays,
+        previousMaxDays: previous?.maxDays ?? null,
+        newMaxDays: updated.maxDays,
+        previousActive: previous?.isActive ?? null,
+        newActive: updated.isActive,
+      },
+    });
+    return updated;
   });
   return NextResponse.json({ rate: { ...rate, feeDzd: rate.feeDzd.toString() } });
 }
