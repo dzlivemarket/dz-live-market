@@ -33,6 +33,33 @@ export async function PATCH(request: Request, context: RouteContext) {
     });
     if (!parsed.data.isActive) {
       await tx.userSession.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: new Date() } });
+
+      const seller = await tx.seller.findUnique({ where: { userId }, select: { id: true } });
+      if (seller) {
+        const activeStreams = await tx.liveStream.findMany({
+          where: { sellerId: seller.id, status: 'LIVE' },
+          select: { providerRoomId: true },
+        });
+        await tx.liveStream.updateMany({
+          where: { sellerId: seller.id, status: 'LIVE' },
+          data: { status: 'ENDED', endedAt: new Date(), viewerCount: 0 },
+        });
+        for (const stream of activeStreams) {
+          if (!stream.providerRoomId) continue;
+          await tx.liveKitRoomCleanup.upsert({
+            where: { roomName: stream.providerRoomId },
+            create: { roomName: stream.providerRoomId },
+            update: {
+              attempts: 0,
+              nextAttemptAt: new Date(),
+              processingStartedAt: null,
+              processingToken: null,
+              completedAt: null,
+              lastError: null,
+            },
+          });
+        }
+      }
     }
     await writeAuditEvent(tx, { actorId: admin.id, actorRole: 'ADMIN', action: parsed.data.isActive ? 'USER_ACTIVATED' : 'USER_DEACTIVATED', entityType: 'USER', entityId: userId, metadata: { previousActive: existing.isActive, newActive: parsed.data.isActive } });
     return updated;
