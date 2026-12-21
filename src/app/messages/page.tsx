@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import NotificationCenter from '@/components/notification-center';
 
 type Conversation = {
   id: string; orderId: string; orderNumber: string; orderStatus: string;
@@ -47,6 +48,8 @@ export default function MessagesPage() {
       if (!response.ok) throw new Error('LOAD');
       const data = await response.json() as { conversations: Conversation[] };
       setConversations(data.conversations || []);
+      const requestedId = new URLSearchParams(window.location.search).get('conversationId');
+      if (requestedId && data.conversations.some(item => item.id === requestedId)) setActiveId(requestedId);
     } catch { setError(t.loadError); }
     finally { setLoading(false); }
   }, [t.loadError]);
@@ -112,7 +115,7 @@ export default function MessagesPage() {
     <div style={{ maxWidth: 1100, margin: '0 auto' }}>
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginBottom: 18 }}>
         <div><div style={{ color: '#e7b64b', fontSize: 12, fontWeight: 800 }}>DZ LIVE MARKET</div><h1 style={{ margin: '7px 0' }}>{t.title}</h1><p style={{ color: '#9299a8', margin: 0 }}>{t.subtitle}</p></div>
-        <div style={{ display: 'flex', gap: 8 }}><button style={button} onClick={() => setLocale(ar ? 'fr' : 'ar')}>{ar ? 'Français' : 'العربية'}</button><a href="/shop" style={{ ...button, textDecoration: 'none' }}>{ar ? 'السوق' : 'Marché'}</a></div>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}><NotificationCenter locale={locale} /><button style={button} onClick={() => setLocale(ar ? 'fr' : 'ar')}>{ar ? 'Français' : 'العربية'}</button><a href="/shop" style={{ ...button, textDecoration: 'none' }}>{ar ? 'السوق' : 'Marché'}</a></div>
       </header>
       {error && <p role="alert" style={{ background: '#482329', padding: 11, borderRadius: 8 }}>{error}</p>}
       {orderId && <section style={{ background: '#141821', border: '1px solid #394254', borderRadius: 12, padding: 15, marginBottom: 14 }}>
