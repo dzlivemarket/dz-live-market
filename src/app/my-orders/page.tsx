@@ -20,7 +20,7 @@ export default function MyOrdersPage() {
     loading: 'Chargement…', empty: 'Aucune commande.', seller: 'Vendeur', items: 'Articles',
     subtotal: 'Sous-total', delivery: 'Livraison', total: 'Total', payment: 'Paiement',
     cash: 'Paiement à la livraison', unpaid: 'Non payé', paid: 'Payé', status: 'Statut',
-    error: 'Impossible de charger les commandes.', refresh: 'Actualiser', address: 'Adresse de livraison',
+    error: 'Impossible de charger les commandes.', refresh: 'Actualiser', address: 'Adresse de livraison', progress: 'Suivi de la commande', terminal: 'Cette commande est terminée.', stages: ['En attente', 'Confirmée', 'En préparation', 'Expédiée', 'Livrée'],
     statuses: { PENDING: 'En attente', CONFIRMED: 'Confirmée', PROCESSING: 'En préparation', SHIPPED: 'Expédiée', DELIVERED: 'Livrée', CANCELLED: 'Annulée', RETURNED: 'Retournée' } as Record<string, string>,
     paymentStatuses: { UNPAID: 'Non payé', PAID: 'Payé', REFUNDED: 'Remboursé' } as Record<string, string>,
   } : {
@@ -28,7 +28,7 @@ export default function MyOrdersPage() {
     loading: 'جارٍ التحميل…', empty: 'لا توجد طلبات.', seller: 'البائع', items: 'المنتجات',
     subtotal: 'المجموع الفرعي', delivery: 'التوصيل', total: 'الإجمالي', payment: 'الدفع',
     cash: 'الدفع عند الاستلام', unpaid: 'غير مدفوع', paid: 'مدفوع', status: 'الحالة',
-    error: 'تعذر تحميل الطلبات.', refresh: 'تحديث', address: 'عنوان التوصيل',
+    error: 'تعذر تحميل الطلبات.', refresh: 'تحديث', address: 'عنوان التوصيل', progress: 'تتبع الطلب', terminal: 'انتهى مسار هذا الطلب.', stages: ['قيد الانتظار', 'تم التأكيد', 'قيد التحضير', 'تم الشحن', 'تم التسليم'],
     statuses: { PENDING: 'قيد الانتظار', CONFIRMED: 'مؤكد', PROCESSING: 'قيد التحضير', SHIPPED: 'تم الشحن', DELIVERED: 'تم التسليم', CANCELLED: 'ملغى', RETURNED: 'مُرجع' } as Record<string, string>,
     paymentStatuses: { UNPAID: 'غير مدفوع', PAID: 'مدفوع', REFUNDED: 'تم رد المبلغ' } as Record<string, string>,
   };
@@ -51,7 +51,19 @@ export default function MyOrdersPage() {
     } catch (cause) { setError(cause instanceof Error && cause.message === 'AUTH' ? t.login : t.error); }
     finally { setLoading(false); }
   }
+  useEffect(() => {
+    const timer = window.setInterval(async () => {
+      try {
+        const response = await fetch('/api/orders', { cache: 'no-store' });
+        if (!response.ok) return;
+        const data = await response.json() as { orders: Order[] };
+        setOrders(data.orders);
+      } catch { /* Keep the last successfully loaded order state. */ }
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, []);
   const statusLabel = (status: string) => t.statuses[status] || status;
+  const progressIndex = (status: string) => ({ PENDING: 0, CONFIRMED: 1, PROCESSING: 2, SHIPPED: 3, DELIVERED: 4 } as Record<string, number>)[status] ?? -1;
   const paymentLabel = (status: string) => t.paymentStatuses[status] || status;
   const money = (value: string | number) => Number(value).toLocaleString(locale === 'fr' ? 'fr-DZ' : 'ar-DZ') + (locale === 'fr' ? ' DA' : ' دج');
   return <main dir={locale === 'fr' ? 'ltr' : 'rtl'} style={{ minHeight: '100vh', background: '#0b0d12', color: '#f6f7fb', padding: '22px 14px 48px', fontFamily: 'Arial,sans-serif' }}>
@@ -66,6 +78,15 @@ export default function MyOrdersPage() {
             <div><strong>{order.orderNumber}</strong><div style={{ color: '#9299a8', fontSize: 12, marginTop: 4 }}>{new Date(order.createdAt).toLocaleString(locale === 'fr' ? 'fr-DZ' : 'ar-DZ')}</div></div>
             <strong style={{ color: '#e7b64b' }}>{statusLabel(order.status)}</strong>
           </div>
+          <section aria-label={t.progress} style={{ margin: '14px 0 16px', padding: 12, borderRadius: 10, background: '#0e121a' }}>
+            <div style={{ fontSize: 12, color: '#aeb5c3', marginBottom: 10 }}>{t.progress}</div>
+            {progressIndex(order.status) < 0 ? <strong style={{ color: '#e7b64b', fontSize: 13 }}>{t.terminal} · {statusLabel(order.status)}</strong> : <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5,minmax(0,1fr))', gap: 5 }}>
+              {t.stages.map((stage, index) => <div key={stage} style={{ minWidth: 0, textAlign: 'center' }}>
+                <div style={{ height: 5, borderRadius: 8, background: index <= progressIndex(order.status) ? '#e7b64b' : '#343d50', marginBottom: 7 }} />
+                <span style={{ display: 'block', color: index <= progressIndex(order.status) ? '#f6f7fb' : '#7e8798', fontSize: 10, lineHeight: 1.35, overflowWrap: 'anywhere' }}>{stage}</span>
+              </div>)}
+            </div>}
+          </section>
           <p style={{ color: '#aeb5c3', fontSize: 13 }}>{t.seller}: {locale === 'fr' ? order.seller.shopNameFr : order.seller.shopNameAr || order.seller.shopNameFr} · {t.payment}: {t.cash} ({paymentLabel(order.paymentStatus)})</p>
           <div style={{ color: '#9299a8', fontSize: 13, margin: '10px 0' }}>{t.address}: {order.shippingNameSnapshot} · {order.shippingPhoneSnapshot}<br />{order.shippingStreetSnapshot} · {order.shippingMunicipalitySnapshot} · {order.shippingWilayaSnapshot}</div>
           <div style={{ display: 'grid', gap: 6 }}>{order.items.map((item, i) => <div key={i} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 13 }}><span>{item.productNameSnapshot} × {item.quantity}</span><span>{money(Number(item.unitPriceDzd) * item.quantity)}</span></div>)}</div>
