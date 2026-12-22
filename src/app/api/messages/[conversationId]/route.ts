@@ -72,7 +72,7 @@ export async function POST(request: Request, context: Context) {
     | { kind: 'created'; message: { id: string; body: string; createdAt: Date } }
     | { kind: 'conflict' };
   const result: SendResult = await prisma.$transaction(async tx => {
-    await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${conversationId}), hashtext(${user.id}))`;
+    await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${conversationId}), hashtext(${user.id}))::text AS locked`;
     const since = new Date(Date.now() - 10_000);
     const count = await tx.directMessage.count({
       where: { conversationId, senderId: user.id, createdAt: { gte: since } },
