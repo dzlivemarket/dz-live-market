@@ -21,6 +21,7 @@ function readClaims(token: string) {
   };
 }
 
+async function main() {
 const viewerToken = await createLiveKitParticipantToken({
   config,
   roomName: 'dzlm_test_room',
@@ -50,3 +51,10 @@ assert.equal(host?.canPublishData, true);
 assert.equal(host?.room, 'dzlm_test_room');
 
 console.log('LiveKit participant permissions verified: viewers subscribe only; hosts publish media and data.');
+
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
