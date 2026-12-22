@@ -126,12 +126,20 @@ async function main() {
   assert.equal(unverifiedLogin.status, 403, 'Unverified accounts must not sign in.');
 
   const verificationMessage = smtpMessages.at(-1) || '';
-  const verificationToken = verificationMessage.match(/verify-email\?token=([A-Za-z0-9_-]+)/)?.[1];
-  assert.ok(verificationToken, 'Registration should deliver a verification link.');
+  const verificationLink = verificationMessage
+    .match(/https?:\/\/[^\s<>"']+/g)
+    ?.map(value => value.replace(/[),.;]+$/, ''))
+    .find(value => {
+      try { return new URL(value).pathname.endsWith('/verify-email'); } catch { return false; }
+    });
+  const verificationUrl = verificationLink ? new URL(verificationLink) : null;
+  const verificationToken = verificationUrl?.searchParams.get('token');
+  assert.ok(verificationToken, 'Registration should deliver a verification link containing a token.');
   const verified = await jsonRequest('/api/auth/verify-email', 'POST', { token: verificationToken });
   if (verified.status !== 200) {
     const responseBody = await verified.clone().text();
-    throw new Error(`Valid email verification failed with HTTP ${verified.status}: ${responseBody}. Captured verification link: ${verificationMessage.match(/https?:[^\s<>]+verify-email[^\s<>]*/)?.[0]?.replace(/token=[^&\s]+/, 'token=[redacted]') || 'not found'}`);
+    if (verificationUrl) verificationUrl.searchParams.set('token', '[redacted]');
+    throw new Error(\`Valid email verification failed with HTTP \${verified.status}: \${responseBody}. Captured verification link: \${verificationUrl?.toString() || 'not found'}\`);
   }
   const registrationCookie = sessionCookie(verified);
   const currentAfterVerify = await jsonRequest('/api/auth/me', 'GET', undefined, registrationCookie);
