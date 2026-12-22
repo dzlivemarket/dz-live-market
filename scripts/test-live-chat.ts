@@ -219,6 +219,7 @@ async function main() {
 
     console.log('Live chat and stream lifecycle integration tests passed: authentication, spoof rejection, per-user rate limit, concurrent sends, DB fallback, reports, moderation, status and public listing after stream end.');
   } finally {
+    server.kill('SIGTERM');
     if (streamId) await prisma.liveStream.deleteMany({ where: { id: streamId } });
     const ids = [ownerId, viewerId, secondViewerId, moderatorId].filter((id): id is string => Boolean(id));
     if (ids.length) await prisma.user.deleteMany({ where: { id: { in: ids } } });
