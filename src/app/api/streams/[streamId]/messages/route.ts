@@ -83,7 +83,7 @@ export async function POST(request: Request, context: Context) {
     | { kind: 'conflict' };
 
   const result: ChatSendResult = await prisma.$transaction(async tx => {
-    await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${streamId}), hashtext(${user.id}))`;
+    await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${streamId}), hashtext(${user.id}))::text AS locked`;
 
     const activeStream = await tx.liveStream.findFirst({
       where: {
