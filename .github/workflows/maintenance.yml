@@ -14,18 +14,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Validate production secrets
+      - name: Check production configuration
+        id: config
         env:
           APP_URL: ${{ secrets.PRODUCTION_APP_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          test -n "$APP_URL" || { echo "Missing PRODUCTION_APP_URL repository secret"; exit 1; }
-          test -n "$CRON_SECRET" || { echo "Missing CRON_SECRET repository secret"; exit 1; }
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Maintenance skipped: configure PRODUCTION_APP_URL and CRON_SECRET repository secrets after production deployment."
+            exit 0
+          fi
           case "$APP_URL" in
             https://*) ;;
             *) echo "PRODUCTION_APP_URL must use HTTPS"; exit 1 ;;
           esac
+          echo "configured=true" >> "$GITHUB_OUTPUT"
       - name: Run protected LiveKit and session maintenance
+        if: steps.config.outputs.configured == 'true'
         env:
           APP_URL: ${{ secrets.PRODUCTION_APP_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
