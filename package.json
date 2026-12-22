@@ -52,6 +52,7 @@
     "@types/nodemailer": "^6.4.17"
   },
   "overrides": {
+    "mysql2": "^3.24.7",
     "deepmerge-ts": "^8.0.2",
     "effect": "^3.22.1",
     "postcss": "^8.5.23"
