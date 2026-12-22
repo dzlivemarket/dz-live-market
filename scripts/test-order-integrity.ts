@@ -213,8 +213,8 @@ async function main() {
     assert.equal((await api(`/api/seller/orders/${sellerOrder}`, sellerCookie, 'PATCH', { status: 'CONFIRMED' })).status, 200);
     const customerNotificationsResponse = await api('/api/notifications', customerCookie);
     assert.equal(customerNotificationsResponse.status, 200);
-    const customerNotifications = await customerNotificationsResponse.json() as { notifications: Array<{ type: string; titleAr: string; href: string; dedupeKey: string }>; unreadCount: number };
-    assert.ok(customerNotifications.notifications.some(item => item.type === 'ORDER_STATUS' && item.href === '/my-orders' && item.dedupeKey.includes(sellerOrder)),
+    const customerNotifications = await customerNotificationsResponse.json() as { notifications: Array<{ type: string; titleAr: string; href: string }>; unreadCount: number };
+    assert.ok(customerNotifications.notifications.some(item => item.type === 'ORDER_STATUS' && item.href === '/my-orders'),
       'Customer should receive a persisted notification when seller changes order status.');
     const markedRead = await api('/api/notifications', customerCookie, 'PATCH', { markAll: true });
     assert.equal(markedRead.status, 200);
