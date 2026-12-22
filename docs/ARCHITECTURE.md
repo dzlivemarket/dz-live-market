@@ -44,11 +44,12 @@ L'inscription publique crée exclusivement un compte `CUSTOMER`. La promotion in
 
 - Seuls les vendeurs approuvés peuvent créer et gérer leurs directs.
 - Les jetons LiveKit sont générés côté serveur avec une durée limitée ; les droits de publication sont réservés au propriétaire du direct.
-- Les messages sont persistés dans PostgreSQL et l'API applique une limite d'envoi par utilisateur et par direct.
+- Les messages du direct sont persistés dans PostgreSQL et l'API applique une limite d'envoi par utilisateur et par direct.
+- La messagerie privée est liée aux commandes : l'accès à une conversation est contrôlé par l'appartenance à la commande et les messages sont persistés côté serveur.
 - Les signalements sont uniques par message et reporter ; la modération permet l'examen, le masquage et la clôture.
 - Le webhook LiveKit doit être configuré sur `/api/webhooks/livekit` avec la signature vérifiée côté serveur.
 - La fin d'un direct place la suppression de la salle LiveKit dans une file PostgreSQL persistante ; une tentative immédiate est faite, puis les échecs sont réessayés avec un délai exponentiel par `/api/internal/maintenance/livekit`.
-- Le worker de maintenance exige `Authorization: Bearer <CRON_SECRET>`, traite au plus 25 salles par exécution, récupère les baux de traitement périmés et supprime les reçus webhook traités après 30 jours. Un ordonnanceur externe doit appeler périodiquement cette route ; le fournisseur d'hébergement et sa planification restent à choisir.
+- Le worker de maintenance exige `Authorization: Bearer <CRON_SECRET>`, traite au plus 25 salles par exécution, récupère les baux de traitement périmés et supprime les reçus webhook traités après 30 jours. Le dépôt inclut un workflow GitHub Actions planifié toutes les 15 minutes ; il ne lance l'appel que lorsque les secrets `PRODUCTION_APP_URL` et `CRON_SECRET` sont configurés. Ce workflow ne remplace pas la supervision du service ni la vérification de son exécution en production.
 
 ## Données et déploiement
 
@@ -62,7 +63,7 @@ L'inscription publique crée exclusivement un compte `CUSTOMER`. La promotion in
 - Login, inscription, renvoi de vérification et demande de réinitialisation appliquent une limite persistante par e-mail haché (8 tentatives par fenêtre de 15 minutes). Une limite IP partagée (40 requêtes par fenêtre de 15 minutes) est également disponible pour les routes d'authentification sensibles, y compris la vérification d'e-mail et la réinitialisation du mot de passe. Elle reste désactivée par défaut : l'opérateur doit activer `AUTH_RATE_LIMIT_TRUST_PROXY=true` et choisir `AUTH_RATE_LIMIT_IP_HEADER=cf-connecting-ip` ou `x-real-ip` uniquement si un proxy de confiance écrase cette en-tête et si l'origine ne peut pas être atteinte directement. Ne jamais activer cette option derrière un proxy qui transmet des en-têtes client non fiables. Les clés sont hachées et stockées dans PostgreSQL ; les enregistrements anciens sont purgés. Le chat conserve une limite indépendante par utilisateur et direct.
 - Configurer le bucket Supabase Storage public `product-images` et ses secrets côté serveur ; l'API vendeur accepte les téléversements JPEG/PNG/WebP/GIF jusqu'à 5 Mio et valide la signature du fichier. Les identifiants Supabase ne doivent jamais être exposés au navigateur.
 - Définir et tester les règles de retour, remboursement, livraison et remise en stock.
-- Ajouter des tests unitaires, d'intégration API et end-to-end, puis exécuter des parcours complets sur une base dédiée.
+- Étendre la couverture unitaire et end-to-end : le CI actuel exécute des tests d'intégration ciblés sur l'authentification, les rôles, les commandes, le stockage d'images, la maintenance LiveKit, les jetons participants, la modération du chat, la messagerie privée et les produits épinglés, mais ne constitue pas une couverture exhaustive des parcours métier.
 - Configurer et tester un environnement LiveKit réel, les webhooks, la base de production, les sauvegardes, la supervision et l'hébergement adapté à une activité commerciale.
 - Effectuer une revue de sécurité et de confidentialité avant toute ouverture au public.
 
