@@ -178,6 +178,7 @@ async function main() {
 
     console.log('Private messaging integration tests passed: order-bound participants, outsider denial, shared conversation, history, unread/read state, validation and rate limiting.');
   } finally {
+    server.kill('SIGTERM');
     if (orderId) await prisma.order.deleteMany({ where: { id: orderId } });
     if (addressId) await prisma.address.deleteMany({ where: { id: addressId } });
     const ids = [customerId, sellerUserId, outsiderId].filter((id): id is string => Boolean(id));
