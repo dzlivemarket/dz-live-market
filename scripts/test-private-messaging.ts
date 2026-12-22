@@ -119,8 +119,9 @@ async function main() {
     assert.equal((await api(inboxPath, outsiderCookie, 'POST', { orderId, body: 'I am not part of this order' })).status, 403);
 
     const started = await api(inboxPath, customerCookie, 'POST', { orderId, body: 'Hello, I have a question about my order.' });
-    assert.equal(started.status, 201);
-    const startedPayload = await started.json() as { conversationId: string; message: { body: string } };
+    const startedBody = await started.text();
+    assert.equal(started.status, 201, `Starting private conversation failed: HTTP ${started.status}; response=${startedBody}; server=${output}`);
+    const startedPayload = JSON.parse(startedBody) as { conversationId: string; message: { body: string } };
     assert.equal(startedPayload.message.body, 'Hello, I have a question about my order.');
 
     // The other authorized party joins the same order-scoped conversation.
