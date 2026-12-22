@@ -82,6 +82,6 @@ Ce dépôt n'est pas encore un service de commerce en production. Les points sui
 
 ## Vérifications CI
 
-GitHub Actions utilise PostgreSQL 16 éphémère et exécute la validation du schéma Prisma, l'application du schéma, le seed des données territoriales, les contrôles de limitation d'authentification, TypeScript, le build Next.js et les tests d'intégration listés ci-dessus. Le rapport `npm audit` est actuellement informatif et n'échoue pas le job en présence de vulnérabilités ; consulter le rapport de chaque exécution avant toute mise en production. Un CI vert ne remplace pas les tests sur les services de production réels.
+GitHub Actions utilise PostgreSQL 16 éphémère et exécute la validation du schéma Prisma, l'application du schéma, le seed des données territoriales, les contrôles de limitation d'authentification, TypeScript, le build Next.js et les tests d'intégration listés ci-dessus. L'étape `npm audit` échoue désormais si elle détecte au moins une vulnérabilité High ou Critical ; les niveaux Moderate et Low sont rapportés sans bloquer le job. Un CI vert ne remplace pas les tests sur les services de production réels.
 
 Ne pas ouvrir le marché au public et ne pas traiter de vraies commandes avant la réalisation des points de mise en production ci-dessus.
