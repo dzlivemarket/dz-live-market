@@ -38,12 +38,13 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Dependency vulnerability report
+      - name: Dependency vulnerability audit
         run: |
-          npm audit --json > /tmp/npm-audit.json || true
+          npm audit --json > /tmp/npm-audit.json || audit_exit=$?
           node <<'NODE'
           const audit = require('/tmp/npm-audit.json');
-          console.log('Dependency audit:', JSON.stringify(audit.metadata?.vulnerabilities || {}));
+          const vulnerabilities = audit.metadata?.vulnerabilities || {};
+          console.log('Dependency audit:', JSON.stringify(vulnerabilities));
           for (const [name, item] of Object.entries(audit.vulnerabilities || {})) {
             const advisories = (item.via || []).map(entry =>
               typeof entry === 'string'
@@ -52,6 +53,10 @@ jobs:
             ).join('; ');
             console.log(name, 'severity=' + item.severity, 'direct=' + item.isDirect,
               'fix=' + JSON.stringify(item.fixAvailable), 'via=' + advisories);
+          }
+          if ((vulnerabilities.high || 0) > 0 || (vulnerabilities.critical || 0) > 0) {
+            console.error('Blocking deployment: high or critical dependency vulnerabilities found.');
+            process.exit(1);
           }
           NODE
       - name: Validate Prisma schema
