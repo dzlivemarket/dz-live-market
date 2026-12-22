@@ -139,7 +139,7 @@ async function main() {
   if (verified.status !== 200) {
     const responseBody = await verified.clone().text();
     if (verificationUrl) verificationUrl.searchParams.set('token', '[redacted]');
-    throw new Error(\`Valid email verification failed with HTTP \${verified.status}: \${responseBody}. Captured verification link: \${verificationUrl?.toString() || 'not found'}\`);
+    throw new Error(`Valid email verification failed with HTTP ${verified.status}: ${responseBody}. Captured verification link: ${verificationUrl?.toString() || 'not found'}`);
   }
   const registrationCookie = sessionCookie(verified);
   const currentAfterVerify = await jsonRequest('/api/auth/me', 'GET', undefined, registrationCookie);
