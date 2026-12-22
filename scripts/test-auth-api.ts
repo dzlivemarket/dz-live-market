@@ -125,7 +125,11 @@ async function main() {
   const unverifiedLogin = await jsonRequest('/api/auth/login', 'POST', { email, password });
   assert.equal(unverifiedLogin.status, 403, 'Unverified accounts must not sign in.');
 
-  const verificationMessage = smtpMessages.at(-1) || '';
+  // Nodemailer may use quoted-printable transfer encoding for MIME text/HTML parts.
+  // Decode soft line breaks and encoded equals signs before extracting the absolute URL.
+  const verificationMessage = (smtpMessages.at(-1) || '')
+    .replace(/=\r?\n/g, '')
+    .replace(/=3D/gi, '=');
   const verificationLink = verificationMessage
     .match(/https?:\/\/[^\s<>"']+/g)
     ?.map(value => value.replace(/[),.;]+$/, ''))
@@ -170,7 +174,9 @@ async function main() {
 
   const resetRequest = await jsonRequest('/api/auth/password/forgot', 'POST', { email });
   assert.equal(resetRequest.status, 202);
-  const resetMessage = smtpMessages.at(-1) || '';
+  const resetMessage = (smtpMessages.at(-1) || '')
+    .replace(/=\r?\n/g, '')
+    .replace(/=3D/gi, '=');
   const resetToken = resetMessage.match(/reset-password\?token=([A-Za-z0-9_-]+)/)?.[1];
   assert.ok(resetToken, 'Password reset should deliver a one-time link.');
 
