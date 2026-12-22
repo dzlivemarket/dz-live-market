@@ -98,7 +98,7 @@ export async function POST(request: Request) {
         conversationId = created.id;
       }
 
-      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${conversationId}), hashtext(${user.id}))`;
+      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${conversationId}), hashtext(${user.id}))::text AS locked`;
       const recentCount = await tx.directMessage.count({
         where: {
           conversationId,
