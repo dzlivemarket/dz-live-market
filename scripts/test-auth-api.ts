@@ -129,7 +129,10 @@ async function main() {
   const verificationToken = verificationMessage.match(/verify-email\?token=([A-Za-z0-9_-]+)/)?.[1];
   assert.ok(verificationToken, 'Registration should deliver a verification link.');
   const verified = await jsonRequest('/api/auth/verify-email', 'POST', { token: verificationToken });
-  assert.equal(verified.status, 200, 'A valid verification token should activate the email address.');
+  if (verified.status !== 200) {
+    const responseBody = await verified.clone().text();
+    throw new Error(`Valid email verification failed with HTTP ${verified.status}: ${responseBody}. Captured verification link: ${verificationMessage.match(/https?:[^\\s<>]+verify-email[^\\s<>]*/)?.[0]?.replace(/token=[^&\\s]+/, 'token=[redacted]') || 'not found'}`);
+  }
   const registrationCookie = sessionCookie(verified);
   const currentAfterVerify = await jsonRequest('/api/auth/me', 'GET', undefined, registrationCookie);
   assert.equal(currentAfterVerify.status, 200);
