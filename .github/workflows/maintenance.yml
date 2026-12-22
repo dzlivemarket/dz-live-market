@@ -1,0 +1,39 @@
+name: Scheduled maintenance
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: dzlm-production-maintenance
+  cancel-in-progress: false
+
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate production secrets
+        env:
+          APP_URL: ${{ secrets.PRODUCTION_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          test -n "$APP_URL" || { echo "Missing PRODUCTION_APP_URL repository secret"; exit 1; }
+          test -n "$CRON_SECRET" || { echo "Missing CRON_SECRET repository secret"; exit 1; }
+          case "$APP_URL" in
+            https://*) ;;
+            *) echo "PRODUCTION_APP_URL must use HTTPS"; exit 1 ;;
+          esac
+      - name: Run protected LiveKit and session maintenance
+        env:
+          APP_URL: ${{ secrets.PRODUCTION_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          status="$(curl --silent --show-error --output /tmp/maintenance.json --write-out '%{http_code}' \
+            --request POST "${APP_URL%/}/api/internal/maintenance/livekit" \
+            --header "Authorization: Bearer $CRON_SECRET" \
+            --header "Content-Type: application/json" \
+            --max-time 45)"
+          cat /tmp/maintenance.json
+          test "$status" = "200" || { echo "Maintenance endpoint returned HTTP $status"; exit 1; }
