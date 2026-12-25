@@ -58,9 +58,22 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ user, verificationRequired: true }, { status: 201, headers: { 'Cache-Control': 'no-store' } });
   } catch (error) {
-    if (error instanceof Error && error.message.includes('Unique constraint')) {
+    const cause = error instanceof Error ? error as Error & { code?: unknown } : null;
+    const rawMessage = cause?.message ?? 'Unknown registration failure';
+    const safeMessage = rawMessage
+      .replace(/postgres(?:ql)?:\/\/[^\s"'<>]+/gi, '[redacted-database-url]')
+      .replace(/(password|secret|token|authorization)\s*[:=]\s*[^\s,;]+/gi, '$1=[redacted]')
+      .slice(0, 300);
+    console.error('[auth.register] Registration failed', {
+      name: cause?.name ?? 'UnknownError',
+      code: typeof cause?.code === 'string' ? cause.code : undefined,
+      message: safeMessage,
+      rayId: request.headers.get('cf-ray') ?? undefined,
+    });
+
+    if (cause?.message.includes('Unique constraint')) {
       return NextResponse.json({ error: 'ACCOUNT_ALREADY_EXISTS' }, { status: 409 });
     }
-    return NextResponse.json({ error: 'REGISTRATION_FAILED' }, { status: 500 });
+    return NextResponse.json({ error: 'REGISTRATION_FAILED' }, { status: 500, headers: { 'Cache-Control': 'no-store' } });
   }
 }
