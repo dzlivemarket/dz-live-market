@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { prisma } from '../src/lib/prisma';
+import { prisma } from './prisma';
 
 const port = 3190;
 const baseUrl = `http://127.0.0.1:${port}`;
