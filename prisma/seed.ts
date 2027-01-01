@@ -1,4 +1,11 @@
-import { prisma } from '../src/lib/prisma';
+import { PrismaClient } from '../src/generated/prisma-node/client';
+import { PrismaPg } from '@prisma/adapter-pg';
+
+const connectionString = process.env.DATABASE_URL;
+if (!connectionString) throw new Error('DATABASE_URL is required to seed PostgreSQL.');
+
+const adapter = new PrismaPg({ connectionString, max: 4 });
+const prisma = new PrismaClient({ adapter });
 import locations from '../data/algeria-2026.json';
 
 
