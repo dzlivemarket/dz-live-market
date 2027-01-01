@@ -4,6 +4,11 @@ generator client {
   runtime  = "cloudflare"
 }
 
+generator nodeClient {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma-node"
+}
+
 datasource db {
   provider = "postgresql"
 }
