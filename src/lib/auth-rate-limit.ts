@@ -26,13 +26,16 @@ function trustedClientIp(request?: Request): string | null {
   return value.toLowerCase();
 }
 
-/** Inject a database client so Node.js integration tests never load the Cloudflare runtime client. */
-export function createAuthRateLimiter(database: typeof prisma) {
+/** Inject either generated Prisma client; both expose the same rate-limit queries. */
+export function createAuthRateLimiter(database: unknown) {
+  // Prisma's independently generated Node and Cloudflare clients have incompatible
+  // nominal transaction types despite sharing the same runtime query contract.
+  const db = database as typeof prisma;
   async function consumeKeys(keys: Array<{ hash: string; maxAttempts: number }>): Promise<LimitResult[]> {
     if (keys.length === 0) return [];
     const now = new Date();
     const windowStart = new Date(now.getTime() - WINDOW_MS);
-    return database.$transaction(async tx => {
+    return db.$transaction(async tx => {
       const output: LimitResult[] = [];
       for (const item of keys) {
         const rows = await tx.$queryRaw<Array<{ requestCount: number; blockedUntil: Date | null }>>`
