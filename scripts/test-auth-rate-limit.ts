@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
-import { prisma } from '../src/lib/prisma';
-import { consumeAuthAttempt } from '../src/lib/auth-rate-limit';
+import { prisma } from './prisma';
+import { createAuthRateLimiter } from '../src/lib/auth-rate-limit';
+const rateLimiter = createAuthRateLimiter(prisma);
 
 async function main() {
   const suffix = randomUUID();
@@ -18,18 +19,18 @@ async function main() {
 
   try {
     for (let attempt = 1; attempt <= 8; attempt += 1) {
-      const result = await consumeAuthAttempt(email);
+      const result = await rateLimiter.consumeAuthAttempt(email);
       if (result.limited) {
         throw new Error(`Attempt ${attempt} was blocked before the configured limit.`);
       }
     }
 
-    const ninthAttempt = await consumeAuthAttempt(email);
+    const ninthAttempt = await rateLimiter.consumeAuthAttempt(email);
     if (!ninthAttempt.limited || ninthAttempt.retryAfterSeconds <= 0) {
       throw new Error('The ninth attempt was not rate-limited with a valid Retry-After period.');
     }
 
-    const independent = await consumeAuthAttempt(independentEmail);
+    const independent = await rateLimiter.consumeAuthAttempt(independentEmail);
     if (independent.limited) {
       throw new Error('A separate email identifier was incorrectly rate-limited.');
     }
@@ -42,7 +43,7 @@ async function main() {
       const request = new Request('https://example.test/api/auth/login', {
         headers: { 'cf-connecting-ip': sharedIp },
       });
-      const result = await consumeAuthAttempt(attemptEmail, request);
+      const result = await rateLimiter.consumeAuthAttempt(attemptEmail, request);
       if (result.limited) throw new Error(`Trusted IP was blocked too early at attempt ${attempt}.`);
     }
     const blockedEmail = `ip-test-final-${suffix}@example.test`;
@@ -50,7 +51,7 @@ async function main() {
     const blockedRequest = new Request('https://example.test/api/auth/login', {
       headers: { 'cf-connecting-ip': sharedIp },
     });
-    const blockedIp = await consumeAuthAttempt(blockedEmail, blockedRequest);
+    const blockedIp = await rateLimiter.consumeAuthAttempt(blockedEmail, blockedRequest);
     if (!blockedIp.limited || blockedIp.retryAfterSeconds <= 0) {
       throw new Error('The 41st request from the same trusted IP was not rate-limited.');
     }
@@ -60,7 +61,7 @@ async function main() {
     const separateRequest = new Request('https://example.test/api/auth/login', {
       headers: { 'cf-connecting-ip': separateIp },
     });
-    const separateAddress = await consumeAuthAttempt(separateEmail, separateRequest);
+    const separateAddress = await rateLimiter.consumeAuthAttempt(separateEmail, separateRequest);
     if (separateAddress.limited) throw new Error('A different trusted IP was incorrectly rate-limited.');
 
     process.env.AUTH_RATE_LIMIT_TRUST_PROXY = 'false';
@@ -69,13 +70,13 @@ async function main() {
     const untrustedHeader = new Request('https://example.test/api/auth/login', {
       headers: { 'cf-connecting-ip': sharedIp },
     });
-    const ignoredHeader = await consumeAuthAttempt(untrustedEmail, untrustedHeader);
+    const ignoredHeader = await rateLimiter.consumeAuthAttempt(untrustedEmail, untrustedHeader);
     if (ignoredHeader.limited) throw new Error('IP headers must be ignored unless the trusted proxy switch is enabled.');
 
     process.env.AUTH_RATE_LIMIT_TRUST_PROXY = 'true';
     const missingTrustedHeader = new Request('https://example.test/api/auth/login');
     await assert.rejects(
-      () => consumeAuthAttempt(`ip-test-missing-${suffix}@example.test`, missingTrustedHeader),
+      () => rateLimiter.consumeAuthAttempt(`ip-test-missing-${suffix}@example.test`, missingTrustedHeader),
       /TRUSTED_CLIENT_IP_UNAVAILABLE/,
       'Enabled IP limiting must fail closed if the trusted proxy header is missing.',
     );
@@ -83,7 +84,7 @@ async function main() {
       headers: { 'cf-connecting-ip': 'attacker-value, 203.0.113.44' },
     });
     await assert.rejects(
-      () => consumeAuthAttempt(`ip-test-invalid-${suffix}@example.test`, invalidTrustedHeader),
+      () => rateLimiter.consumeAuthAttempt(`ip-test-invalid-${suffix}@example.test`, invalidTrustedHeader),
       /TRUSTED_CLIENT_IP_UNAVAILABLE/,
       'Forwarded IP chains must not be accepted as a single trusted client address.',
     );
